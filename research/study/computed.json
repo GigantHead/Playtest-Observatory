@@ -1,0 +1,1980 @@
+{
+  "board": {
+    "games": 41,
+    "bands": {
+      "rectangle-board": 8,
+      "simple-win": 8,
+      "player1-constraintB": 3,
+      "player1-constraintA": 3,
+      "loss": 4,
+      "player1-2pieces": 3,
+      "player2-2pieces": 3,
+      "diff-win": 3,
+      "only-diag": 3,
+      "no-diag": 3
+    },
+    "post_ratings": 798,
+    "pre_ratings": 970,
+    "post_range": [
+      14,
+      129
+    ],
+    "post_mean": 54.55798578837851,
+    "pre_mean": 48.394492491960904,
+    "direct_expectation_to_post_mae": 11.094931369982982,
+    "pre_post_rho": 0.5858885017421603,
+    "raw_rating_rho_post": {
+      "gpt_cot_fun": 0.6785434297025753,
+      "gpt_nocot_fun": 0.6154985460055404,
+      "llama3170b-vanilla": 0.4639979130963211,
+      "llama3170b-cot": 0.5116724738675958,
+      "gpt-o1": 0.5930830234195831,
+      "language_pool": 0.646864111498258,
+      "human_expectation": 0.5858885017421603
+    },
+    "after_play": {
+      "mean": {
+        "mae": 11.002801438521868,
+        "delta_mean": 0.0,
+        "interval_delta_mean": [
+          0.0,
+          0.0
+        ],
+        "families_better": 0,
+        "family_mae": {
+          "diff-win": 15.077662635841763,
+          "loss": 9.727614379084969,
+          "no-diag": 5.968695088534527,
+          "only-diag": 7.150026095029335,
+          "player1-2pieces": 9.027699492689784,
+          "player1-constraintA": 5.989222738599047,
+          "player1-constraintB": 3.7374265577303993,
+          "player2-2pieces": 11.771605141444574,
+          "rectangle-board": 17.365511989973342,
+          "simple-win": 12.139161536707705
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.5
+          },
+          "5": {
+            "compared": 0,
+            "eligible": 83,
+            "concordance": null
+          },
+          "10": {
+            "compared": 0,
+            "eligible": 83,
+            "concordance": null
+          }
+        }
+      },
+      "area": {
+        "mae": 10.006538703156464,
+        "delta_mean": -0.9962627353654041,
+        "interval_delta_mean": [
+          -1.5753396864860671,
+          -0.325298058737246
+        ],
+        "families_better": 8,
+        "family_mae": {
+          "diff-win": 14.07283371992125,
+          "loss": 8.437518101440624,
+          "no-diag": 6.5371081759191965,
+          "only-diag": 6.899702374396242,
+          "player1-2pieces": 8.07668920403234,
+          "player1-constraintA": 3.1610679877383205,
+          "player1-constraintB": 1.49327195863881,
+          "player2-2pieces": 13.040345342500869,
+          "rectangle-board": 16.654080775183218,
+          "simple-win": 10.430288991593208
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.6927710843373494
+          },
+          "5": {
+            "compared": 28,
+            "eligible": 83,
+            "concordance": 0.6785714285714286
+          },
+          "10": {
+            "compared": 12,
+            "eligible": 83,
+            "concordance": 0.6666666666666666
+          }
+        }
+      },
+      "length": {
+        "mae": 9.994812129348977,
+        "delta_mean": -1.0079893091728884,
+        "interval_delta_mean": [
+          -2.115153987526868,
+          0.5502385274669189
+        ],
+        "families_better": 5,
+        "family_mae": {
+          "diff-win": 10.257858034312354,
+          "loss": 6.7426503045796675,
+          "no-diag": 6.324362254527029,
+          "only-diag": 8.23608983853947,
+          "player1-2pieces": 7.171741775772236,
+          "player1-constraintA": 8.123919634900426,
+          "player1-constraintB": 6.50599769334183,
+          "player2-2pieces": 13.431990959105534,
+          "rectangle-board": 15.455091307862265,
+          "simple-win": 9.877510631324338
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7108433734939759
+          },
+          "5": {
+            "compared": 36,
+            "eligible": 83,
+            "concordance": 0.7777777777777778
+          },
+          "10": {
+            "compared": 12,
+            "eligible": 83,
+            "concordance": 0.9166666666666666
+          }
+        },
+        "delta_vs_local": [
+          2.082324262805224,
+          1.0282676789666292,
+          2.8147143104313677
+        ]
+      },
+      "balance_skill": {
+        "mae": 7.944495750162937,
+        "delta_mean": -3.0583056883589306,
+        "interval_delta_mean": [
+          -4.17490196056096,
+          -1.5062592054311346
+        ],
+        "families_better": 9,
+        "family_mae": {
+          "diff-win": 8.863972307238626,
+          "loss": 7.922691483217191,
+          "no-diag": 2.7908640096829296,
+          "only-diag": 4.616072668590337,
+          "player1-2pieces": 7.832405436558581,
+          "player1-constraintA": 5.831477428047269,
+          "player1-constraintB": 4.863719176351469,
+          "player2-2pieces": 9.057225067749188,
+          "rectangle-board": 12.120734746015337,
+          "simple-win": 8.187559196629216
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7108433734939759
+          },
+          "5": {
+            "compared": 58,
+            "eligible": 83,
+            "concordance": 0.7931034482758621
+          },
+          "10": {
+            "compared": 33,
+            "eligible": 83,
+            "concordance": 0.8787878787878788
+          }
+        }
+      },
+      "local": {
+        "mae": 7.912487866543754,
+        "delta_mean": -3.0903135719781125,
+        "interval_delta_mean": [
+          -4.474963543359288,
+          -0.9458196572068822
+        ],
+        "families_better": 8,
+        "family_mae": {
+          "diff-win": 8.25818316755745,
+          "loss": 6.7264871153006265,
+          "no-diag": 2.4301985425998773,
+          "only-diag": 6.536466582387139,
+          "player1-2pieces": 6.828766240562698,
+          "player1-constraintA": 7.156172349718839,
+          "player1-constraintB": 6.585531626261644,
+          "player2-2pieces": 10.558871482217597,
+          "rectangle-board": 12.314509197476616,
+          "simple-win": 6.740926314170346
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7831325301204819
+          },
+          "5": {
+            "compared": 60,
+            "eligible": 83,
+            "concordance": 0.85
+          },
+          "10": {
+            "compared": 37,
+            "eligible": 83,
+            "concordance": 0.8648648648648649
+          }
+        },
+        "delta_vs_area": [
+          -2.094050836612708,
+          -3.600089733189863,
+          0.2752712354978188
+        ],
+        "delta_vs_language_pool": [
+          0.4883139397622145,
+          -1.4241959759870384,
+          1.9543194138644926
+        ]
+      },
+      "random": {
+        "mae": 8.979704359541326,
+        "delta_mean": -2.0230970789805403,
+        "interval_delta_mean": [
+          -3.5736556454537034,
+          -0.49532745145312496
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 7.104342826540557,
+          "loss": 6.466679171512148,
+          "no-diag": 6.622472039081058,
+          "only-diag": 7.622178140220872,
+          "player1-2pieces": 5.172778144181332,
+          "player1-constraintA": 7.4243341355465775,
+          "player1-constraintB": 3.5965903798639665,
+          "player2-2pieces": 9.873819045580847,
+          "rectangle-board": 13.527761567213219,
+          "simple-win": 11.478690673049304
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7590361445783133
+          },
+          "5": {
+            "compared": 52,
+            "eligible": 83,
+            "concordance": 0.8269230769230769
+          },
+          "10": {
+            "compared": 24,
+            "eligible": 83,
+            "concordance": 0.7916666666666666
+          }
+        }
+      },
+      "expert": {
+        "mae": 8.156211258811123,
+        "delta_mean": -2.846590179710745,
+        "interval_delta_mean": [
+          -4.008889111162033,
+          -1.3020129815317574
+        ],
+        "families_better": 8,
+        "family_mae": {
+          "diff-win": 8.842012187748425,
+          "loss": 9.52764064495669,
+          "no-diag": 6.973571823926778,
+          "only-diag": 4.557703686855334,
+          "player1-2pieces": 3.2082435447026825,
+          "player1-constraintA": 3.648817764333195,
+          "player1-constraintB": 3.9060831240882927,
+          "player2-2pieces": 11.11070379434379,
+          "rectangle-board": 13.482087927576103,
+          "simple-win": 7.711998479103117
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.8072289156626506
+          },
+          "5": {
+            "compared": 58,
+            "eligible": 83,
+            "concordance": 0.8793103448275862
+          },
+          "10": {
+            "compared": 29,
+            "eligible": 83,
+            "concordance": 0.8620689655172413
+          }
+        }
+      },
+      "gpt_cot_fun": {
+        "mae": 7.611657212410328,
+        "delta_mean": -3.3911442261115394,
+        "interval_delta_mean": [
+          -5.454434148535235,
+          -0.19525509926335838
+        ],
+        "families_better": 8,
+        "family_mae": {
+          "diff-win": 9.066245726826693,
+          "loss": 7.80606354704747,
+          "no-diag": 5.239148042496872,
+          "only-diag": 11.736855576687006,
+          "player1-2pieces": 7.59147422914621,
+          "player1-constraintA": 4.008733032365638,
+          "player1-constraintB": 7.314821280467633,
+          "player2-2pieces": 7.644453228041049,
+          "rectangle-board": 10.490055472256888,
+          "simple-win": 4.8910067993106425
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7951807228915663
+          },
+          "5": {
+            "compared": 56,
+            "eligible": 83,
+            "concordance": 0.875
+          },
+          "10": {
+            "compared": 48,
+            "eligible": 83,
+            "concordance": 0.875
+          }
+        }
+      },
+      "gpt_nocot_fun": {
+        "mae": 9.284760992644086,
+        "delta_mean": -1.718040445877781,
+        "interval_delta_mean": [
+          -3.932438032466889,
+          1.422080291749396
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 7.598755321652568,
+          "loss": 16.14631952933101,
+          "no-diag": 4.310225116613391,
+          "only-diag": 10.53115279286402,
+          "player1-2pieces": 7.482911254875984,
+          "player1-constraintA": 4.261385641951125,
+          "player1-constraintB": 8.71427735332121,
+          "player2-2pieces": 7.5591733715429115,
+          "rectangle-board": 12.484812061341291,
+          "simple-win": 8.104722941486195
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.8313253012048193
+          },
+          "5": {
+            "compared": 44,
+            "eligible": 83,
+            "concordance": 0.8863636363636364
+          },
+          "10": {
+            "compared": 29,
+            "eligible": 83,
+            "concordance": 0.896551724137931
+          }
+        }
+      },
+      "llama3170b-vanilla": {
+        "mae": 8.893246115827045,
+        "delta_mean": -2.1095553226948214,
+        "interval_delta_mean": [
+          -4.022169990695947,
+          0.6696494750830825
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 18.31298114407979,
+          "loss": 9.380489279148653,
+          "no-diag": 6.38042585149779,
+          "only-diag": 6.635157576890381,
+          "player1-2pieces": 13.267539215350768,
+          "player1-constraintA": 3.9099097722659835,
+          "player1-constraintB": 1.4349786554612034,
+          "player2-2pieces": 10.42498140066433,
+          "rectangle-board": 10.890648441982808,
+          "simple-win": 7.359753155977631
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7349397590361446
+          },
+          "5": {
+            "compared": 39,
+            "eligible": 83,
+            "concordance": 0.8461538461538461
+          },
+          "10": {
+            "compared": 29,
+            "eligible": 83,
+            "concordance": 0.9310344827586207
+          }
+        }
+      },
+      "llama3170b-cot": {
+        "mae": 8.342072058993885,
+        "delta_mean": -2.6607293795279827,
+        "interval_delta_mean": [
+          -4.09486591052789,
+          -0.5509526125110575
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 16.202526832729056,
+          "loss": 7.809987567077611,
+          "no-diag": 5.242861468829811,
+          "only-diag": 7.907431152428775,
+          "player1-2pieces": 9.333641874493283,
+          "player1-constraintA": 4.414928781933995,
+          "player1-constraintB": 1.7350376449948162,
+          "player2-2pieces": 9.228157907775875,
+          "rectangle-board": 11.692204196632513,
+          "simple-win": 6.881701698477735
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7590361445783133
+          },
+          "5": {
+            "compared": 52,
+            "eligible": 83,
+            "concordance": 0.8653846153846154
+          },
+          "10": {
+            "compared": 33,
+            "eligible": 83,
+            "concordance": 0.8484848484848485
+          }
+        }
+      },
+      "gpt-o1": {
+        "mae": 8.196081882745059,
+        "delta_mean": -2.8067195557768074,
+        "interval_delta_mean": [
+          -5.13573858195298,
+          0.8950712092945023
+        ],
+        "families_better": 8,
+        "family_mae": {
+          "diff-win": 11.600340151088234,
+          "loss": 8.669009049716937,
+          "no-diag": 3.4615139995661557,
+          "only-diag": 6.876291564871079,
+          "player1-2pieces": 14.052333212872822,
+          "player1-constraintA": 4.719407433192839,
+          "player1-constraintB": 10.848119978512523,
+          "player2-2pieces": 6.925183664566568,
+          "rectangle-board": 10.691222240186612,
+          "simple-win": 5.047996632272017
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7951807228915663
+          },
+          "5": {
+            "compared": 43,
+            "eligible": 83,
+            "concordance": 0.8372093023255814
+          },
+          "10": {
+            "compared": 30,
+            "eligible": 83,
+            "concordance": 0.8666666666666667
+          }
+        }
+      },
+      "language_pool": {
+        "mae": 7.424173926781541,
+        "delta_mean": -3.578627511740326,
+        "interval_delta_mean": [
+          -5.783937128059365,
+          -0.4709823708781609
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 11.079707753483682,
+          "loss": 9.265113511814173,
+          "no-diag": 2.771689242256997,
+          "only-diag": 9.709187949536142,
+          "player1-2pieces": 10.429866276424194,
+          "player1-constraintA": 3.3979362672967923,
+          "player1-constraintB": 5.530319415131475,
+          "player2-2pieces": 7.327088262075047,
+          "rectangle-board": 8.923515591214176,
+          "simple-win": 5.65064584030751
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.8192771084337349
+          },
+          "5": {
+            "compared": 54,
+            "eligible": 83,
+            "concordance": 0.8333333333333334
+          },
+          "10": {
+            "compared": 41,
+            "eligible": 83,
+            "concordance": 0.8780487804878049
+          }
+        }
+      },
+      "local_language": {
+        "mae": 7.154595501580682,
+        "delta_mean": -3.8482059369411856,
+        "interval_delta_mean": [
+          -5.556389612597921,
+          -1.3324058268609205
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 7.642791521823476,
+          "loss": 7.27575099520778,
+          "no-diag": 2.6711030413224037,
+          "only-diag": 8.772165207047733,
+          "player1-2pieces": 9.03758092496197,
+          "player1-constraintA": 6.262983670234365,
+          "player1-constraintB": 2.2643593216685125,
+          "player2-2pieces": 8.942505621468738,
+          "rectangle-board": 10.401244454010454,
+          "simple-win": 5.5306235032889495
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7951807228915663
+          },
+          "5": {
+            "compared": 66,
+            "eligible": 83,
+            "concordance": 0.8787878787878788
+          },
+          "10": {
+            "compared": 48,
+            "eligible": 83,
+            "concordance": 0.875
+          }
+        },
+        "delta_vs_local": [
+          -0.7578923649630733,
+          -1.6532365449183979,
+          0.3753648052204156
+        ]
+      },
+      "local_area": {
+        "mae": 7.822284307588561,
+        "delta_mean": -3.1805171309333042,
+        "interval_delta_mean": [
+          -4.822879668265841,
+          -1.0325963139555787
+        ],
+        "families_better": 8,
+        "family_mae": {
+          "diff-win": 7.687105385992773,
+          "loss": 7.895376208640991,
+          "no-diag": 2.0663239646754996,
+          "only-diag": 6.29181750968598,
+          "player1-2pieces": 7.569261417208918,
+          "player1-constraintA": 7.009616620745196,
+          "player1-constraintB": 6.173638744657734,
+          "player2-2pieces": 9.24864254007589,
+          "rectangle-board": 10.819049620074434,
+          "simple-win": 8.055067033355707
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7590361445783133
+          },
+          "5": {
+            "compared": 62,
+            "eligible": 83,
+            "concordance": 0.8548387096774194
+          },
+          "10": {
+            "compared": 37,
+            "eligible": 83,
+            "concordance": 0.8918918918918919
+          }
+        }
+      },
+      "human_expectation": {
+        "mae": 8.168968881465945,
+        "delta_mean": -2.8338325570559224,
+        "interval_delta_mean": [
+          -4.417875945585058,
+          -0.6287886681964054
+        ],
+        "families_better": 8,
+        "family_mae": {
+          "diff-win": 8.672636546312988,
+          "loss": 7.963068379469673,
+          "no-diag": 8.973236788624101,
+          "only-diag": 6.3885618939185305,
+          "player1-2pieces": 8.490210439088125,
+          "player1-constraintA": 2.1130810167839726,
+          "player1-constraintB": 4.4755003831708065,
+          "player2-2pieces": 11.49773504219057,
+          "rectangle-board": 11.421419346450511,
+          "simple-win": 7.4839011900442065
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7349397590361446
+          },
+          "5": {
+            "compared": 58,
+            "eligible": 83,
+            "concordance": 0.8448275862068966
+          },
+          "10": {
+            "compared": 35,
+            "eligible": 83,
+            "concordance": 0.8857142857142857
+          }
+        }
+      }
+    },
+    "after_play_sensitivity": {
+      "0.3": {
+        "area": 9.892498917741031,
+        "local": 7.9742888176775555,
+        "length": 9.584153664227061,
+        "language_pool": 7.478520565389312,
+        "local_language": 7.331701007146837
+      },
+      "30.0": {
+        "area": 10.399001960672159,
+        "local": 8.12461272250654,
+        "length": 10.33742623482256,
+        "language_pool": 8.372589926401012,
+        "local_language": 7.312260277662554
+      }
+    },
+    "expected_only": {
+      "mean": {
+        "mae": 12.857266909375252,
+        "delta_mean": 0.0,
+        "interval_delta_mean": [
+          0.0,
+          0.0
+        ],
+        "families_better": 0,
+        "family_mae": {
+          "diff-win": 16.78741178021395,
+          "loss": 15.875055368963343,
+          "no-diag": 7.627178267100753,
+          "only-diag": 11.981662160421438,
+          "player1-2pieces": 14.933895115120357,
+          "player1-constraintA": 9.599039593964525,
+          "player1-constraintB": 3.011806418145722,
+          "player2-2pieces": 2.0894807704351144,
+          "rectangle-board": 15.618802137082902,
+          "simple-win": 17.575735299457897
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.5
+          },
+          "5": {
+            "compared": 0,
+            "eligible": 83,
+            "concordance": null
+          },
+          "10": {
+            "compared": 0,
+            "eligible": 83,
+            "concordance": null
+          }
+        }
+      },
+      "area": {
+        "mae": 12.309136357006864,
+        "delta_mean": -0.5481305523683887,
+        "interval_delta_mean": [
+          -1.7862174200453533,
+          1.0609311573945657
+        ],
+        "families_better": 6,
+        "family_mae": {
+          "diff-win": 16.353332498143782,
+          "loss": 17.526001736071947,
+          "no-diag": 8.339767542966866,
+          "only-diag": 8.393281395403676,
+          "player1-2pieces": 12.484213885146046,
+          "player1-constraintA": 6.055519572263916,
+          "player1-constraintB": 8.580737484786757,
+          "player2-2pieces": 3.8601874833485916,
+          "rectangle-board": 13.759035091889508,
+          "simple-win": 16.53714792146233
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7409638554216867
+          },
+          "5": {
+            "compared": 47,
+            "eligible": 83,
+            "concordance": 0.7021276595744681
+          },
+          "10": {
+            "compared": 18,
+            "eligible": 83,
+            "concordance": 0.7222222222222222
+          }
+        }
+      },
+      "length": {
+        "mae": 12.186392807834489,
+        "delta_mean": -0.6708741015407614,
+        "interval_delta_mean": [
+          -1.7431383693534606,
+          0.7254852628771921
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 15.042229057320457,
+          "loss": 12.733383422826133,
+          "no-diag": 8.929750642056474,
+          "only-diag": 11.700238998740147,
+          "player1-2pieces": 13.984023040146845,
+          "player1-constraintA": 6.007741237468504,
+          "player1-constraintB": 7.55212028767139,
+          "player2-2pieces": 4.034584331674999,
+          "rectangle-board": 13.882099833693758,
+          "simple-win": 16.987463746890384
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.6626506024096386
+          },
+          "5": {
+            "compared": 28,
+            "eligible": 83,
+            "concordance": 0.6785714285714286
+          },
+          "10": {
+            "compared": 10,
+            "eligible": 83,
+            "concordance": 0.7
+          }
+        },
+        "delta_vs_local": [
+          2.709679914812588,
+          -0.5965915297813493,
+          5.104920093244643
+        ]
+      },
+      "balance_skill": {
+        "mae": 9.51703518082346,
+        "delta_mean": -3.340231728551792,
+        "interval_delta_mean": [
+          -6.191726274606393,
+          0.7172663904047905
+        ],
+        "families_better": 6,
+        "family_mae": {
+          "diff-win": 7.72107776561732,
+          "loss": 12.690959622712384,
+          "no-diag": 11.340541761952954,
+          "only-diag": 5.51303257173835,
+          "player1-2pieces": 7.811596612433777,
+          "player1-constraintA": 9.62893991486433,
+          "player1-constraintB": 10.2350215418713,
+          "player2-2pieces": 9.131119708058286,
+          "rectangle-board": 7.247691409616357,
+          "simple-win": 12.163635377046564
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7228915662650602
+          },
+          "5": {
+            "compared": 63,
+            "eligible": 83,
+            "concordance": 0.8412698412698413
+          },
+          "10": {
+            "compared": 42,
+            "eligible": 83,
+            "concordance": 0.9285714285714286
+          }
+        }
+      },
+      "local": {
+        "mae": 9.476712893021903,
+        "delta_mean": -3.380554016353349,
+        "interval_delta_mean": [
+          -6.362496083811999,
+          0.825206718898891
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 7.342903961442715,
+          "loss": 13.834392355274613,
+          "no-diag": 11.175124353143383,
+          "only-diag": 5.6415653126597975,
+          "player1-2pieces": 7.819081612090376,
+          "player1-constraintA": 7.949006764749917,
+          "player1-constraintB": 11.358028888380238,
+          "player2-2pieces": 9.29440050358807,
+          "rectangle-board": 6.868061314250672,
+          "simple-win": 12.06535431132884
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7590361445783133
+          },
+          "5": {
+            "compared": 64,
+            "eligible": 83,
+            "concordance": 0.84375
+          },
+          "10": {
+            "compared": 46,
+            "eligible": 83,
+            "concordance": 0.8695652173913043
+          }
+        },
+        "delta_vs_area": [
+          -2.8324234639849606,
+          -5.108736112298081,
+          0.3079023765161681
+        ],
+        "delta_vs_language_pool": [
+          1.090428760347609,
+          -1.308168071750027,
+          2.9620414162085433
+        ]
+      },
+      "random": {
+        "mae": 10.479589760091336,
+        "delta_mean": -2.377677149283916,
+        "interval_delta_mean": [
+          -4.545576751054325,
+          0.6202520085240751
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 12.163862538119519,
+          "loss": 13.379883824707637,
+          "no-diag": 10.183976842593951,
+          "only-diag": 2.902520040914529,
+          "player1-2pieces": 8.65544886176969,
+          "player1-constraintA": 9.482530353557456,
+          "player1-constraintB": 7.605077723586902,
+          "player2-2pieces": 9.547445833439191,
+          "rectangle-board": 10.662097292476794,
+          "simple-win": 13.653034992894522
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7349397590361446
+          },
+          "5": {
+            "compared": 57,
+            "eligible": 83,
+            "concordance": 0.8421052631578947
+          },
+          "10": {
+            "compared": 41,
+            "eligible": 83,
+            "concordance": 0.8292682926829268
+          }
+        }
+      },
+      "expert": {
+        "mae": 11.015817859075927,
+        "delta_mean": -1.8414490502993262,
+        "interval_delta_mean": [
+          -3.532050334276334,
+          0.6804186008399744
+        ],
+        "families_better": 6,
+        "family_mae": {
+          "diff-win": 14.14318546704218,
+          "loss": 14.125858256688836,
+          "no-diag": 9.288822174219883,
+          "only-diag": 12.591191944417295,
+          "player1-2pieces": 10.08388140122431,
+          "player1-constraintA": 4.2079955952559915,
+          "player1-constraintB": 7.931866008144837,
+          "player2-2pieces": 6.752253373767388,
+          "rectangle-board": 11.009527847588956,
+          "simple-win": 14.00891106530379
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7349397590361446
+          },
+          "5": {
+            "compared": 59,
+            "eligible": 83,
+            "concordance": 0.8135593220338984
+          },
+          "10": {
+            "compared": 37,
+            "eligible": 83,
+            "concordance": 0.8378378378378378
+          }
+        }
+      },
+      "gpt_cot_fun": {
+        "mae": 8.874446198251595,
+        "delta_mean": -3.9828207111236584,
+        "interval_delta_mean": [
+          -6.715178947119024,
+          0.25067842880199814
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 10.863904188988963,
+          "loss": 10.677422545632513,
+          "no-diag": 11.502995219290932,
+          "only-diag": 8.666323163195209,
+          "player1-2pieces": 6.981578993164483,
+          "player1-constraintA": 7.06099121192446,
+          "player1-constraintB": 5.787544983972983,
+          "player2-2pieces": 11.615267952696911,
+          "rectangle-board": 8.21318599549518,
+          "simple-win": 8.500162355265253
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.8192771084337349
+          },
+          "5": {
+            "compared": 60,
+            "eligible": 83,
+            "concordance": 0.8666666666666667
+          },
+          "10": {
+            "compared": 51,
+            "eligible": 83,
+            "concordance": 0.9019607843137255
+          }
+        }
+      },
+      "gpt_nocot_fun": {
+        "mae": 11.532403441151304,
+        "delta_mean": -1.3248634682239473,
+        "interval_delta_mean": [
+          -4.849975196555902,
+          3.667163621930043
+        ],
+        "families_better": 6,
+        "family_mae": {
+          "diff-win": 12.168744671414052,
+          "loss": 26.304882972648723,
+          "no-diag": 15.265823245769072,
+          "only-diag": 10.898701910513772,
+          "player1-2pieces": 8.644946174007986,
+          "player1-constraintA": 6.269373792457003,
+          "player1-constraintB": 6.719149682856309,
+          "player2-2pieces": 9.59360383249908,
+          "rectangle-board": 10.483491939345,
+          "simple-win": 9.382505469162098
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.8072289156626506
+          },
+          "5": {
+            "compared": 44,
+            "eligible": 83,
+            "concordance": 0.9545454545454546
+          },
+          "10": {
+            "compared": 33,
+            "eligible": 83,
+            "concordance": 0.9696969696969697
+          }
+        }
+      },
+      "llama3170b-vanilla": {
+        "mae": 9.515685434421613,
+        "delta_mean": -3.3415814749536374,
+        "interval_delta_mean": [
+          -6.333942545732757,
+          -0.024057449240794743
+        ],
+        "families_better": 6,
+        "family_mae": {
+          "diff-win": 16.640761763117865,
+          "loss": 12.925357417998297,
+          "no-diag": 8.399233519061609,
+          "only-diag": 12.312967179722726,
+          "player1-2pieces": 11.259259534915246,
+          "player1-constraintA": 6.779495489488322,
+          "player1-constraintB": 4.63307255549785,
+          "player2-2pieces": 5.2424858540111785,
+          "rectangle-board": 4.689547576600511,
+          "simple-win": 13.140433104880568
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7831325301204819
+          },
+          "5": {
+            "compared": 45,
+            "eligible": 83,
+            "concordance": 0.9111111111111111
+          },
+          "10": {
+            "compared": 31,
+            "eligible": 83,
+            "concordance": 0.967741935483871
+          }
+        }
+      },
+      "llama3170b-cot": {
+        "mae": 9.205684851127511,
+        "delta_mean": -3.6515820582477385,
+        "interval_delta_mean": [
+          -6.571454811622487,
+          0.08337057827269216
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 13.660751344306314,
+          "loss": 12.299970698019644,
+          "no-diag": 10.319824123830536,
+          "only-diag": 11.630409781032634,
+          "player1-2pieces": 7.395558638375204,
+          "player1-constraintA": 7.367201180496899,
+          "player1-constraintB": 6.259937890473471,
+          "player2-2pieces": 6.646099593792928,
+          "rectangle-board": 5.134419922858834,
+          "simple-win": 12.164811133044353
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7831325301204819
+          },
+          "5": {
+            "compared": 58,
+            "eligible": 83,
+            "concordance": 0.896551724137931
+          },
+          "10": {
+            "compared": 41,
+            "eligible": 83,
+            "concordance": 0.926829268292683
+          }
+        }
+      },
+      "gpt-o1": {
+        "mae": 9.193106849827798,
+        "delta_mean": -3.6641600595474535,
+        "interval_delta_mean": [
+          -6.718673867798597,
+          0.8713706358212358
+        ],
+        "families_better": 6,
+        "family_mae": {
+          "diff-win": 6.901310684710514,
+          "loss": 13.472364787610239,
+          "no-diag": 9.31354530574711,
+          "only-diag": 13.334293155730984,
+          "player1-2pieces": 10.42795255983066,
+          "player1-constraintA": 7.871557309579259,
+          "player1-constraintB": 10.790606692795398,
+          "player2-2pieces": 7.788566537383812,
+          "rectangle-board": 7.318293671421311,
+          "simple-win": 8.149759447974386
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.8192771084337349
+          },
+          "5": {
+            "compared": 51,
+            "eligible": 83,
+            "concordance": 0.9019607843137255
+          },
+          "10": {
+            "compared": 39,
+            "eligible": 83,
+            "concordance": 0.9487179487179487
+          }
+        }
+      },
+      "language_pool": {
+        "mae": 8.386284132674295,
+        "delta_mean": -4.470982776700958,
+        "interval_delta_mean": [
+          -7.8845466132546305,
+          0.40896536049602256
+        ],
+        "families_better": 6,
+        "family_mae": {
+          "diff-win": 11.110403891991716,
+          "loss": 16.083245395751256,
+          "no-diag": 10.662604247613565,
+          "only-diag": 10.630262034853411,
+          "player1-2pieces": 7.260362519823414,
+          "player1-constraintA": 6.25017336802883,
+          "player1-constraintB": 5.049134840273403,
+          "player2-2pieces": 10.177549707373473,
+          "rectangle-board": 4.587121025244833,
+          "simple-win": 7.423278478101117
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.8192771084337349
+          },
+          "5": {
+            "compared": 60,
+            "eligible": 83,
+            "concordance": 0.8666666666666667
+          },
+          "10": {
+            "compared": 47,
+            "eligible": 83,
+            "concordance": 0.9574468085106383
+          }
+        }
+      },
+      "local_language": {
+        "mae": 7.9683065404807945,
+        "delta_mean": -4.888960368894457,
+        "interval_delta_mean": [
+          -8.349455038911971,
+          0.09345709254969223
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 9.059502843328824,
+          "loss": 13.272383419092465,
+          "no-diag": 10.862181378342706,
+          "only-diag": 7.0034142227510925,
+          "player1-2pieces": 8.55433981861703,
+          "player1-constraintA": 7.863073611361361,
+          "player1-constraintB": 5.796484453277803,
+          "player2-2pieces": 11.683368622775044,
+          "rectangle-board": 3.8207715744348345,
+          "simple-win": 7.572220879562806
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7831325301204819
+          },
+          "5": {
+            "compared": 66,
+            "eligible": 83,
+            "concordance": 0.8636363636363636
+          },
+          "10": {
+            "compared": 50,
+            "eligible": 83,
+            "concordance": 0.94
+          }
+        },
+        "delta_vs_local": [
+          -1.5084063525411082,
+          -3.002021734755953,
+          0.44229917632835036
+        ]
+      },
+      "local_area": {
+        "mae": 9.723249241435221,
+        "delta_mean": -3.134017667940029,
+        "interval_delta_mean": [
+          -6.140606921796271,
+          1.0608215822925122
+        ],
+        "families_better": 7,
+        "family_mae": {
+          "diff-win": 7.401580505421843,
+          "loss": 14.030766473167212,
+          "no-diag": 11.552679040389199,
+          "only-diag": 5.89062777996979,
+          "player1-2pieces": 8.167135140977,
+          "player1-constraintA": 8.522948877226478,
+          "player1-constraintB": 11.334273380109762,
+          "player2-2pieces": 9.42438416577182,
+          "rectangle-board": 7.0161232884523645,
+          "simple-win": 12.44003500361984
+        },
+        "within_family": {
+          "0": {
+            "compared": 83,
+            "eligible": 83,
+            "concordance": 0.7590361445783133
+          },
+          "5": {
+            "compared": 63,
+            "eligible": 83,
+            "concordance": 0.8412698412698413
+          },
+          "10": {
+            "compared": 44,
+            "eligible": 83,
+            "concordance": 0.8863636363636364
+          }
+        }
+      }
+    },
+    "expected_only_sensitivity": {
+      "0.3": {
+        "area": 12.172109122451738,
+        "local": 9.508713671170385,
+        "length": 12.089603442294715,
+        "language_pool": 8.192582306239887,
+        "local_language": 8.185055234809562
+      },
+      "30.0": {
+        "area": 12.327415988715668,
+        "local": 9.903889927805814,
+        "length": 12.426478366564114,
+        "language_pool": 9.928647083234173,
+        "local_language": 8.767935109521465
+      }
+    }
+  },
+  "trace": {
+    "sessions": 40,
+    "builds": {
+      "1.0.1-3": 4,
+      "1.0.1-4": 36
+    },
+    "device_sizes": [
+      84,
+      663
+    ],
+    "surveys": 747,
+    "two_labels": 307,
+    "overlap_confused_engaged": 97,
+    "assistance_sessions": 33,
+    "intervention_records": 100,
+    "confusion": {
+      "responses": 400,
+      "rate": 0.5275075623627961,
+      "prevalence": {
+        "brier": 0.2523517721951791,
+        "delta_clock": 0.009607939144461678,
+        "interval_delta_clock": [
+          -0.000859214764130311,
+          0.018463085044989617
+        ],
+        "selected": 202,
+        "top_rate": 0.5275075623627961,
+        "top_delta_clock": -0.14778013604990234,
+        "top_interval_vs_clock": [
+          -0.20634244720256362,
+          -0.08609058396043523
+        ]
+      },
+      "clock": {
+        "brier": 0.2427438330507175,
+        "delta_clock": 0.0,
+        "interval_delta_clock": [
+          0.0,
+          0.0
+        ],
+        "selected": 202,
+        "top_rate": 0.6752876984126984,
+        "top_delta_clock": 0.0,
+        "top_interval_vs_clock": [
+          0.0,
+          0.0
+        ]
+      },
+      "actions": {
+        "brier": 0.24101470504548642,
+        "delta_clock": -0.0017291280052310614,
+        "interval_delta_clock": [
+          -0.015121055736629616,
+          0.010500663335712123
+        ],
+        "selected": 202,
+        "top_rate": 0.6590873015873016,
+        "top_delta_clock": -0.016200396825396823,
+        "top_interval_vs_clock": [
+          -0.07640922619047619,
+          0.04512078373015871
+        ]
+      },
+      "combined": {
+        "brier": 0.23696599640779015,
+        "delta_clock": -0.005777836642927307,
+        "interval_delta_clock": [
+          -0.01322016452422346,
+          0.0016060351953048997
+        ],
+        "selected": 202,
+        "top_rate": 0.6818948412698412,
+        "top_delta_clock": 0.006607142857142856,
+        "top_interval_vs_clock": [
+          -0.04464285714285714,
+          0.057499999999999996
+        ],
+        "delta_vs_prevalence": [
+          -0.015385775787388986,
+          -0.027263705738420314,
+          -0.002366510308593983
+        ]
+      },
+      "prior_answers": {
+        "brier": 0.2043240549995861,
+        "delta_clock": -0.038419778051131365,
+        "interval_delta_clock": [
+          -0.059974018007181544,
+          -0.01791544720897742
+        ],
+        "selected": 202,
+        "top_rate": 0.6171329365079365,
+        "top_delta_clock": -0.0581547619047619,
+        "top_interval_vs_clock": [
+          -0.11762202380952382,
+          0.0037209821428571327
+        ]
+      },
+      "combined_prior": {
+        "brier": 0.1990677362876258,
+        "delta_clock": -0.04367609676309163,
+        "interval_delta_clock": [
+          -0.0643156739833231,
+          -0.023743505430689444
+        ],
+        "selected": 202,
+        "top_rate": 0.6673412698412698,
+        "top_delta_clock": -0.007946428571428573,
+        "top_interval_vs_clock": [
+          -0.06648883928571428,
+          0.05122023809523808
+        ],
+        "delta_vs_prior_answers": [
+          -0.00525631871196027,
+          -0.011799682153779073,
+          0.0012875961689902086
+        ]
+      },
+      "other_device_brier": {
+        "prevalence": {
+          "663": 0.2494787671030642,
+          "84": 0.2502214228117958
+        },
+        "clock": {
+          "663": 0.2696999473578641,
+          "84": 0.2933894408185632
+        },
+        "actions": {
+          "663": 0.24149493783334952,
+          "84": 0.23589509690567004
+        },
+        "combined": {
+          "663": 0.2689462657946196,
+          "84": 0.27947451072214063
+        }
+      },
+      "penalty_sensitivity": {
+        "2.0": {
+          "clock": 0.2427992681569867,
+          "combined": 0.23791418751473561
+        },
+        "200.0": {
+          "clock": 0.24373098080381211,
+          "combined": 0.23818963120641348
+        }
+      }
+    },
+    "engagement": {
+      "responses": 301,
+      "rate": 0.41564726632277366,
+      "prevalence": {
+        "brier": 0.24760079019435785,
+        "delta_clock": 0.0013666117757994978,
+        "interval_delta_clock": [
+          -0.004397934023334369,
+          0.0068745306637392695
+        ],
+        "selected": 202,
+        "top_rate": 0.4156472663227736,
+        "top_delta_clock": -0.13927336859786132,
+        "top_interval_vs_clock": [
+          -0.21159818514919754,
+          -0.07109095165758773
+        ]
+      },
+      "clock": {
+        "brier": 0.24623417841855838,
+        "delta_clock": 0.0,
+        "interval_delta_clock": [
+          0.0,
+          0.0
+        ],
+        "selected": 202,
+        "top_rate": 0.5549206349206349,
+        "top_delta_clock": 0.0,
+        "top_interval_vs_clock": [
+          0.0,
+          0.0
+        ]
+      },
+      "actions": {
+        "brier": 0.24234741251201514,
+        "delta_clock": -0.003886765906543286,
+        "interval_delta_clock": [
+          -0.014640469060173944,
+          0.0070535958225925064
+        ],
+        "selected": 202,
+        "top_rate": 0.5074702380952381,
+        "top_delta_clock": -0.047450396825396826,
+        "top_interval_vs_clock": [
+          -0.11342857142857142,
+          0.01818749999999996
+        ]
+      },
+      "combined": {
+        "brier": 0.24422717533480487,
+        "delta_clock": -0.0020070030837535655,
+        "interval_delta_clock": [
+          -0.01075753190157777,
+          0.0071616881160611184
+        ],
+        "selected": 202,
+        "top_rate": 0.5258333333333334,
+        "top_delta_clock": -0.029087301587301585,
+        "top_interval_vs_clock": [
+          -0.08802628968253967,
+          0.030001984126984103
+        ],
+        "delta_vs_prevalence": [
+          -0.0033736148595530633,
+          -0.011122308418340896,
+          0.00450767537784056
+        ]
+      },
+      "prior_answers": {
+        "brier": 0.1752391867779537,
+        "delta_clock": -0.07099499164060472,
+        "interval_delta_clock": [
+          -0.09569713398321311,
+          -0.04884942374346506
+        ],
+        "selected": 202,
+        "top_rate": 0.5171726190476191,
+        "top_delta_clock": -0.03774801587301588,
+        "top_interval_vs_clock": [
+          -0.09291840277777778,
+          0.017084821428571404
+        ]
+      },
+      "combined_prior": {
+        "brier": 0.17218878159521142,
+        "delta_clock": -0.07404539682334697,
+        "interval_delta_clock": [
+          -0.0972937697437698,
+          -0.0526967251519001
+        ],
+        "selected": 202,
+        "top_rate": 0.5458928571428572,
+        "top_delta_clock": -0.009027777777777777,
+        "top_interval_vs_clock": [
+          -0.06090277777777777,
+          0.0495885416666666
+        ],
+        "delta_vs_prior_answers": [
+          -0.003050405182742259,
+          -0.00906767315079784,
+          0.0032535303359698922
+        ]
+      },
+      "other_device_brier": {
+        "prevalence": {
+          "663": 0.25210082299172343,
+          "84": 0.23095430397194047
+        },
+        "clock": {
+          "663": 0.2540238635023433,
+          "84": 0.23759232087607482
+        },
+        "actions": {
+          "663": 0.2512234649545724,
+          "84": 0.23873526957803368
+        },
+        "combined": {
+          "663": 0.25456883578544404,
+          "84": 0.2432589346417834
+        }
+      },
+      "penalty_sensitivity": {
+        "2.0": {
+          "clock": 0.24657103546897668,
+          "combined": 0.24559789659841452
+        },
+        "200.0": {
+          "clock": 0.2459113456808982,
+          "combined": 0.24274211043803334
+        }
+      }
+    },
+    "frustration": {
+      "responses": 144,
+      "rate": 0.18411321631985586,
+      "prevalence": {
+        "brier": 0.15220165181152728,
+        "delta_clock": 0.0011132665745551874,
+        "interval_delta_clock": [
+          -0.0025082353155347114,
+          0.004905107972718296
+        ],
+        "selected": 202,
+        "top_rate": 0.18411321631985583,
+        "top_delta_clock": -0.027612974156334645,
+        "top_interval_vs_clock": [
+          -0.09100909592718301,
+          0.03287407138153996
+        ]
+      },
+      "clock": {
+        "brier": 0.15108838523697207,
+        "delta_clock": 0.0,
+        "interval_delta_clock": [
+          0.0,
+          0.0
+        ],
+        "selected": 202,
+        "top_rate": 0.21172619047619046,
+        "top_delta_clock": 0.0,
+        "top_interval_vs_clock": [
+          0.0,
+          0.0
+        ]
+      },
+      "actions": {
+        "brier": 0.1533829185518441,
+        "delta_clock": 0.0022945333148720027,
+        "interval_delta_clock": [
+          -0.002023177866803676,
+          0.0067122928703461605
+        ],
+        "selected": 202,
+        "top_rate": 0.15118055555555557,
+        "top_delta_clock": -0.060545634920634916,
+        "top_interval_vs_clock": [
+          -0.14979315476190475,
+          0.02125049603174603
+        ]
+      },
+      "combined": {
+        "brier": 0.15276096654442656,
+        "delta_clock": 0.001672581307454457,
+        "interval_delta_clock": [
+          2.82256722967795e-05,
+          0.0034799028778964877
+        ],
+        "selected": 202,
+        "top_rate": 0.19401785714285716,
+        "top_delta_clock": -0.017708333333333333,
+        "top_interval_vs_clock": [
+          -0.057499999999999996,
+          0.01958854166666659
+        ],
+        "delta_vs_prevalence": [
+          0.0005593147328992709,
+          -0.0034920094782725625,
+          0.004410409235763413
+        ]
+      },
+      "prior_answers": {
+        "brier": 0.12412800423637087,
+        "delta_clock": -0.02696038100060119,
+        "interval_delta_clock": [
+          -0.04312872560728911,
+          -0.013932098510880434
+        ],
+        "selected": 202,
+        "top_rate": 0.23901785714285712,
+        "top_delta_clock": 0.02729166666666666,
+        "top_interval_vs_clock": [
+          -0.022927083333333334,
+          0.08230208333333318
+        ]
+      },
+      "combined_prior": {
+        "brier": 0.12520833066841847,
+        "delta_clock": -0.025880054568553624,
+        "interval_delta_clock": [
+          -0.04234552867188824,
+          -0.012650237838268137
+        ],
+        "selected": 202,
+        "top_rate": 0.23356150793650796,
+        "top_delta_clock": 0.02183531746031745,
+        "top_interval_vs_clock": [
+          -0.030556547619047622,
+          0.08006994047619047
+        ],
+        "delta_vs_prior_answers": [
+          0.001080326432047569,
+          -0.0005835957539813534,
+          0.0029858286288352953
+        ]
+      },
+      "other_device_brier": {
+        "prevalence": {
+          "663": 0.1584622927119105,
+          "84": 0.22647529171859274
+        },
+        "clock": {
+          "663": 0.15784023863487404,
+          "84": 0.21900555967708843
+        },
+        "actions": {
+          "663": 0.16592808272694043,
+          "84": 0.22702724778395592
+        },
+        "combined": {
+          "663": 0.1617694206071113,
+          "84": 0.2196810052535617
+        }
+      },
+      "penalty_sensitivity": {
+        "2.0": {
+          "clock": 0.15113744925046174,
+          "combined": 0.15351022545694465
+        },
+        "200.0": {
+          "clock": 0.1512320830392949,
+          "combined": 0.15206153785415863
+        }
+      }
+    },
+    "boredom": {
+      "responses": 30,
+      "rate": 0.03816829216285737,
+      "prevalence": {
+        "brier": 0.03714567461029205,
+        "delta_clock": 5.409390625569371e-05,
+        "interval_delta_clock": [
+          -8.920980572653056e-05,
+          0.0002011368597649066
+        ],
+        "selected": 202,
+        "top_rate": 0.03816829216285737,
+        "top_delta_clock": -0.013111469741904525,
+        "top_interval_vs_clock": [
+          -0.03509662315300902,
+          0.00727379012976839
+        ]
+      },
+      "clock": {
+        "brier": 0.03709158070403635,
+        "delta_clock": 0.0,
+        "interval_delta_clock": [
+          0.0,
+          0.0
+        ],
+        "selected": 202,
+        "top_rate": 0.0512797619047619,
+        "top_delta_clock": 0.0,
+        "top_interval_vs_clock": [
+          0.0,
+          0.0
+        ]
+      },
+      "actions": {
+        "brier": 0.03753093776971795,
+        "delta_clock": 0.00043935706568159246,
+        "interval_delta_clock": [
+          0.0001316006674701952,
+          0.0007261023179404454
+        ],
+        "selected": 202,
+        "top_rate": 0.026041666666666664,
+        "top_delta_clock": -0.025238095238095237,
+        "top_interval_vs_clock": [
+          -0.05294717261904762,
+          -0.0016666666666666676
+        ]
+      },
+      "combined": {
+        "brier": 0.037519253889499886,
+        "delta_clock": 0.00042767318546353407,
+        "interval_delta_clock": [
+          0.00020123390128826244,
+          0.0006674426586214643
+        ],
+        "selected": 202,
+        "top_rate": 0.028125,
+        "top_delta_clock": -0.023154761904761907,
+        "top_interval_vs_clock": [
+          -0.048156250000000005,
+          -0.0035714285714285713
+        ],
+        "delta_vs_prevalence": [
+          0.00037357927920784036,
+          0.00014096156692794084,
+          0.0006243787133053811
+        ]
+      },
+      "prior_answers": {
+        "brier": 0.03552852044103917,
+        "delta_clock": -0.0015630602629971852,
+        "interval_delta_clock": [
+          -0.004900467618483582,
+          0.0004147216053597035
+        ],
+        "selected": 202,
+        "top_rate": 0.03294642857142857,
+        "top_delta_clock": -0.018333333333333333,
+        "top_interval_vs_clock": [
+          -0.04605208333333333,
+          0.004375
+        ]
+      },
+      "combined_prior": {
+        "brier": 0.03605632103867838,
+        "delta_clock": -0.0010352596653579675,
+        "interval_delta_clock": [
+          -0.003795458583315679,
+          0.0007206085270178822
+        ],
+        "selected": 202,
+        "top_rate": 0.018125,
+        "top_delta_clock": -0.0331547619047619,
+        "top_interval_vs_clock": [
+          -0.06354241071428571,
+          -0.00625
+        ],
+        "delta_vs_prior_answers": [
+          0.0005278005976392177,
+          0.00010564987142672835,
+          0.001240464529234274
+        ]
+      },
+      "other_device_brier": {
+        "prevalence": {
+          "663": 0.03893986020283514,
+          "84": 0.020254866892042346
+        },
+        "clock": {
+          "663": 0.038924707793213664,
+          "84": 0.02030024690082595
+        },
+        "actions": {
+          "663": 0.039030459145783694,
+          "84": 0.020625008083637607
+        },
+        "combined": {
+          "663": 0.0390138822128656,
+          "84": 0.02071869076579351
+        }
+      },
+      "penalty_sensitivity": {
+        "2.0": {
+          "clock": 0.037146517559809286,
+          "combined": 0.038010073361185705
+        },
+        "200.0": {
+          "clock": 0.0371062064866747,
+          "combined": 0.03716068645284022
+        }
+      }
+    },
+    "neutral": {
+      "responses": 179,
+      "rate": 0.23518104182072247,
+      "prevalence": {
+        "brier": 0.1827012694107782,
+        "delta_clock": 0.001226654661866098,
+        "interval_delta_clock": [
+          -0.00280143598634444,
+          0.005284549660661357
+        ],
+        "selected": 202,
+        "top_rate": 0.23518104182072247,
+        "top_delta_clock": -0.07010665659197594,
+        "top_interval_vs_clock": [
+          -0.1269467027342974,
+          -0.013488694438665856
+        ]
+      },
+      "clock": {
+        "brier": 0.18147461474891208,
+        "delta_clock": 0.0,
+        "interval_delta_clock": [
+          0.0,
+          0.0
+        ],
+        "selected": 202,
+        "top_rate": 0.3052876984126984,
+        "top_delta_clock": 0.0,
+        "top_interval_vs_clock": [
+          0.0,
+          0.0
+        ]
+      },
+      "actions": {
+        "brier": 0.18308744193829654,
+        "delta_clock": 0.001612827189384477,
+        "interval_delta_clock": [
+          -0.0032243490187790973,
+          0.00665698449110735
+        ],
+        "selected": 202,
+        "top_rate": 0.29990079365079364,
+        "top_delta_clock": -0.005386904761904765,
+        "top_interval_vs_clock": [
+          -0.0580372023809524,
+          0.04521354166666659
+        ]
+      },
+      "combined": {
+        "brier": 0.18296386673504011,
+        "delta_clock": 0.001489251986128071,
+        "interval_delta_clock": [
+          -0.0011727211563383774,
+          0.004490104201408924
+        ],
+        "selected": 202,
+        "top_rate": 0.31202380952380954,
+        "top_delta_clock": 0.006736111111111112,
+        "top_interval_vs_clock": [
+          -0.028335069444444444,
+          0.04131944444444444
+        ],
+        "delta_vs_prevalence": [
+          0.00026259732426197317,
+          -0.004798862953912477,
+          0.005488598240621418
+        ]
+      },
+      "prior_answers": {
+        "brier": 0.14920803227978835,
+        "delta_clock": -0.03226658246912373,
+        "interval_delta_clock": [
+          -0.06165319684722339,
+          -0.009425478729606888
+        ],
+        "selected": 202,
+        "top_rate": 0.29067460317460314,
+        "top_delta_clock": -0.014613095238095248,
+        "top_interval_vs_clock": [
+          -0.06729389880952381,
+          0.040386904761904756
+        ]
+      },
+      "combined_prior": {
+        "brier": 0.15081246989474056,
+        "delta_clock": -0.030662144854171514,
+        "interval_delta_clock": [
+          -0.05836981695087065,
+          -0.008921510245381141
+        ],
+        "selected": 202,
+        "top_rate": 0.2825496031746032,
+        "top_delta_clock": -0.022738095238095234,
+        "top_interval_vs_clock": [
+          -0.07800967261904761,
+          0.03428720238095236
+        ],
+        "delta_vs_prior_answers": [
+          0.0016044376149522213,
+          -0.0005674564581696101,
+          0.0042596933023287984
+        ]
+      },
+      "other_device_brier": {
+        "prevalence": {
+          "663": 0.18138870971337662,
+          "84": 0.17009898117387012
+        },
+        "clock": {
+          "663": 0.18575659706174535,
+          "84": 0.16330913858128604
+        },
+        "actions": {
+          "663": 0.18074570387993585,
+          "84": 0.16390416516070028
+        },
+        "combined": {
+          "663": 0.18517273987645455,
+          "84": 0.16015500694354423
+        }
+      },
+      "penalty_sensitivity": {
+        "2.0": {
+          "clock": 0.18175779295015526,
+          "combined": 0.18411532837045425
+        },
+        "200.0": {
+          "clock": 0.18135649499099032,
+          "combined": 0.18170686366794803
+        }
+      }
+    },
+    "end_enjoyment": {
+      "sessions": 32,
+      "missing": 8,
+      "rho": {
+        "confusion": -0.3234902163080245,
+        "engagement": 0.5741629542270379,
+        "frustration": -0.5299027997952095,
+        "boredom": -0.41464376013669835,
+        "neutral": 0.12959369361824466,
+        "prompt_count": -0.14378294076032225,
+        "failures_per_window": 0.0709866231363791,
+        "presses_per_window": 0.2922188131628843
+      }
+    }
+  }
+}

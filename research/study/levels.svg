@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="267" viewBox="0 0 900 267" role="img">
+<title>How much does difficulty help predict player votes?</title>
+<rect x="0" y="0" width="900" height="267" rx="12" fill="#f5f8fa"/>
+<text x="26" y="35" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#132f42">How much does difficulty help predict player votes?</text>
+<text x="26" y="62" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#445565">Reduction in squared error from a quadratic difficulty model versus a training mean. Higher is better.</text>
+<text x="26" y="102" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Puzzle • like share</text>
+<rect x="258" y="84" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="84" width="339.286" height="24" fill="#166c70"/>
+<text x="615" y="102" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">19.783%</text>
+<text x="700" y="102" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">7,994 levels</text>
+<text x="26" y="145" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Racing • award count</text>
+<rect x="258" y="127" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="127" width="26.183" height="24" fill="#166c70"/>
+<text x="615" y="145" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">1.527%</text>
+<text x="700" y="145" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">138,662 levels</text>
+<text x="26" y="188" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Platformer • star rate</text>
+<rect x="258" y="170" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="170" width="1.092" height="24" fill="#166c70"/>
+<text x="615" y="188" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">0.064%</text>
+<text x="700" y="188" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">115,032 levels</text>
+<text x="26" y="245" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#435768">Five folds grouped by creator. Bars start at zero. Each game has a different voting system and difficulty measure. Study C.</text>
+</svg>

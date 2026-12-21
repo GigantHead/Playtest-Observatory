@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="396" viewBox="0 0 900 396" role="img">
+<title>Predicting average ratings after play</title>
+<rect x="0" y="0" width="900" height="396" rx="12" fill="#f5f8fa"/>
+<text x="26" y="35" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#132f42">Predicting average ratings after play</text>
+<text x="26" y="62" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#445565">Mean absolute error in rating points, 0 to 100. Lower is better. All bars start at zero.</text>
+<text x="26" y="102" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Training mean</text>
+<rect x="258" y="84" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="84" width="314.497" height="24" fill="#166c70"/>
+<text x="615" y="102" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">11.00</text>
+<text x="700" y="102" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">Baseline</text>
+<text x="26" y="145" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Board area</text>
+<rect x="258" y="127" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="127" width="286.020" height="24" fill="#166c70"/>
+<text x="615" y="145" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">10.01</text>
+<text x="700" y="145" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">8 of 10 families</text>
+<text x="26" y="188" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Simulated length</text>
+<rect x="258" y="170" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="170" width="285.685" height="24" fill="#166c70"/>
+<text x="615" y="188" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">9.99</text>
+<text x="700" y="188" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">5 of 10 families</text>
+<text x="26" y="231" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Bounded simulation</text>
+<rect x="258" y="213" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="213" width="226.165" height="24" fill="#166c70"/>
+<text x="615" y="231" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">7.91</text>
+<text x="700" y="231" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">8 of 10 families</text>
+<text x="26" y="274" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Archived model pool</text>
+<rect x="258" y="256" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="256" width="212.208" height="24" fill="#166c70"/>
+<text x="615" y="274" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">7.42</text>
+<text x="700" y="274" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">7 of 10 families</text>
+<text x="26" y="317" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#132f42">Simulation + model pool</text>
+<rect x="258" y="299" width="343" height="24" fill="#dbe6ec" rx="2"/>
+<rect x="258" y="299" width="204.502" height="24" fill="#166c70"/>
+<text x="615" y="317" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#132f42">7.15</text>
+<text x="700" y="317" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#435768">7 of 10 families</text>
+<text x="26" y="374" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#435768">41 rule variants. The right column counts families where that method beat the training mean. Study A.</text>
+</svg>

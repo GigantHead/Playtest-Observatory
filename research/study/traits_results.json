@@ -1,0 +1,271 @@
+{
+  "all": {
+    "n": 332,
+    "trait_means": {
+      "Score_Action": 64.83935742966867,
+      "Score_Social": 51.36546184730121,
+      "Score_Immersion": 77.71084337323191,
+      "Score_Goal": 58.202811244939745,
+      "Score_Aesthetic": 80.12048192777108
+    },
+    "style_means": {
+      "Styles_Casual": 63.00200803201806,
+      "Styles_Solo": 86.06091030698789,
+      "Styles_Multiplayer": 56.643239625240945,
+      "Styles_Community": 52.05823293154218,
+      "Styles_Abstract": 62.63386880869277,
+      "Score_Puzzle": 76.33032128481925
+    },
+    "challenge_quartiles": [
+      53.33333333,
+      66.66666667,
+      80.0
+    ],
+    "social_quartiles": [
+      33.33333333,
+      53.33333333,
+      70.0
+    ],
+    "narrative_quartiles": [
+      66.66666667,
+      83.33333333,
+      93.33333333
+    ]
+  },
+  "mentioned": {
+    "n": 16,
+    "trait_means": {
+      "Score_Action": 82.708333333125,
+      "Score_Social": 54.58333333375,
+      "Score_Immersion": 75.41666666625001,
+      "Score_Goal": 62.08333333249999,
+      "Score_Aesthetic": 80.833333333125
+    },
+    "style_means": {
+      "Styles_Casual": 43.749999999375,
+      "Styles_Solo": 90.97222222062501,
+      "Styles_Multiplayer": 57.98611111125001,
+      "Styles_Community": 59.02777777875001,
+      "Styles_Abstract": 66.319444444375,
+      "Score_Puzzle": 79.16666666625
+    },
+    "challenge_quartiles": [
+      76.66666667,
+      80.0,
+      93.33333333
+    ],
+    "social_quartiles": [
+      46.66666667,
+      56.66666667,
+      60.833333332500004
+    ],
+    "narrative_quartiles": [
+      69.1666666675,
+      76.66666666500001,
+      86.66666667
+    ]
+  },
+  "other": {
+    "n": 316,
+    "trait_means": {
+      "Score_Action": 63.93459915607595,
+      "Score_Social": 51.2025316454557,
+      "Score_Immersion": 77.82700421915504,
+      "Score_Goal": 58.00632911392405,
+      "Score_Aesthetic": 80.08438818572785
+    },
+    "style_means": {
+      "Styles_Casual": 63.97679324886075,
+      "Styles_Solo": 85.81223628604424,
+      "Styles_Multiplayer": 56.57524613227847,
+      "Styles_Community": 51.7053445848481,
+      "Styles_Abstract": 62.44725738410127,
+      "Score_Puzzle": 76.18670886044302
+    },
+    "challenge_quartiles": [
+      53.33333333,
+      66.66666667,
+      76.66666667
+    ],
+    "social_quartiles": [
+      33.33333333,
+      53.33333333,
+      70.0
+    ],
+    "narrative_quartiles": [
+      66.66666667,
+      83.33333333,
+      93.33333333
+    ]
+  },
+  "high": {
+    "n": 84,
+    "trait_means": {
+      "Score_Action": 86.82539682499998,
+      "Score_Social": 58.412698412821456,
+      "Score_Immersion": 78.92857142857144,
+      "Score_Goal": 59.72222222250001,
+      "Score_Aesthetic": 82.93650793726191
+    },
+    "style_means": {
+      "Styles_Casual": 55.753968253809525,
+      "Styles_Solo": 91.13756613666663,
+      "Styles_Multiplayer": 65.07936507907142,
+      "Styles_Community": 57.671957671738106,
+      "Styles_Abstract": 65.93915343916667,
+      "Score_Puzzle": 82.3412698408333
+    },
+    "challenge_quartiles": [
+      82.4999999975,
+      86.66666667,
+      90.0
+    ],
+    "social_quartiles": [
+      45.833333335,
+      60.0,
+      76.66666667
+    ],
+    "narrative_quartiles": [
+      69.1666666675,
+      83.33333333,
+      93.33333333
+    ]
+  },
+  "high_less_social": {
+    "n": 15,
+    "trait_means": {
+      "Score_Action": 86.22222222133334,
+      "Score_Social": 17.111111110466666,
+      "Score_Immersion": 83.33333333266665,
+      "Score_Goal": 65.555555556,
+      "Score_Aesthetic": 83.33333333333333
+    },
+    "style_means": {
+      "Styles_Casual": 33.33333333466666,
+      "Styles_Solo": 93.70370370266666,
+      "Styles_Multiplayer": 24.07407407346667,
+      "Styles_Community": 39.62962962973334,
+      "Styles_Abstract": 57.77777777866666,
+      "Score_Puzzle": 77.03703703666666
+    },
+    "challenge_quartiles": [
+      80.0,
+      83.33333333,
+      90.0
+    ],
+    "social_quartiles": [
+      5.0,
+      23.33333333,
+      28.333333335
+    ],
+    "narrative_quartiles": [
+      78.33333333,
+      83.33333333,
+      98.33333333499999
+    ]
+  },
+  "high_more_social": {
+    "n": 30,
+    "trait_means": {
+      "Score_Action": 86.66666666633336,
+      "Score_Social": 82.88888888933333,
+      "Score_Immersion": 75.22222222233333,
+      "Score_Goal": 57.111111112,
+      "Score_Aesthetic": 83.77777777966666
+    },
+    "style_means": {
+      "Styles_Casual": 64.44444444433333,
+      "Styles_Solo": 88.33333333233335,
+      "Styles_Multiplayer": 84.99999999933335,
+      "Styles_Community": 67.03703703666666,
+      "Styles_Abstract": 68.148148148,
+      "Score_Puzzle": 83.88888888833335
+    },
+    "challenge_quartiles": [
+      80.8333333325,
+      86.66666667,
+      90.0
+    ],
+    "social_quartiles": [
+      76.66666667,
+      83.33333333,
+      89.1666666675
+    ],
+    "narrative_quartiles": [
+      66.66666667,
+      76.66666667,
+      89.1666666675
+    ]
+  },
+  "challenge_difference": [
+    18.77373417704905,
+    13.356803796872818,
+    24.41989715194937
+  ],
+  "high_challenge_social_style_gap": {
+    "Styles_Casual": [
+      31.111111109666666,
+      14.444444443324985,
+      47.22222222133333
+    ],
+    "Styles_Solo": [
+      -5.370370370333319,
+      -10.555555554333338,
+      -3.333298081997782e-10
+    ],
+    "Styles_Multiplayer": [
+      60.925925925866686,
+      51.11111111233166,
+      70.18518518440167
+    ],
+    "Styles_Community": [
+      27.40740740693331,
+      16.106481479758337,
+      38.88888888687001
+    ],
+    "Styles_Abstract": [
+      10.370370369333337,
+      -0.7407407426833259,
+      21.851851850675004
+    ],
+    "Score_Puzzle": [
+      6.851851851666694,
+      -4.074074073999995,
+      17.962962962666666
+    ]
+  },
+  "high_challenge_share_mention": 9,
+  "challenge_social_rho": 0.22302218848659505,
+  "cv": {
+    "Styles_Casual": {
+      "mean": 0.0,
+      "challenge": 0.022788980097876776,
+      "all_traits": 0.036262229071996055
+    },
+    "Styles_Solo": {
+      "mean": 0.0,
+      "challenge": 0.05096605566232948,
+      "all_traits": 0.18886447464627332
+    },
+    "Styles_Multiplayer": {
+      "mean": 0.0,
+      "challenge": 0.0634133390512771,
+      "all_traits": 0.6668346014728554
+    },
+    "Styles_Community": {
+      "mean": 0.0,
+      "challenge": 0.0667894834487992,
+      "all_traits": 0.22129500051930917
+    },
+    "Styles_Abstract": {
+      "mean": 0.0,
+      "challenge": 0.013868895649440383,
+      "all_traits": 0.00019213083248970086
+    },
+    "Score_Puzzle": {
+      "mean": 0.0,
+      "challenge": 0.048663094442599863,
+      "all_traits": 0.0583896276572351
+    }
+  }
+}
