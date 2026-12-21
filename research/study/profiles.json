@@ -1,0 +1,986 @@
+{
+  "engine": "sky-relay/1",
+  "base": 62000,
+  "stride": 100003,
+  "blocks": 64,
+  "repetitions": 2000,
+  "flights": 768,
+  "challenge": {
+    "negativeControls": 599500,
+    "overall": {
+      "commands": {
+        "neural": {
+          "positions": 119900,
+          "singles": 178645,
+          "different": 25262,
+          "ordered": 5670,
+          "swapped": 602,
+          "flagged": 9491,
+          "falseAlarms": 18979,
+          "commandAgreement": 74.497,
+          "correctPair": 22.445,
+          "wrongOrder": 2.383,
+          "recall": 37.57,
+          "falsePositive": 20.054
+        },
+        "adapted": {
+          "positions": 119900,
+          "singles": 177749,
+          "different": 25262,
+          "ordered": 8503,
+          "swapped": 728,
+          "flagged": 13650,
+          "falseAlarms": 24547,
+          "commandAgreement": 74.124,
+          "correctPair": 33.659,
+          "wrongOrder": 2.882,
+          "recall": 54.034,
+          "falsePositive": 25.938
+        },
+        "reflex": {
+          "positions": 119900,
+          "singles": 189532,
+          "different": 25262,
+          "ordered": 6741,
+          "swapped": 9,
+          "flagged": 8120,
+          "falseAlarms": 659,
+          "commandAgreement": 79.038,
+          "correctPair": 26.684,
+          "wrongOrder": 0.036,
+          "recall": 32.143,
+          "falsePositive": 0.696
+        },
+        "direct": {
+          "positions": 119900,
+          "singles": 96516,
+          "different": 25262,
+          "ordered": 0,
+          "swapped": 0,
+          "flagged": 0,
+          "falseAlarms": 0,
+          "commandAgreement": 40.249,
+          "correctPair": 0,
+          "wrongOrder": 0,
+          "recall": 0,
+          "falsePositive": 0
+        }
+      },
+      "routes": {
+        "neural": {
+          "positions": 6795,
+          "singles": 9902,
+          "different": 899,
+          "ordered": 297,
+          "swapped": 0,
+          "flagged": 297,
+          "falseAlarms": 2964,
+          "commandAgreement": 72.862,
+          "correctPair": 33.037,
+          "wrongOrder": 0,
+          "recall": 33.037,
+          "falsePositive": 50.271
+        },
+        "adapted": {
+          "positions": 6795,
+          "singles": 10732,
+          "different": 899,
+          "ordered": 813,
+          "swapped": 0,
+          "flagged": 813,
+          "falseAlarms": 2770,
+          "commandAgreement": 78.97,
+          "correctPair": 90.434,
+          "wrongOrder": 0,
+          "recall": 90.434,
+          "falsePositive": 46.981
+        },
+        "reflex": {
+          "positions": 6795,
+          "singles": 13590,
+          "different": 899,
+          "ordered": 899,
+          "swapped": 0,
+          "flagged": 899,
+          "falseAlarms": 0,
+          "commandAgreement": 100,
+          "correctPair": 100,
+          "wrongOrder": 0,
+          "recall": 100,
+          "falsePositive": 0
+        },
+        "direct": {
+          "positions": 6795,
+          "singles": 913,
+          "different": 899,
+          "ordered": 0,
+          "swapped": 0,
+          "flagged": 0,
+          "falseAlarms": 0,
+          "commandAgreement": 6.718,
+          "correctPair": 0,
+          "wrongOrder": 0,
+          "recall": 0,
+          "falsePositive": 0
+        }
+      }
+    },
+    "bySkill": [
+      {
+        "commands": {
+          "neural": {
+            "positions": 24314,
+            "singles": 35446,
+            "different": 9646,
+            "ordered": 2670,
+            "swapped": 182,
+            "flagged": 4131,
+            "falseAlarms": 3107,
+            "commandAgreement": 72.892,
+            "correctPair": 27.68,
+            "wrongOrder": 1.887,
+            "recall": 42.826,
+            "falsePositive": 21.182
+          },
+          "adapted": {
+            "positions": 24314,
+            "singles": 36535,
+            "different": 9646,
+            "ordered": 3328,
+            "swapped": 467,
+            "flagged": 5510,
+            "falseAlarms": 3888,
+            "commandAgreement": 75.132,
+            "correctPair": 34.501,
+            "wrongOrder": 4.841,
+            "recall": 57.122,
+            "falsePositive": 26.507
+          },
+          "reflex": {
+            "positions": 24314,
+            "singles": 34770,
+            "different": 9646,
+            "ordered": 797,
+            "swapped": 0,
+            "flagged": 1288,
+            "falseAlarms": 104,
+            "commandAgreement": 71.502,
+            "correctPair": 8.262,
+            "wrongOrder": 0,
+            "recall": 13.353,
+            "falsePositive": 0.709
+          },
+          "direct": {
+            "positions": 24314,
+            "singles": 22808,
+            "different": 9646,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 46.903,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        },
+        "routes": {
+          "neural": {
+            "positions": 2176,
+            "singles": 3134,
+            "different": 283,
+            "ordered": 95,
+            "swapped": 0,
+            "flagged": 95,
+            "falseAlarms": 954,
+            "commandAgreement": 72.013,
+            "correctPair": 33.569,
+            "wrongOrder": 0,
+            "recall": 33.569,
+            "falsePositive": 50.396
+          },
+          "adapted": {
+            "positions": 2176,
+            "singles": 3358,
+            "different": 283,
+            "ordered": 227,
+            "swapped": 0,
+            "flagged": 227,
+            "falseAlarms": 936,
+            "commandAgreement": 77.16,
+            "correctPair": 80.212,
+            "wrongOrder": 0,
+            "recall": 80.212,
+            "falsePositive": 49.445
+          },
+          "reflex": {
+            "positions": 2176,
+            "singles": 4352,
+            "different": 283,
+            "ordered": 283,
+            "swapped": 0,
+            "flagged": 283,
+            "falseAlarms": 0,
+            "commandAgreement": 100,
+            "correctPair": 100,
+            "wrongOrder": 0,
+            "recall": 100,
+            "falsePositive": 0
+          },
+          "direct": {
+            "positions": 2176,
+            "singles": 297,
+            "different": 283,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 6.824,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        }
+      },
+      {
+        "commands": {
+          "neural": {
+            "positions": 35773,
+            "singles": 52086,
+            "different": 6198,
+            "ordered": 854,
+            "swapped": 164,
+            "flagged": 1930,
+            "falseAlarms": 6526,
+            "commandAgreement": 72.801,
+            "correctPair": 13.779,
+            "wrongOrder": 2.646,
+            "recall": 31.139,
+            "falsePositive": 22.066
+          },
+          "adapted": {
+            "positions": 35773,
+            "singles": 52575,
+            "different": 6198,
+            "ordered": 1579,
+            "swapped": 163,
+            "flagged": 2835,
+            "falseAlarms": 7867,
+            "commandAgreement": 73.484,
+            "correctPair": 25.476,
+            "wrongOrder": 2.63,
+            "recall": 45.741,
+            "falsePositive": 26.6
+          },
+          "reflex": {
+            "positions": 35773,
+            "singles": 57352,
+            "different": 6198,
+            "ordered": 1632,
+            "swapped": 2,
+            "flagged": 1930,
+            "falseAlarms": 119,
+            "commandAgreement": 80.161,
+            "correctPair": 26.331,
+            "wrongOrder": 0.032,
+            "recall": 31.139,
+            "falsePositive": 0.402
+          },
+          "direct": {
+            "positions": 35773,
+            "singles": 30474,
+            "different": 6198,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 42.594,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        },
+        "routes": {
+          "neural": {
+            "positions": 2315,
+            "singles": 3416,
+            "different": 266,
+            "ordered": 84,
+            "swapped": 0,
+            "flagged": 84,
+            "falseAlarms": 1004,
+            "commandAgreement": 73.78,
+            "correctPair": 31.579,
+            "wrongOrder": 0,
+            "recall": 31.579,
+            "falsePositive": 49
+          },
+          "adapted": {
+            "positions": 2315,
+            "singles": 3700,
+            "different": 266,
+            "ordered": 255,
+            "swapped": 0,
+            "flagged": 255,
+            "falseAlarms": 919,
+            "commandAgreement": 79.914,
+            "correctPair": 95.865,
+            "wrongOrder": 0,
+            "recall": 95.865,
+            "falsePositive": 44.851
+          },
+          "reflex": {
+            "positions": 2315,
+            "singles": 4630,
+            "different": 266,
+            "ordered": 266,
+            "swapped": 0,
+            "flagged": 266,
+            "falseAlarms": 0,
+            "commandAgreement": 100,
+            "correctPair": 100,
+            "wrongOrder": 0,
+            "recall": 100,
+            "falsePositive": 0
+          },
+          "direct": {
+            "positions": 2315,
+            "singles": 266,
+            "different": 266,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 5.745,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        }
+      },
+      {
+        "commands": {
+          "neural": {
+            "positions": 59813,
+            "singles": 91113,
+            "different": 9418,
+            "ordered": 2146,
+            "swapped": 256,
+            "flagged": 3430,
+            "falseAlarms": 9346,
+            "commandAgreement": 76.165,
+            "correctPair": 22.786,
+            "wrongOrder": 2.718,
+            "recall": 36.42,
+            "falsePositive": 18.545
+          },
+          "adapted": {
+            "positions": 59813,
+            "singles": 88639,
+            "different": 9418,
+            "ordered": 3596,
+            "swapped": 98,
+            "flagged": 5305,
+            "falseAlarms": 12792,
+            "commandAgreement": 74.097,
+            "correctPair": 38.182,
+            "wrongOrder": 1.041,
+            "recall": 56.328,
+            "falsePositive": 25.383
+          },
+          "reflex": {
+            "positions": 59813,
+            "singles": 97410,
+            "different": 9418,
+            "ordered": 4312,
+            "swapped": 7,
+            "flagged": 4902,
+            "falseAlarms": 436,
+            "commandAgreement": 81.429,
+            "correctPair": 45.785,
+            "wrongOrder": 0.074,
+            "recall": 52.049,
+            "falsePositive": 0.865
+          },
+          "direct": {
+            "positions": 59813,
+            "singles": 43234,
+            "different": 9418,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 36.141,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        },
+        "routes": {
+          "neural": {
+            "positions": 2304,
+            "singles": 3352,
+            "different": 350,
+            "ordered": 118,
+            "swapped": 0,
+            "flagged": 118,
+            "falseAlarms": 1006,
+            "commandAgreement": 72.743,
+            "correctPair": 33.714,
+            "wrongOrder": 0,
+            "recall": 33.714,
+            "falsePositive": 51.484
+          },
+          "adapted": {
+            "positions": 2304,
+            "singles": 3674,
+            "different": 350,
+            "ordered": 331,
+            "swapped": 0,
+            "flagged": 331,
+            "falseAlarms": 915,
+            "commandAgreement": 79.731,
+            "correctPair": 94.571,
+            "wrongOrder": 0,
+            "recall": 94.571,
+            "falsePositive": 46.827
+          },
+          "reflex": {
+            "positions": 2304,
+            "singles": 4608,
+            "different": 350,
+            "ordered": 350,
+            "swapped": 0,
+            "flagged": 350,
+            "falseAlarms": 0,
+            "commandAgreement": 100,
+            "correctPair": 100,
+            "wrongOrder": 0,
+            "recall": 100,
+            "falsePositive": 0
+          },
+          "direct": {
+            "positions": 2304,
+            "singles": 350,
+            "different": 350,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 7.595,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        }
+      }
+    ],
+    "mixedMinusOriginal": {
+      "commands": {
+        "delta": 11.214,
+        "lo": 10.345,
+        "hi": 12.126
+      },
+      "routes": {
+        "delta": 57.397,
+        "lo": 53.481,
+        "hi": 61.616
+      }
+    }
+  },
+  "trained": {
+    "negativeControls": 596550,
+    "overall": {
+      "commands": {
+        "neural": {
+          "positions": 119310,
+          "singles": 210417,
+          "different": 62931,
+          "ordered": 52129,
+          "swapped": 292,
+          "flagged": 56787,
+          "falseAlarms": 6916,
+          "commandAgreement": 88.181,
+          "correctPair": 82.835,
+          "wrongOrder": 0.464,
+          "recall": 90.237,
+          "falsePositive": 12.267
+        },
+        "adapted": {
+          "positions": 119310,
+          "singles": 213467,
+          "different": 62931,
+          "ordered": 53290,
+          "swapped": 180,
+          "flagged": 57562,
+          "falseAlarms": 6142,
+          "commandAgreement": 89.459,
+          "correctPair": 84.68,
+          "wrongOrder": 0.286,
+          "recall": 91.468,
+          "falsePositive": 10.894
+        },
+        "reflex": {
+          "positions": 119310,
+          "singles": 195791,
+          "different": 62931,
+          "ordered": 43470,
+          "swapped": 68,
+          "flagged": 52445,
+          "falseAlarms": 4250,
+          "commandAgreement": 82.051,
+          "correctPair": 69.076,
+          "wrongOrder": 0.108,
+          "recall": 83.337,
+          "falsePositive": 7.538
+        },
+        "direct": {
+          "positions": 119310,
+          "singles": 125357,
+          "different": 62931,
+          "ordered": 0,
+          "swapped": 0,
+          "flagged": 0,
+          "falseAlarms": 0,
+          "commandAgreement": 52.534,
+          "correctPair": 0,
+          "wrongOrder": 0,
+          "recall": 0,
+          "falsePositive": 0
+        }
+      },
+      "routes": {
+        "neural": {
+          "positions": 7012,
+          "singles": 13919,
+          "different": 6681,
+          "ordered": 6598,
+          "swapped": 0,
+          "flagged": 6598,
+          "falseAlarms": 22,
+          "commandAgreement": 99.251,
+          "correctPair": 98.758,
+          "wrongOrder": 0,
+          "recall": 98.758,
+          "falsePositive": 6.647
+        },
+        "adapted": {
+          "positions": 7012,
+          "singles": 14002,
+          "different": 6681,
+          "ordered": 6662,
+          "swapped": 0,
+          "flagged": 6662,
+          "falseAlarms": 3,
+          "commandAgreement": 99.843,
+          "correctPair": 99.716,
+          "wrongOrder": 0,
+          "recall": 99.716,
+          "falsePositive": 0.906
+        },
+        "reflex": {
+          "positions": 7012,
+          "singles": 14024,
+          "different": 6681,
+          "ordered": 6681,
+          "swapped": 0,
+          "flagged": 6681,
+          "falseAlarms": 0,
+          "commandAgreement": 100,
+          "correctPair": 100,
+          "wrongOrder": 0,
+          "recall": 100,
+          "falsePositive": 0
+        },
+        "direct": {
+          "positions": 7012,
+          "singles": 6733,
+          "different": 6681,
+          "ordered": 0,
+          "swapped": 0,
+          "flagged": 0,
+          "falseAlarms": 0,
+          "commandAgreement": 48.011,
+          "correctPair": 0,
+          "wrongOrder": 0,
+          "recall": 0,
+          "falsePositive": 0
+        }
+      }
+    },
+    "bySkill": [
+      {
+        "commands": {
+          "neural": {
+            "positions": 24392,
+            "singles": 45385,
+            "different": 12277,
+            "ordered": 10497,
+            "swapped": 90,
+            "flagged": 11236,
+            "falseAlarms": 1074,
+            "commandAgreement": 93.033,
+            "correctPair": 85.501,
+            "wrongOrder": 0.733,
+            "recall": 91.521,
+            "falsePositive": 8.865
+          },
+          "adapted": {
+            "positions": 24392,
+            "singles": 46379,
+            "different": 12277,
+            "ordered": 10851,
+            "swapped": 19,
+            "flagged": 11381,
+            "falseAlarms": 715,
+            "commandAgreement": 95.07,
+            "correctPair": 88.385,
+            "wrongOrder": 0.155,
+            "recall": 92.702,
+            "falsePositive": 5.902
+          },
+          "reflex": {
+            "positions": 24392,
+            "singles": 36224,
+            "different": 12277,
+            "ordered": 5408,
+            "swapped": 0,
+            "flagged": 8719,
+            "falseAlarms": 779,
+            "commandAgreement": 74.254,
+            "correctPair": 44.05,
+            "wrongOrder": 0,
+            "recall": 71.019,
+            "falsePositive": 6.43
+          },
+          "direct": {
+            "positions": 24392,
+            "singles": 27743,
+            "different": 12277,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 56.869,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        },
+        "routes": {
+          "neural": {
+            "positions": 2375,
+            "singles": 4681,
+            "different": 2299,
+            "ordered": 2239,
+            "swapped": 0,
+            "flagged": 2239,
+            "falseAlarms": 9,
+            "commandAgreement": 98.547,
+            "correctPair": 97.39,
+            "wrongOrder": 0,
+            "recall": 97.39,
+            "falsePositive": 11.842
+          },
+          "adapted": {
+            "positions": 2375,
+            "singles": 4739,
+            "different": 2299,
+            "ordered": 2289,
+            "swapped": 0,
+            "flagged": 2289,
+            "falseAlarms": 1,
+            "commandAgreement": 99.768,
+            "correctPair": 99.565,
+            "wrongOrder": 0,
+            "recall": 99.565,
+            "falsePositive": 1.316
+          },
+          "reflex": {
+            "positions": 2375,
+            "singles": 4750,
+            "different": 2299,
+            "ordered": 2299,
+            "swapped": 0,
+            "flagged": 2299,
+            "falseAlarms": 0,
+            "commandAgreement": 100,
+            "correctPair": 100,
+            "wrongOrder": 0,
+            "recall": 100,
+            "falsePositive": 0
+          },
+          "direct": {
+            "positions": 2375,
+            "singles": 2349,
+            "different": 2299,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 49.453,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        }
+      },
+      {
+        "commands": {
+          "neural": {
+            "positions": 35185,
+            "singles": 62148,
+            "different": 18525,
+            "ordered": 15692,
+            "swapped": 69,
+            "flagged": 16958,
+            "falseAlarms": 1761,
+            "commandAgreement": 88.316,
+            "correctPair": 84.707,
+            "wrongOrder": 0.372,
+            "recall": 91.541,
+            "falsePositive": 10.57
+          },
+          "adapted": {
+            "positions": 35185,
+            "singles": 62664,
+            "different": 18525,
+            "ordered": 15931,
+            "swapped": 43,
+            "flagged": 17031,
+            "falseAlarms": 1742,
+            "commandAgreement": 89.049,
+            "correctPair": 85.997,
+            "wrongOrder": 0.232,
+            "recall": 91.935,
+            "falsePositive": 10.456
+          },
+          "reflex": {
+            "positions": 35185,
+            "singles": 57553,
+            "different": 18525,
+            "ordered": 11823,
+            "swapped": 32,
+            "flagged": 14880,
+            "falseAlarms": 958,
+            "commandAgreement": 81.786,
+            "correctPair": 63.822,
+            "wrongOrder": 0.173,
+            "recall": 80.324,
+            "falsePositive": 5.75
+          },
+          "direct": {
+            "positions": 35185,
+            "singles": 38572,
+            "different": 18525,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 54.813,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        },
+        "routes": {
+          "neural": {
+            "positions": 2331,
+            "singles": 4645,
+            "different": 2231,
+            "ordered": 2221,
+            "swapped": 0,
+            "flagged": 2221,
+            "falseAlarms": 7,
+            "commandAgreement": 99.635,
+            "correctPair": 99.552,
+            "wrongOrder": 0,
+            "recall": 99.552,
+            "falsePositive": 7
+          },
+          "adapted": {
+            "positions": 2331,
+            "singles": 4656,
+            "different": 2231,
+            "ordered": 2226,
+            "swapped": 0,
+            "flagged": 2226,
+            "falseAlarms": 1,
+            "commandAgreement": 99.871,
+            "correctPair": 99.776,
+            "wrongOrder": 0,
+            "recall": 99.776,
+            "falsePositive": 1
+          },
+          "reflex": {
+            "positions": 2331,
+            "singles": 4662,
+            "different": 2231,
+            "ordered": 2231,
+            "swapped": 0,
+            "flagged": 2231,
+            "falseAlarms": 0,
+            "commandAgreement": 100,
+            "correctPair": 100,
+            "wrongOrder": 0,
+            "recall": 100,
+            "falsePositive": 0
+          },
+          "direct": {
+            "positions": 2331,
+            "singles": 2233,
+            "different": 2231,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 47.898,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        }
+      },
+      {
+        "commands": {
+          "neural": {
+            "positions": 59733,
+            "singles": 102884,
+            "different": 32129,
+            "ordered": 25940,
+            "swapped": 133,
+            "flagged": 28593,
+            "falseAlarms": 4081,
+            "commandAgreement": 86.12,
+            "correctPair": 80.737,
+            "wrongOrder": 0.414,
+            "recall": 88.994,
+            "falsePositive": 14.784
+          },
+          "adapted": {
+            "positions": 59733,
+            "singles": 104424,
+            "different": 32129,
+            "ordered": 26508,
+            "swapped": 118,
+            "flagged": 29150,
+            "falseAlarms": 3685,
+            "commandAgreement": 87.409,
+            "correctPair": 82.505,
+            "wrongOrder": 0.367,
+            "recall": 90.728,
+            "falsePositive": 13.35
+          },
+          "reflex": {
+            "positions": 59733,
+            "singles": 102014,
+            "different": 32129,
+            "ordered": 26239,
+            "swapped": 36,
+            "flagged": 28846,
+            "falseAlarms": 2513,
+            "commandAgreement": 85.392,
+            "correctPair": 81.668,
+            "wrongOrder": 0.112,
+            "recall": 89.782,
+            "falsePositive": 9.104
+          },
+          "direct": {
+            "positions": 59733,
+            "singles": 59042,
+            "different": 32129,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 49.422,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        },
+        "routes": {
+          "neural": {
+            "positions": 2306,
+            "singles": 4593,
+            "different": 2151,
+            "ordered": 2138,
+            "swapped": 0,
+            "flagged": 2138,
+            "falseAlarms": 6,
+            "commandAgreement": 99.588,
+            "correctPair": 99.396,
+            "wrongOrder": 0,
+            "recall": 99.396,
+            "falsePositive": 3.871
+          },
+          "adapted": {
+            "positions": 2306,
+            "singles": 4607,
+            "different": 2151,
+            "ordered": 2147,
+            "swapped": 0,
+            "flagged": 2147,
+            "falseAlarms": 1,
+            "commandAgreement": 99.892,
+            "correctPair": 99.814,
+            "wrongOrder": 0,
+            "recall": 99.814,
+            "falsePositive": 0.645
+          },
+          "reflex": {
+            "positions": 2306,
+            "singles": 4612,
+            "different": 2151,
+            "ordered": 2151,
+            "swapped": 0,
+            "flagged": 2151,
+            "falseAlarms": 0,
+            "commandAgreement": 100,
+            "correctPair": 100,
+            "wrongOrder": 0,
+            "recall": 100,
+            "falsePositive": 0
+          },
+          "direct": {
+            "positions": 2306,
+            "singles": 2151,
+            "different": 2151,
+            "ordered": 0,
+            "swapped": 0,
+            "flagged": 0,
+            "falseAlarms": 0,
+            "commandAgreement": 46.639,
+            "correctPair": 0,
+            "wrongOrder": 0,
+            "recall": 0,
+            "falsePositive": 0
+          }
+        }
+      }
+    ],
+    "mixedMinusOriginal": {
+      "commands": {
+        "delta": 1.845,
+        "lo": 1.577,
+        "hi": 2.117
+      },
+      "routes": {
+        "delta": 0.958,
+        "lo": 0.676,
+        "hi": 1.246
+      }
+    }
+  }
+}

@@ -81,6 +81,9 @@ await sandbox(async (dir, b) => {
     await visible('#auditSummary');
     await p.click('#factorDetails summary');
     await visible('#factorDetails table');
+    await p.setViewportSize({ width: 320, height: 680 });
+    await fit();
+    await p.setViewportSize({ width: 1366, height: 768 });
     const saved = p.waitForEvent('download');
     await p.click('#auditDownload');
     const snap = JSON.parse(await readFile(await (await saved).path(), 'utf8'));
