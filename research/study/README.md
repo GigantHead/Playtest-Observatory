@@ -161,11 +161,18 @@ Intervals resample respondent-level paired differences 5,000 times with predicti
 
 [Results](progress.md) · [Plan](progress-plan.md) · [Code](progress.py) · [Output](progress_results.json) · [Verification](verify_progress.py)
 
-Earlier ratings on two career jobs in PowerWash Simulator separated 300 consistent histories among 2,476 people with three measured jobs. On the third job the rates favoring late play were 48.7% and 48.9% among unequal answers. The profile forecast missed its practical threshold and failed one group's comparison with a simpler content model. See the [reproduction instructions](progress.md#reproduce) and [planned content follow-up](content-plan.md).
+Earlier ratings on two career jobs in PowerWash Simulator separated 300 consistent histories among 2,476 people with three measured jobs. On the third job the rates favoring late play were 48.7% and 48.9% among unequal answers. The profile forecast missed its practical threshold and failed one group's comparison with a simpler content model. See the [reproduction instructions](progress.md#reproduce) and [content comparison](content.md).
+
+## H · Does a content preference transfer to new jobs?
+
+[Results](content.md) · [Plan](content-plan.md) · [Code](content.py) · [Output](content_results.json) · [Verification](verify_content.py)
+
+On a third comparison of a vehicle with a location, assigning people the category they had previously rated higher was correct for 48.3% of the 596 eligible people with unequal ratings. Adding this group to a predictor with job identity and order also missed the target. This follow-up uses the same study release as G. [Reproduce](content.md#reproduce).
 
 ## Attribution and integrity
 
 - Studies A and D use the released ratings and model features of Collins, Zhang, Wong, Barba da Costa, Todd, Weller, Cheyette, Griffiths and Tenenbaum. The [Zenodo record](https://zenodo.org/records/21348139) provides license and version information. We changed aggregation, split design and modeling.
 - Study B transforms [Volden's event and self-report data](https://zenodo.org/records/17723526) into pre-prompt windows, counts and fitted comparisons. For the above Zenodo releases see [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the authors when reusing the derived summaries.
 - Studies C and E link to public source repositories. No permission to redistribute their raw contents, questionnaires, software or game assets is implied. Consult the authors and applicable terms for reuse.
+- Studies G and H use [Vuorre, Magnusson, Johannes and Przybylski's cleaned in-game reports](https://doi.org/10.17605/OSF.IO/WPEH6). These add new chronological pairing and modeling. The shared sample limits independence.
 - [verify.py](verify.py), [verify_levels.py](verify_levels.py) and [verify_audiences.py](verify_audiences.py) cross-check joins, samples, subgroup counts and selected fitted metrics through separate calculations. They do not independently replicate the human experiments.

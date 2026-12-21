@@ -75,6 +75,12 @@ In the [PowerWash Simulator research data](https://pmc.ncbi.nlm.nih.gov/articles
 
 **Product decision.** Keep mixed evidence as its own outcome. Two earlier experiences can suggest a question for the next playtest. Require evidence of repeatability before assigning a persistent label.
 
+### 8 · A content label also needs a transfer test
+
+In the same data we compared jobs involving vehicles with jobs involving locations. A player had to contribute six different jobs, with four forming the earlier history. Among **596 people** meeting the profile threshold and giving unequal later answers, carrying forward the earlier favorite category picked the higher rating just 48.3% of the time. Adding the group to a model of job identity and order raised its classification accuracy slightly while making the probabilities slightly worse. [Study H, new content and order checks](study/content.md)
+
+**Product decision.** Declare an audience before testing. Compare its forecasts with simpler alternatives, keep the share of people who fit no group visible, and evaluate on a fresh design. Let the audience definition fail when it adds no predictive information.
+
 ## Direct tests in the prototype
 
 [Imitation and transfer](prototype.md) tests whether predicting one input correctly means the controller can forecast the effect of a game change. [When two players both want a challenge](profiles.md) studies which profile differences are lost or invented by a learned controller. The newer explicit-goal pilot matched both reference commands on 52.3% of the cases that distinguished the two planning profiles. That is a concrete improvement against an artificial reference. Human preferences remain a separate question.

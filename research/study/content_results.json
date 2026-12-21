@@ -1,0 +1,2894 @@
+{
+  "source": {
+    "enjoyment_prompts": 154152,
+    "career": 139730,
+    "eligible": 135270,
+    "at_zero": 0,
+    "at_one": 98,
+    "at_ceiling": 24170,
+    "no_answer": 4460,
+    "players_prompted": 8522,
+    "career_with_answers": 8331
+  },
+  "primary": {
+    "coverage": {
+      "any": 8322,
+      "pair_1": 4321,
+      "pair_2": 2569,
+      "pair_3": 1729
+    },
+    "groups": {
+      "vehicle": {
+        "history": 414,
+        "third": 279,
+        "tied": 9,
+        "within_50": 117,
+        "decisive": 270,
+        "vehicle_higher": 127,
+        "vehicle_later": 143,
+        "share": 0.4703703703703704,
+        "mean_gap": -2.236559139784946
+      },
+      "unresolved": {
+        "history": 1627,
+        "third": 1112,
+        "tied": 193,
+        "within_50": 684,
+        "decisive": 919,
+        "vehicle_higher": 441,
+        "vehicle_later": 527,
+        "share": 0.47986942328618065,
+        "mean_gap": -1.4757194244604317
+      },
+      "location": {
+        "history": 528,
+        "third": 338,
+        "tied": 12,
+        "within_50": 142,
+        "decisive": 326,
+        "vehicle_higher": 165,
+        "vehicle_later": 196,
+        "share": 0.5061349693251533,
+        "mean_gap": 3.7159763313609466
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        },
+        "location": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 270
+        }
+      },
+      "signed_rule": {
+        "all": {
+          "brier": 0.5167785234899329,
+          "accuracy": 0.48322147651006714,
+          "mean_prediction": 0.45302013422818793,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.5178822994773915,
+          "accuracy": 0.4821177005226085
+        },
+        "location": {
+          "brier": 0.5061349693251533,
+          "accuracy": 0.4938650306748466,
+          "mean_prediction": 0.0,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.5296296296296297,
+          "accuracy": 0.4703703703703704,
+          "mean_prediction": 1.0,
+          "n": 270
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.25001847974307206,
+          "accuracy": 0.5100671140939598,
+          "mean_prediction": 0.4900087603386628,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.24999497439108354,
+          "accuracy": 0.5117473301522382
+        },
+        "location": {
+          "brier": 0.2502451384943905,
+          "accuracy": 0.4938650306748466,
+          "mean_prediction": 0.48996749715247756,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24974481028777656,
+          "accuracy": 0.5296296296296297,
+          "mean_prediction": 0.4900585818153163,
+          "n": 270
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.24994692368252194,
+          "accuracy": 0.5134228187919463,
+          "mean_prediction": 0.4904807019474762,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2499320386179481,
+          "accuracy": 0.5148148148148148
+        },
+        "location": {
+          "brier": 0.25009045823376946,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5062955301263488,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24977361900212672,
+          "accuracy": 0.5296296296296297,
+          "mean_prediction": 0.47138576125743004,
+          "n": 270
+        }
+      },
+      "context": {
+        "all": {
+          "brier": 0.25197568230744105,
+          "accuracy": 0.5,
+          "mean_prediction": 0.4889186822935751,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2516398321586738,
+          "accuracy": 0.5003181095205635
+        },
+        "location": {
+          "brier": 0.2552142373134108,
+          "accuracy": 0.49693251533742333,
+          "mean_prediction": 0.4915540725303293,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24806542700393674,
+          "accuracy": 0.5037037037037037,
+          "mean_prediction": 0.48573669260030883,
+          "n": 270
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.252213690179723,
+          "accuracy": 0.5151006711409396,
+          "mean_prediction": 0.48944273816549067,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2519195173394142,
+          "accuracy": 0.5134855714610316
+        },
+        "location": {
+          "brier": 0.2550503568541299,
+          "accuracy": 0.5306748466257669,
+          "mean_prediction": 0.504488697378427,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24878867782469846,
+          "accuracy": 0.4962962962962963,
+          "mean_prediction": 0.4712761355602416,
+          "n": 270
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.25233508730367815,
+          "accuracy": 0.5167785234899329,
+          "mean_prediction": 0.4861121325941886,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2519954358315668,
+          "accuracy": 0.5178822994773915
+        },
+        "location": {
+          "brier": 0.25561029792760886,
+          "accuracy": 0.5061349693251533,
+          "mean_prediction": 0.4764359267949637,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24838057373552472,
+          "accuracy": 0.5296296296296297,
+          "mean_prediction": 0.49779525515177137,
+          "n": 270
+        }
+      },
+      "history": {
+        "all": {
+          "brier": 0.25831986420295067,
+          "accuracy": 0.5100671140939598,
+          "mean_prediction": 0.49043894649419933,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.25759835489233857,
+          "accuracy": 0.5107930015905475
+        },
+        "location": {
+          "brier": 0.2652772754124241,
+          "accuracy": 0.5030674846625767,
+          "mean_prediction": 0.49147754682803785,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24991943437225306,
+          "accuracy": 0.5185185185185185,
+          "mean_prediction": 0.4891849327577869,
+          "n": 270
+        }
+      },
+      "history_group": {
+        "all": {
+          "brier": 0.2584556931288084,
+          "accuracy": 0.5067114093959731,
+          "mean_prediction": 0.490798289838723,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.25775977554048335,
+          "accuracy": 0.5064530788457169
+        },
+        "location": {
+          "brier": 0.265166327016228,
+          "accuracy": 0.50920245398773,
+          "mean_prediction": 0.5058043001937892,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.25035322406473876,
+          "accuracy": 0.5037037037037037,
+          "mean_prediction": 0.47267992178038387,
+          "n": 270
+        }
+      },
+      "progress": {
+        "all": {
+          "brier": 0.2527213676440869,
+          "accuracy": 0.5,
+          "mean_prediction": 0.48858528753515035,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.25236336233220236,
+          "accuracy": 0.49904567143830947
+        },
+        "location": {
+          "brier": 0.256173561722974,
+          "accuracy": 0.50920245398773,
+          "mean_prediction": 0.4916619554535019,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24855316294143065,
+          "accuracy": 0.4888888888888889,
+          "mean_prediction": 0.48487049590039993,
+          "n": 270
+        }
+      },
+      "progress_group": {
+        "all": {
+          "brier": 0.25303583082300707,
+          "accuracy": 0.5201342281879194,
+          "mean_prediction": 0.489107924463692,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2527245990626206,
+          "accuracy": 0.5180867984548966
+        },
+        "location": {
+          "brier": 0.256036994226734,
+          "accuracy": 0.5398773006134969,
+          "mean_prediction": 0.5044428576936503,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24941220389850727,
+          "accuracy": 0.4962962962962963,
+          "mean_prediction": 0.4705924124897428,
+          "n": 270
+        }
+      },
+      "continuous": {
+        "all": {
+          "brier": 0.25232383831996613,
+          "accuracy": 0.5083892617449665,
+          "mean_prediction": 0.48978554506691185,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2520008306555591,
+          "accuracy": 0.5073506021358782
+        },
+        "location": {
+          "brier": 0.25543855508389063,
+          "accuracy": 0.5184049079754601,
+          "mean_prediction": 0.5037076950106936,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24856310622722763,
+          "accuracy": 0.4962962962962963,
+          "mean_prediction": 0.47297583809775323,
+          "n": 270
+        }
+      },
+      "rating_style": {
+        "all": {
+          "brier": 0.2542136758050337,
+          "accuracy": 0.5100671140939598,
+          "mean_prediction": 0.48894373821951737,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2537384609989247,
+          "accuracy": 0.5098386730288571
+        },
+        "location": {
+          "brier": 0.258796104292513,
+          "accuracy": 0.5122699386503068,
+          "mean_prediction": 0.4900429990609417,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.24868081770533648,
+          "accuracy": 0.5074074074074074,
+          "mean_prediction": 0.48761648253690865,
+          "n": 270
+        }
+      },
+      "novel": {
+        "all": {
+          "brier": 0.2534699366753398,
+          "accuracy": 0.4983221476510067,
+          "mean_prediction": 0.5013822482628041,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2532616593863034,
+          "accuracy": 0.5003749147920927
+        },
+        "location": {
+          "brier": 0.25547832481961846,
+          "accuracy": 0.4785276073619632,
+          "mean_prediction": 0.5062709307020978,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.25104499395298835,
+          "accuracy": 0.5222222222222223,
+          "mean_prediction": 0.49547961687313835,
+          "n": 270
+        }
+      },
+      "novel_group": {
+        "all": {
+          "brier": 0.25487359165066564,
+          "accuracy": 0.4815436241610738,
+          "mean_prediction": 0.5016893162536207,
+          "n": 596
+        },
+        "balanced": {
+          "brier": 0.2546191290677645,
+          "accuracy": 0.4821745057941377
+        },
+        "location": {
+          "brier": 0.25732733798578356,
+          "accuracy": 0.4754601226993865,
+          "mean_prediction": 0.514801735271938,
+          "n": 326
+        },
+        "vehicle": {
+          "brier": 0.25191092014974553,
+          "accuracy": 0.4888888888888889,
+          "mean_prediction": 0.4858572844018743,
+          "n": 270
+        }
+      }
+    },
+    "gains": {
+      "context": -0.00023800787228201483,
+      "swapped": 0.00012139712395509812,
+      "novel": -0.0014036549753259225,
+      "history": -0.00013582892585775616,
+      "progress": -0.0003144631789202167,
+      "rating_style": 0.0019999856253106567
+    },
+    "support": {
+      "minimum": 258,
+      "median": 365.0,
+      "empty": 0
+    },
+    "folds": [
+      116,
+      131,
+      133,
+      105,
+      111
+    ],
+    "orders": {
+      "order_location_later": {
+        "n": 257,
+        "gain": 0.0007195951201362784,
+        "location": [
+          69,
+          130
+        ],
+        "vehicle": [
+          57,
+          127
+        ]
+      },
+      "order_vehicle_later": {
+        "n": 339,
+        "gain": -0.0009639782824634347,
+        "location": [
+          96,
+          196
+        ],
+        "vehicle": [
+          70,
+          143
+        ]
+      },
+      "last_location_later": {
+        "n": 160,
+        "gain": -0.0013011282303564962,
+        "location": [
+          45,
+          86
+        ],
+        "vehicle": [
+          40,
+          74
+        ]
+      },
+      "last_vehicle_later": {
+        "n": 436,
+        "gain": 0.00015212803893797819,
+        "location": [
+          120,
+          240
+        ],
+        "vehicle": [
+          87,
+          196
+        ]
+      }
+    },
+    "uncertainty": {
+      "raw_gap": -0.035764598954782956,
+      "raw_gap_fixed": [
+        -0.11802054445497935,
+        0.0442248450229299
+      ],
+      "fixed_5000": [
+        -0.0014304807792499315,
+        0.0010004484455938428
+      ],
+      "refit_2000": [
+        -0.0033013582810007785,
+        0.00221844220847467
+      ],
+      "exact_cells": 69,
+      "mixed_cells": 37,
+      "can_vary": 554,
+      "shuffle_tail": 663,
+      "shuffle_draws": 2000,
+      "shuffle_fraction": 0.33183408295852074
+    },
+    "criteria": {
+      "group_size": true,
+      "practical_gain": false,
+      "above_zero": false,
+      "beats_swap": true,
+      "both_groups": false,
+      "conditional_shuffle": false,
+      "transfer": false
+    },
+    "passes": false
+  },
+  "cut_1": {
+    "coverage": {
+      "any": 8322,
+      "pair_1": 4321,
+      "pair_2": 2569,
+      "pair_3": 1729
+    },
+    "groups": {
+      "vehicle": {
+        "history": 1104,
+        "third": 751,
+        "tied": 67,
+        "within_50": 401,
+        "decisive": 684,
+        "vehicle_higher": 323,
+        "vehicle_later": 388,
+        "share": 0.4722222222222222,
+        "mean_gap": -0.3262316910785619
+      },
+      "location": {
+        "history": 1252,
+        "third": 825,
+        "tied": 61,
+        "within_50": 410,
+        "decisive": 764,
+        "vehicle_higher": 376,
+        "vehicle_later": 442,
+        "share": 0.49214659685863876,
+        "mean_gap": -0.6484848484848484
+      },
+      "unresolved": {
+        "history": 213,
+        "third": 153,
+        "tied": 86,
+        "within_50": 132,
+        "decisive": 67,
+        "vehicle_higher": 34,
+        "vehicle_later": 36,
+        "share": 0.5074626865671642,
+        "mean_gap": -1.4967320261437909
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        },
+        "location": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 684
+        }
+      },
+      "signed_rule": {
+        "all": {
+          "brier": 0.5089779005524862,
+          "accuracy": 0.4910220994475138,
+          "mean_prediction": 0.4723756906077348,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.5099621873182083,
+          "accuracy": 0.49003781268179175
+        },
+        "location": {
+          "brier": 0.49214659685863876,
+          "accuracy": 0.5078534031413613,
+          "mean_prediction": 0.0,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.5277777777777778,
+          "accuracy": 0.4722222222222222,
+          "mean_prediction": 1.0,
+          "n": 684
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.24974186091765377,
+          "accuracy": 0.5172651933701657,
+          "mean_prediction": 0.48283758753087763,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.24971943613807424,
+          "accuracy": 0.5178155904595696
+        },
+        "location": {
+          "brier": 0.25012532464846315,
+          "accuracy": 0.5078534031413613,
+          "mean_prediction": 0.48276603331494833,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.24931354762768534,
+          "accuracy": 0.5277777777777778,
+          "mean_prediction": 0.48291751066095095,
+          "n": 684
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.2498224104635037,
+          "accuracy": 0.5172651933701657,
+          "mean_prediction": 0.48270781176370203,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.24979622367477827,
+          "accuracy": 0.5178155904595696
+        },
+        "location": {
+          "brier": 0.2502702045507096,
+          "accuracy": 0.5078534031413613,
+          "mean_prediction": 0.4921051953842879,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.24932224279884696,
+          "accuracy": 0.5277777777777778,
+          "mean_prediction": 0.47221131894772606,
+          "n": 684
+        }
+      },
+      "context": {
+        "all": {
+          "brier": 0.2514823862170999,
+          "accuracy": 0.4993093922651934,
+          "mean_prediction": 0.4833926799029227,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.25144972436043944,
+          "accuracy": 0.49911591806741984
+        },
+        "location": {
+          "brier": 0.2520409039659932,
+          "accuracy": 0.5026178010471204,
+          "mean_prediction": 0.48427893864368504,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.2508585447548856,
+          "accuracy": 0.4956140350877193,
+          "mean_prediction": 0.4824027651690885,
+          "n": 684
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.25158082205396987,
+          "accuracy": 0.4986187845303867,
+          "mean_prediction": 0.4832381899764997,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.25154648458063955,
+          "accuracy": 0.4988441872569731
+        },
+        "location": {
+          "brier": 0.2521679928479181,
+          "accuracy": 0.49476439790575916,
+          "mean_prediction": 0.49248814107218575,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.2509249763133611,
+          "accuracy": 0.5029239766081871,
+          "mean_prediction": 0.4729063732555873,
+          "n": 684
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.25157548925858764,
+          "accuracy": 0.5124309392265194,
+          "mean_prediction": 0.48250738244813574,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.25154628420015834,
+          "accuracy": 0.5122393680536419
+        },
+        "location": {
+          "brier": 0.2520748957577286,
+          "accuracy": 0.5157068062827225,
+          "mean_prediction": 0.475128329285855,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.251017672642588,
+          "accuracy": 0.5087719298245614,
+          "mean_prediction": 0.49074948276389957,
+          "n": 684
+        }
+      },
+      "history": {
+        "all": {
+          "brier": 0.25760871050010614,
+          "accuracy": 0.5082872928176796,
+          "mean_prediction": 0.4837206782386386,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.2575711861933946,
+          "accuracy": 0.5085422981537614
+        },
+        "location": {
+          "brier": 0.2582503761448748,
+          "accuracy": 0.5039267015706806,
+          "mean_prediction": 0.4858988402307708,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.2568919962419144,
+          "accuracy": 0.5131578947368421,
+          "mean_prediction": 0.481287760457953,
+          "n": 684
+        }
+      },
+      "history_group": {
+        "all": {
+          "brier": 0.2578093122974664,
+          "accuracy": 0.5082872928176796,
+          "mean_prediction": 0.48352701951311056,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.2577677400527765,
+          "accuracy": 0.5086953859342948
+        },
+        "location": {
+          "brier": 0.2585201976816633,
+          "accuracy": 0.5013089005235603,
+          "mean_prediction": 0.4939477955308283,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.25701528242388966,
+          "accuracy": 0.5160818713450293,
+          "mean_prediction": 0.47188743928279425,
+          "n": 684
+        }
+      },
+      "progress": {
+        "all": {
+          "brier": 0.25166994306860097,
+          "accuracy": 0.5145027624309392,
+          "mean_prediction": 0.4833476909362528,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.25165620134505906,
+          "accuracy": 0.5145854382903157
+        },
+        "location": {
+          "brier": 0.2519049265411678,
+          "accuracy": 0.5130890052356021,
+          "mean_prediction": 0.4847481101342119,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.25140747614895037,
+          "accuracy": 0.5160818713450293,
+          "mean_prediction": 0.4817834800192342,
+          "n": 684
+        }
+      },
+      "progress_group": {
+        "all": {
+          "brier": 0.25178442696975684,
+          "accuracy": 0.5069060773480663,
+          "mean_prediction": 0.48318314615356506,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.25177022204869004,
+          "accuracy": 0.5067741342886011
+        },
+        "location": {
+          "brier": 0.25202733111999925,
+          "accuracy": 0.5091623036649214,
+          "mean_prediction": 0.4928312796275479,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.25151311297738077,
+          "accuracy": 0.5043859649122807,
+          "mean_prediction": 0.47240657601595837,
+          "n": 684
+        }
+      },
+      "continuous": {
+        "all": {
+          "brier": 0.2513780477260777,
+          "accuracy": 0.5034530386740331,
+          "mean_prediction": 0.48357976869577607,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.2513450307456956,
+          "accuracy": 0.5031191635283672
+        },
+        "location": {
+          "brier": 0.25194263809061096,
+          "accuracy": 0.5091623036649214,
+          "mean_prediction": 0.4924749490432747,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.25074742340078027,
+          "accuracy": 0.49707602339181284,
+          "mean_prediction": 0.47364421637780957,
+          "n": 684
+        }
+      },
+      "rating_style": {
+        "all": {
+          "brier": 0.25162355474749415,
+          "accuracy": 0.5048342541436464,
+          "mean_prediction": 0.48354456363531667,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.2515817872061361,
+          "accuracy": 0.5051169590643274
+        },
+        "location": {
+          "brier": 0.2523377797047172,
+          "accuracy": 0.5,
+          "mean_prediction": 0.4868490446417946,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.250825794707555,
+          "accuracy": 0.5102339181286549,
+          "mean_prediction": 0.479853593622233,
+          "n": 684
+        }
+      },
+      "novel": {
+        "all": {
+          "brier": 0.25058493695209716,
+          "accuracy": 0.511049723756906,
+          "mean_prediction": 0.4787799650601884,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.2504879267243254,
+          "accuracy": 0.5122317136646153
+        },
+        "location": {
+          "brier": 0.25224381184699474,
+          "accuracy": 0.4908376963350785,
+          "mean_prediction": 0.4788938237076715,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.2487320416016561,
+          "accuracy": 0.533625730994152,
+          "mean_prediction": 0.47865278961183017,
+          "n": 684
+        }
+      },
+      "novel_group": {
+        "all": {
+          "brier": 0.25113471914020635,
+          "accuracy": 0.4924033149171271,
+          "mean_prediction": 0.47876553078332834,
+          "n": 1448
+        },
+        "balanced": {
+          "brier": 0.25102749779968647,
+          "accuracy": 0.49379611769388565
+        },
+        "location": {
+          "brier": 0.2529682040630967,
+          "accuracy": 0.468586387434555,
+          "mean_prediction": 0.4867615195435989,
+          "n": 764
+        },
+        "vehicle": {
+          "brier": 0.24908679153627625,
+          "accuracy": 0.5190058479532164,
+          "mean_prediction": 0.46983433865928353,
+          "n": 684
+        }
+      }
+    },
+    "gains": {
+      "context": -9.843583687001245e-05,
+      "swapped": -5.332795382261976e-06,
+      "novel": -0.000549782188109188,
+      "history": -0.00020060179736019367,
+      "progress": -0.00011448390115578874,
+      "rating_style": 4.2732693524289345e-05
+    },
+    "support": {
+      "minimum": 614,
+      "median": 882.0,
+      "empty": 0
+    },
+    "folds": [
+      280,
+      300,
+      306,
+      273,
+      289
+    ],
+    "orders": {
+      "order_location_later": {
+        "n": 618,
+        "gain": 0.0006298823943079892,
+        "location": [
+          167,
+          322
+        ],
+        "vehicle": [
+          126,
+          296
+        ]
+      },
+      "order_vehicle_later": {
+        "n": 830,
+        "gain": -0.0006407257969519463,
+        "location": [
+          209,
+          442
+        ],
+        "vehicle": [
+          197,
+          388
+        ]
+      },
+      "last_location_later": {
+        "n": 394,
+        "gain": -0.000859533169383698,
+        "location": [
+          99,
+          202
+        ],
+        "vehicle": [
+          103,
+          192
+        ]
+      },
+      "last_vehicle_later": {
+        "n": 1054,
+        "gain": 0.00018607303315882254,
+        "location": [
+          277,
+          562
+        ],
+        "vehicle": [
+          220,
+          492
+        ]
+      }
+    }
+  },
+  "cut_100": {
+    "coverage": {
+      "any": 8322,
+      "pair_1": 4321,
+      "pair_2": 2569,
+      "pair_3": 1729
+    },
+    "groups": {
+      "unresolved": {
+        "history": 2144,
+        "third": 1457,
+        "tied": 202,
+        "within_50": 831,
+        "decisive": 1255,
+        "vehicle_higher": 602,
+        "vehicle_later": 715,
+        "share": 0.4796812749003984,
+        "mean_gap": -1.4516129032258065
+      },
+      "location": {
+        "history": 258,
+        "third": 160,
+        "tied": 8,
+        "within_50": 68,
+        "decisive": 152,
+        "vehicle_higher": 78,
+        "vehicle_later": 95,
+        "share": 0.5131578947368421,
+        "mean_gap": 8.3375
+      },
+      "vehicle": {
+        "history": 167,
+        "third": 112,
+        "tied": 4,
+        "within_50": 44,
+        "decisive": 108,
+        "vehicle_higher": 53,
+        "vehicle_later": 56,
+        "share": 0.49074074074074076,
+        "mean_gap": -2.0357142857142856
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        },
+        "location": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 108
+        }
+      },
+      "signed_rule": {
+        "all": {
+          "brier": 0.5115384615384615,
+          "accuracy": 0.48846153846153845,
+          "mean_prediction": 0.4153846153846154,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.5112085769980508,
+          "accuracy": 0.48879142300194933
+        },
+        "location": {
+          "brier": 0.5131578947368421,
+          "accuracy": 0.4868421052631579,
+          "mean_prediction": 0.0,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.5092592592592593,
+          "accuracy": 0.49074074074074076,
+          "mean_prediction": 1.0,
+          "n": 108
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.2510102871934676,
+          "accuracy": 0.4653846153846154,
+          "mean_prediction": 0.5032061236119905,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.25102622822255793,
+          "accuracy": 0.4596734892787524
+        },
+        "location": {
+          "brier": 0.2509320312324784,
+          "accuracy": 0.4934210526315789,
+          "mean_prediction": 0.5022921580020374,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.2511204252126374,
+          "accuracy": 0.42592592592592593,
+          "mean_prediction": 0.5044924455815537,
+          "n": 108
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.2528512504827393,
+          "accuracy": 0.45,
+          "mean_prediction": 0.5046242070073469,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.25299203446946855,
+          "accuracy": 0.44919590643274854
+        },
+        "location": {
+          "brier": 0.25216012909334123,
+          "accuracy": 0.45394736842105265,
+          "mean_prediction": 0.5135451342576679,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.25382393984559587,
+          "accuracy": 0.4444444444444444,
+          "mean_prediction": 0.49206882791430245,
+          "n": 108
+        }
+      },
+      "context": {
+        "all": {
+          "brier": 0.2505588167924872,
+          "accuracy": 0.5346153846153846,
+          "mean_prediction": 0.5033566841667713,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.2508058464878512,
+          "accuracy": 0.5336257309941521
+        },
+        "location": {
+          "brier": 0.2493461255607003,
+          "accuracy": 0.5394736842105263,
+          "mean_prediction": 0.5103607840709019,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.25226556741500206,
+          "accuracy": 0.5277777777777778,
+          "mean_prediction": 0.4934990620794763,
+          "n": 108
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.25211718687245877,
+          "accuracy": 0.5307692307692308,
+          "mean_prediction": 0.5049709797670918,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.25247001669408586,
+          "accuracy": 0.5276559454191033
+        },
+        "location": {
+          "brier": 0.2503851132026532,
+          "accuracy": 0.5460526315789473,
+          "mean_prediction": 0.5192471769855869,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.2545549201855185,
+          "accuracy": 0.5092592592592593,
+          "mean_prediction": 0.48487855405217306,
+          "n": 108
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.24981161693555035,
+          "accuracy": 0.5423076923076923,
+          "mean_prediction": 0.49948250824061813,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.25000405360635736,
+          "accuracy": 0.5428849902534113
+        },
+        "location": {
+          "brier": 0.2488669278243163,
+          "accuracy": 0.5394736842105263,
+          "mean_prediction": 0.4991126045183261,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.25114117938839836,
+          "accuracy": 0.5462962962962963,
+          "mean_prediction": 0.5000031134793994,
+          "n": 108
+        }
+      },
+      "history": {
+        "all": {
+          "brier": 0.2686501163863881,
+          "accuracy": 0.5153846153846153,
+          "mean_prediction": 0.508345154444794,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.26760396837876355,
+          "accuracy": 0.5158382066276803
+        },
+        "location": {
+          "brier": 0.27378575206018113,
+          "accuracy": 0.5131578947368421,
+          "mean_prediction": 0.5108132236178019,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.261422184697346,
+          "accuracy": 0.5185185185185185,
+          "mean_prediction": 0.5048715756087087,
+          "n": 108
+        }
+      },
+      "history_group": {
+        "all": {
+          "brier": 0.2710985912623223,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5094118483849922,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.27010127862903677,
+          "accuracy": 0.5
+        },
+        "location": {
+          "brier": 0.27599448964390594,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5242333966090255,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.2642080676141676,
+          "accuracy": 0.5,
+          "mean_prediction": 0.4885518916252418,
+          "n": 108
+        }
+      },
+      "progress": {
+        "all": {
+          "brier": 0.2516378428735551,
+          "accuracy": 0.5346153846153846,
+          "mean_prediction": 0.5031532341891521,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.25160244093304496,
+          "accuracy": 0.532285575048733
+        },
+        "location": {
+          "brier": 0.25181163421787794,
+          "accuracy": 0.5460526315789473,
+          "mean_prediction": 0.5079440433050973,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.2513932476482119,
+          "accuracy": 0.5185185185185185,
+          "mean_prediction": 0.49641061395189595,
+          "n": 108
+        }
+      },
+      "progress_group": {
+        "all": {
+          "brier": 0.25302717236905786,
+          "accuracy": 0.5307692307692308,
+          "mean_prediction": 0.5047596887508278,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.2531055737180784,
+          "accuracy": 0.5263157894736843
+        },
+        "location": {
+          "brier": 0.2526422930193209,
+          "accuracy": 0.5526315789473685,
+          "mean_prediction": 0.5173261020387843,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.2535688544168359,
+          "accuracy": 0.5,
+          "mean_prediction": 0.4870736256048151,
+          "n": 108
+        }
+      },
+      "continuous": {
+        "all": {
+          "brier": 0.2522539843292672,
+          "accuracy": 0.5307692307692308,
+          "mean_prediction": 0.5049844789389509,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.252607509724765,
+          "accuracy": 0.5263157894736843
+        },
+        "location": {
+          "brier": 0.2505184960240964,
+          "accuracy": 0.5526315789473685,
+          "mean_prediction": 0.5232034845748857,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.2546965234254336,
+          "accuracy": 0.5,
+          "mean_prediction": 0.47934291545133906,
+          "n": 108
+        }
+      },
+      "rating_style": {
+        "all": {
+          "brier": 0.2587614587546276,
+          "accuracy": 0.5307692307692308,
+          "mean_prediction": 0.499214838785343,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.2574904716860564,
+          "accuracy": 0.5303362573099415
+        },
+        "location": {
+          "brier": 0.2650008498185224,
+          "accuracy": 0.5328947368421053,
+          "mean_prediction": 0.5083414415838338,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.24998009355359033,
+          "accuracy": 0.5277777777777778,
+          "mean_prediction": 0.48636999040228196,
+          "n": 108
+        }
+      },
+      "novel": {
+        "all": {
+          "brier": 0.25394608694638265,
+          "accuracy": 0.4846153846153846,
+          "mean_prediction": 0.4980213631073427,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.25434403008468087,
+          "accuracy": 0.4788011695906433
+        },
+        "location": {
+          "brier": 0.2519925479038273,
+          "accuracy": 0.5131578947368421,
+          "mean_prediction": 0.4972160555370743,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.2566955122655345,
+          "accuracy": 0.4444444444444444,
+          "mean_prediction": 0.49915475894697975,
+          "n": 108
+        }
+      },
+      "novel_group": {
+        "all": {
+          "brier": 0.25945753139175254,
+          "accuracy": 0.47307692307692306,
+          "mean_prediction": 0.5009468905138674,
+          "n": 260
+        },
+        "balanced": {
+          "brier": 0.2605344019577217,
+          "accuracy": 0.46759259259259256
+        },
+        "location": {
+          "brier": 0.25417107588608584,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5000741870650746,
+          "n": 152
+        },
+        "vehicle": {
+          "brier": 0.2668977280293576,
+          "accuracy": 0.4351851851851852,
+          "mean_prediction": 0.5021751398121684,
+          "n": 108
+        }
+      }
+    },
+    "gains": {
+      "context": -0.0015583700799715711,
+      "swapped": -0.002305569936908386,
+      "novel": -0.00551144444536993,
+      "history": -0.002448474875934198,
+      "progress": -0.0013893294955027496,
+      "rating_style": 0.00664427188216879
+    },
+    "support": {
+      "minimum": 114,
+      "median": 157.0,
+      "empty": 0
+    },
+    "folds": [
+      55,
+      57,
+      61,
+      42,
+      45
+    ],
+    "orders": {
+      "order_location_later": {
+        "n": 109,
+        "gain": -0.00178808951841902,
+        "location": [
+          33,
+          57
+        ],
+        "vehicle": [
+          25,
+          52
+        ]
+      },
+      "order_vehicle_later": {
+        "n": 151,
+        "gain": -0.0013925461144697704,
+        "location": [
+          45,
+          95
+        ],
+        "vehicle": [
+          28,
+          56
+        ]
+      },
+      "last_location_later": {
+        "n": 73,
+        "gain": -0.003097610237570454,
+        "location": [
+          23,
+          40
+        ],
+        "vehicle": [
+          21,
+          33
+        ]
+      },
+      "last_vehicle_later": {
+        "n": 187,
+        "gain": -0.0009574902323527558,
+        "location": [
+          55,
+          112
+        ],
+        "vehicle": [
+          32,
+          75
+        ]
+      }
+    }
+  },
+  "consistent": {
+    "coverage": {
+      "any": 8322,
+      "pair_1": 4321,
+      "pair_2": 2569,
+      "pair_3": 1729
+    },
+    "groups": {
+      "unresolved": {
+        "history": 2262,
+        "third": 1540,
+        "tied": 210,
+        "within_50": 870,
+        "decisive": 1330,
+        "vehicle_higher": 645,
+        "vehicle_later": 754,
+        "share": 0.4849624060150376,
+        "mean_gap": 0.2435064935064935
+      },
+      "vehicle": {
+        "history": 133,
+        "third": 84,
+        "tied": 1,
+        "within_50": 32,
+        "decisive": 83,
+        "vehicle_higher": 38,
+        "vehicle_later": 42,
+        "share": 0.4578313253012048,
+        "mean_gap": -9.202380952380953
+      },
+      "location": {
+        "history": 174,
+        "third": 105,
+        "tied": 3,
+        "within_50": 41,
+        "decisive": 102,
+        "vehicle_higher": 50,
+        "vehicle_later": 70,
+        "share": 0.49019607843137253,
+        "mean_gap": -5.819047619047619
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        },
+        "location": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 83
+        }
+      },
+      "signed_rule": {
+        "all": {
+          "brier": 0.5135135135135135,
+          "accuracy": 0.4864864864864865,
+          "mean_prediction": 0.4486486486486487,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.5161823765650838,
+          "accuracy": 0.4838176234349161
+        },
+        "location": {
+          "brier": 0.49019607843137253,
+          "accuracy": 0.5098039215686274,
+          "mean_prediction": 0.0,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.5421686746987951,
+          "accuracy": 0.4578313253012048,
+          "mean_prediction": 1.0,
+          "n": 83
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.25516531983652735,
+          "accuracy": 0.44324324324324327,
+          "mean_prediction": 0.4748592942874176,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.2550294246447976,
+          "accuracy": 0.4468462083628632
+        },
+        "location": {
+          "brier": 0.2563526146695342,
+          "accuracy": 0.4117647058823529,
+          "mean_prediction": 0.4756316269942808,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.25370623462006103,
+          "accuracy": 0.4819277108433735,
+          "mean_prediction": 0.4739101625271761,
+          "n": 83
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.25809415415687914,
+          "accuracy": 0.4702702702702703,
+          "mean_prediction": 0.47485393652867175,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.25796226426193714,
+          "accuracy": 0.47696669029057404
+        },
+        "location": {
+          "brier": 0.2592464553442672,
+          "accuracy": 0.4117647058823529,
+          "mean_prediction": 0.48937421299003353,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.2566780731796071,
+          "accuracy": 0.5421686746987951,
+          "mean_prediction": 0.4570097413592874,
+          "n": 83
+        }
+      },
+      "context": {
+        "all": {
+          "brier": 0.27146663513303415,
+          "accuracy": 0.44324324324324327,
+          "mean_prediction": 0.47343810884491666,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.27084218379952124,
+          "accuracy": 0.4457240727616348
+        },
+        "location": {
+          "brier": 0.2769223678363576,
+          "accuracy": 0.4215686274509804,
+          "mean_prediction": 0.4704543810590181,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.2647619997626849,
+          "accuracy": 0.46987951807228917,
+          "mean_prediction": 0.4771048586540932,
+          "n": 83
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.2735134691967576,
+          "accuracy": 0.4810810810810811,
+          "mean_prediction": 0.4732458317985971,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.2729331481244491,
+          "accuracy": 0.4834042050555162
+        },
+        "location": {
+          "brier": 0.2785836427758744,
+          "accuracy": 0.46078431372549017,
+          "mean_prediction": 0.48728177738005385,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.26728265347302377,
+          "accuracy": 0.5060240963855421,
+          "mean_prediction": 0.45599683843343364,
+          "n": 83
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.2697954568700629,
+          "accuracy": 0.4648648648648649,
+          "mean_prediction": 0.47049033100310844,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.26926955101417827,
+          "accuracy": 0.4664540515001181
+        },
+        "location": {
+          "brier": 0.2743902132951599,
+          "accuracy": 0.45098039215686275,
+          "mean_prediction": 0.450563164800604,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.26414888873319664,
+          "accuracy": 0.4819277108433735,
+          "mean_prediction": 0.49497913766160795,
+          "n": 83
+        }
+      },
+      "history": {
+        "all": {
+          "brier": 0.2969250869760048,
+          "accuracy": 0.4594594594594595,
+          "mean_prediction": 0.48040359505801317,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.2967594343847336,
+          "accuracy": 0.45818568391211906
+        },
+        "location": {
+          "brier": 0.2983723675102687,
+          "accuracy": 0.47058823529411764,
+          "mean_prediction": 0.4812539307368936,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.2951465012591986,
+          "accuracy": 0.4457831325301205,
+          "mean_prediction": 0.4793586042237262,
+          "n": 83
+        }
+      },
+      "history_group": {
+        "all": {
+          "brier": 0.29873790947118195,
+          "accuracy": 0.42702702702702705,
+          "mean_prediction": 0.4804088892012553,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.29848849373027186,
+          "accuracy": 0.4276517836050083
+        },
+        "location": {
+          "brier": 0.3009170154180811,
+          "accuracy": 0.4215686274509804,
+          "mean_prediction": 0.4986536352695129,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.2960599720424626,
+          "accuracy": 0.43373493975903615,
+          "mean_prediction": 0.45798763499689055,
+          "n": 83
+        }
+      },
+      "progress": {
+        "all": {
+          "brier": 0.2714474717310082,
+          "accuracy": 0.4702702702702703,
+          "mean_prediction": 0.4731947848042833,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.2710836579217514,
+          "accuracy": 0.4713560122844318
+        },
+        "location": {
+          "brier": 0.2746260555381992,
+          "accuracy": 0.46078431372549017,
+          "mean_prediction": 0.47128565310512865,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.2675412603053036,
+          "accuracy": 0.4819277108433735,
+          "mean_prediction": 0.47554094665143726,
+          "n": 83
+        }
+      },
+      "progress_group": {
+        "all": {
+          "brier": 0.27347895973128356,
+          "accuracy": 0.4756756756756757,
+          "mean_prediction": 0.47286051695558656,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.2731533949558489,
+          "accuracy": 0.477380108669974
+        },
+        "location": {
+          "brier": 0.27632336776929156,
+          "accuracy": 0.46078431372549017,
+          "mean_prediction": 0.48667915479997736,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.2699834221424063,
+          "accuracy": 0.4939759036144578,
+          "mean_prediction": 0.4558785764721181,
+          "n": 83
+        }
+      },
+      "continuous": {
+        "all": {
+          "brier": 0.27641598475392765,
+          "accuracy": 0.4486486486486487,
+          "mean_prediction": 0.4737350057029554,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.27604740224093516,
+          "accuracy": 0.44950389794472
+        },
+        "location": {
+          "brier": 0.27963623197270376,
+          "accuracy": 0.4411764705882353,
+          "mean_prediction": 0.48295074572352875,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.27245857250916655,
+          "accuracy": 0.4578313253012048,
+          "mean_prediction": 0.46240963844875693,
+          "n": 83
+        }
+      },
+      "rating_style": {
+        "all": {
+          "brier": 0.27929316730286496,
+          "accuracy": 0.4756756756756757,
+          "mean_prediction": 0.4744386788807208,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.27838993613418017,
+          "accuracy": 0.47513583746751714
+        },
+        "location": {
+          "brier": 0.28718455540821647,
+          "accuracy": 0.4803921568627451,
+          "mean_prediction": 0.4663638351148188,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.2695953168601439,
+          "accuracy": 0.46987951807228917,
+          "mean_prediction": 0.4843619808580943,
+          "n": 83
+        }
+      },
+      "novel": {
+        "all": {
+          "brier": 0.2619648536349386,
+          "accuracy": 0.43243243243243246,
+          "mean_prediction": 0.48147042911080423,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.261676177716225,
+          "accuracy": 0.43143160878809356
+        },
+        "location": {
+          "brier": 0.2644869695563317,
+          "accuracy": 0.4411764705882353,
+          "mean_prediction": 0.4833987569403942,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.25886538587611824,
+          "accuracy": 0.42168674698795183,
+          "mean_prediction": 0.47910067683829627,
+          "n": 83
+        }
+      },
+      "novel_group": {
+        "all": {
+          "brier": 0.268357488557038,
+          "accuracy": 0.3621621621621622,
+          "mean_prediction": 0.4803126630146933,
+          "n": 185
+        },
+        "balanced": {
+          "brier": 0.26833141453641907,
+          "accuracy": 0.3654618473895582
+        },
+        "location": {
+          "brier": 0.26858529315823493,
+          "accuracy": 0.3333333333333333,
+          "mean_prediction": 0.4965146247511446,
+          "n": 102
+        },
+        "vehicle": {
+          "brier": 0.26807753591460315,
+          "accuracy": 0.39759036144578314,
+          "mean_prediction": 0.4604018184711025,
+          "n": 83
+        }
+      }
+    },
+    "gains": {
+      "context": -0.0020468340637234774,
+      "swapped": -0.003718012326694731,
+      "novel": -0.006392634922099335,
+      "history": -0.00181282249517715,
+      "progress": -0.002031488000275385,
+      "rating_style": 0.0057796981061073675
+    },
+    "support": {
+      "minimum": 90,
+      "median": 115.0,
+      "empty": 0
+    },
+    "folds": [
+      40,
+      43,
+      35,
+      31,
+      36
+    ],
+    "orders": {
+      "order_location_later": {
+        "n": 73,
+        "gain": 0.0023145702398883828,
+        "location": [
+          19,
+          32
+        ],
+        "vehicle": [
+          16,
+          41
+        ]
+      },
+      "order_vehicle_later": {
+        "n": 112,
+        "gain": -0.004889535083041923,
+        "location": [
+          31,
+          70
+        ],
+        "vehicle": [
+          22,
+          42
+        ]
+      },
+      "last_location_later": {
+        "n": 49,
+        "gain": -0.006901740234970715,
+        "location": [
+          11,
+          25
+        ],
+        "vehicle": [
+          14,
+          24
+        ]
+      },
+      "last_vehicle_later": {
+        "n": 136,
+        "gain": -0.0002976399284946935,
+        "location": [
+          39,
+          77
+        ],
+        "vehicle": [
+          24,
+          59
+        ]
+      }
+    }
+  },
+  "target_50": {
+    "coverage": {
+      "any": 8322,
+      "pair_1": 4321,
+      "pair_2": 2569,
+      "pair_3": 1729
+    },
+    "groups": {
+      "vehicle": {
+        "history": 414,
+        "third": 279,
+        "tied": 9,
+        "within_50": 117,
+        "decisive": 163,
+        "vehicle_higher": 81,
+        "vehicle_later": 85,
+        "share": 0.49693251533742333,
+        "mean_gap": -2.236559139784946
+      },
+      "unresolved": {
+        "history": 1627,
+        "third": 1112,
+        "tied": 193,
+        "within_50": 684,
+        "decisive": 435,
+        "vehicle_higher": 213,
+        "vehicle_later": 241,
+        "share": 0.4896551724137931,
+        "mean_gap": -1.4757194244604317
+      },
+      "location": {
+        "history": 528,
+        "third": 338,
+        "tied": 12,
+        "within_50": 142,
+        "decisive": 201,
+        "vehicle_higher": 103,
+        "vehicle_later": 121,
+        "share": 0.5124378109452736,
+        "mean_gap": 3.7159763313609466
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        },
+        "location": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 163
+        }
+      },
+      "signed_rule": {
+        "all": {
+          "brier": 0.5082417582417582,
+          "accuracy": 0.49175824175824173,
+          "mean_prediction": 0.4478021978021978,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.5077526478039252,
+          "accuracy": 0.49224735219607485
+        },
+        "location": {
+          "brier": 0.5124378109452736,
+          "accuracy": 0.48756218905472637,
+          "mean_prediction": 0.0,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.5030674846625767,
+          "accuracy": 0.49693251533742333,
+          "mean_prediction": 1.0,
+          "n": 163
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.2507831979296276,
+          "accuracy": 0.47802197802197804,
+          "mean_prediction": 0.5059135341186369,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.2508337910299881,
+          "accuracy": 0.4769099288831914
+        },
+        "location": {
+          "brier": 0.2503491623844296,
+          "accuracy": 0.48756218905472637,
+          "mean_prediction": 0.5054006558590294,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.2513184196755466,
+          "accuracy": 0.4662576687116564,
+          "mean_prediction": 0.5065459790890732,
+          "n": 163
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.2520176526394184,
+          "accuracy": 0.4697802197802198,
+          "mean_prediction": 0.5060802330808003,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.25214817627858394,
+          "accuracy": 0.4662576687116564
+        },
+        "location": {
+          "brier": 0.25089789720868244,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5129884876666354,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.25339845534848543,
+          "accuracy": 0.4325153374233129,
+          "mean_prediction": 0.4975614651559363,
+          "n": 163
+        }
+      },
+      "context": {
+        "all": {
+          "brier": 0.25534961294714786,
+          "accuracy": 0.5082417582417582,
+          "mean_prediction": 0.5036573814850851,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.25526914031420844,
+          "accuracy": 0.5094924152244911
+        },
+        "location": {
+          "brier": 0.25603998342973383,
+          "accuracy": 0.4975124378109453,
+          "mean_prediction": 0.503064187089124,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.2544982971986831,
+          "accuracy": 0.5214723926380368,
+          "mean_prediction": 0.5043888665991231,
+          "n": 163
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.2578138421146568,
+          "accuracy": 0.5082417582417582,
+          "mean_prediction": 0.5038216041370085,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.2578869330630782,
+          "accuracy": 0.5089124927509692
+        },
+        "location": {
+          "brier": 0.25718679871504135,
+          "accuracy": 0.5024875621890548,
+          "mean_prediction": 0.5101944376607956,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.25858706741111503,
+          "accuracy": 0.5153374233128835,
+          "mean_prediction": 0.495963079362277,
+          "n": 163
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.254508775583987,
+          "accuracy": 0.532967032967033,
+          "mean_prediction": 0.5020861120385548,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.25433275816977136,
+          "accuracy": 0.5342001648200714
+        },
+        "location": {
+          "brier": 0.2560188197164687,
+          "accuracy": 0.5223880597014925,
+          "mean_prediction": 0.4946296495961341,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.252646696623074,
+          "accuracy": 0.5460122699386503,
+          "mean_prediction": 0.5112808908785951,
+          "n": 163
+        }
+      },
+      "history": {
+        "all": {
+          "brier": 0.26360123048475465,
+          "accuracy": 0.5164835164835165,
+          "mean_prediction": 0.5034871576526544,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.2636732680059457,
+          "accuracy": 0.5181149467386992
+        },
+        "location": {
+          "brier": 0.262983224381905,
+          "accuracy": 0.5024875621890548,
+          "mean_prediction": 0.49735674949679076,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.2643633116299864,
+          "accuracy": 0.5337423312883436,
+          "mean_prediction": 0.51104674071602,
+          "n": 163
+        }
+      },
+      "history_group": {
+        "all": {
+          "brier": 0.2656671955898978,
+          "accuracy": 0.5274725274725275,
+          "mean_prediction": 0.5032863233649445,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.26586909338816245,
+          "accuracy": 0.529225040441962
+        },
+        "location": {
+          "brier": 0.26393512500478544,
+          "accuracy": 0.5124378109452736,
+          "mean_prediction": 0.5076531160165354,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.2678030617715394,
+          "accuracy": 0.5460122699386503,
+          "mean_prediction": 0.4979015054326146,
+          "n": 163
+        }
+      },
+      "progress": {
+        "all": {
+          "brier": 0.25996884245420737,
+          "accuracy": 0.4807692307692308,
+          "mean_prediction": 0.5034422670103001,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.2598931043198772,
+          "accuracy": 0.4828770259133779
+        },
+        "location": {
+          "brier": 0.2606185959224082,
+          "accuracy": 0.4626865671641791,
+          "mean_prediction": 0.5039854208976655,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.25916761271734623,
+          "accuracy": 0.5030674846625767,
+          "mean_prediction": 0.5027724882902976,
+          "n": 163
+        }
+      },
+      "progress_group": {
+        "all": {
+          "brier": 0.26262195760575086,
+          "accuracy": 0.49175824175824173,
+          "mean_prediction": 0.5036553895341627,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.26270098261367175,
+          "accuracy": 0.4928272746695968
+        },
+        "location": {
+          "brier": 0.26194400622200825,
+          "accuracy": 0.48258706467661694,
+          "mean_prediction": 0.5105920059541973,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.26345795900533525,
+          "accuracy": 0.5030674846625767,
+          "mean_prediction": 0.49510164781375204,
+          "n": 163
+        }
+      },
+      "continuous": {
+        "all": {
+          "brier": 0.25713887304505967,
+          "accuracy": 0.5082417582417582,
+          "mean_prediction": 0.5045827353561604,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.25714623834195965,
+          "accuracy": 0.5089124927509692
+        },
+        "location": {
+          "brier": 0.25707568655060176,
+          "accuracy": 0.5024875621890548,
+          "mean_prediction": 0.5152492755783153,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.25721679013331755,
+          "accuracy": 0.5153374233128835,
+          "mean_prediction": 0.4914295170454047,
+          "n": 163
+        }
+      },
+      "rating_style": {
+        "all": {
+          "brier": 0.2595765072050968,
+          "accuracy": 0.4835164835164835,
+          "mean_prediction": 0.5019993125019059,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.2592384127197187,
+          "accuracy": 0.4830448982083448
+        },
+        "location": {
+          "brier": 0.2624770020007083,
+          "accuracy": 0.48756218905472637,
+          "mean_prediction": 0.49484905888624725,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.2559998234387291,
+          "accuracy": 0.4785276073619632,
+          "mean_prediction": 0.5108164964083318,
+          "n": 163
+        }
+      },
+      "novel": {
+        "all": {
+          "brier": 0.25759046481444625,
+          "accuracy": 0.489010989010989,
+          "mean_prediction": 0.5444682618816475,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.25799777103102584,
+          "accuracy": 0.48802002258645427
+        },
+        "location": {
+          "brier": 0.2540962062195802,
+          "accuracy": 0.4975124378109453,
+          "mean_prediction": 0.5494390611342299,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.26189933584247144,
+          "accuracy": 0.4785276073619632,
+          "mean_prediction": 0.5383386259934937,
+          "n": 163
+        }
+      },
+      "novel_group": {
+        "all": {
+          "brier": 0.26071783898065604,
+          "accuracy": 0.4835164835164835,
+          "mean_prediction": 0.54526999569737,
+          "n": 364
+        },
+        "balanced": {
+          "brier": 0.261296866648574,
+          "accuracy": 0.4807252083142569
+        },
+        "location": {
+          "brier": 0.2557503910927281,
+          "accuracy": 0.5074626865671642,
+          "mean_prediction": 0.5536619038946801,
+          "n": 201
+        },
+        "vehicle": {
+          "brier": 0.26684334220441985,
+          "accuracy": 0.4539877300613497,
+          "mean_prediction": 0.5349216917239996,
+          "n": 163
+        }
+      }
+    },
+    "gains": {
+      "context": -0.0024642291675088563,
+      "swapped": -0.0033050665306697427,
+      "novel": -0.003127374166209738,
+      "history": -0.0020659651051431675,
+      "progress": -0.0026531151515434555,
+      "rating_style": 0.0017626650904400082
+    },
+    "support": {
+      "minimum": 151,
+      "median": 224.0,
+      "empty": 0
+    },
+    "folds": [
+      64,
+      80,
+      88,
+      68,
+      64
+    ],
+    "orders": {
+      "order_location_later": {
+        "n": 158,
+        "gain": -0.0024531851274709852,
+        "location": [
+          40,
+          80
+        ],
+        "vehicle": [
+          41,
+          78
+        ]
+      },
+      "order_vehicle_later": {
+        "n": 206,
+        "gain": -0.002472699838994214,
+        "location": [
+          63,
+          121
+        ],
+        "vehicle": [
+          40,
+          85
+        ]
+      },
+      "last_location_later": {
+        "n": 96,
+        "gain": -0.005214486892477545,
+        "location": [
+          24,
+          52
+        ],
+        "vehicle": [
+          23,
+          44
+        ]
+      },
+      "last_vehicle_later": {
+        "n": 268,
+        "gain": -0.0014790622212514156,
+        "location": [
+          79,
+          149
+        ],
+        "vehicle": [
+          58,
+          119
+        ]
+      }
+    }
+  },
+  "last": {
+    "coverage": {
+      "any": 8322,
+      "pair_1": 4321,
+      "pair_2": 2574,
+      "pair_3": 1734
+    },
+    "groups": {
+      "unresolved": {
+        "history": 1631,
+        "third": 1114,
+        "tied": 197,
+        "within_50": 728,
+        "decisive": 917,
+        "vehicle_higher": 423,
+        "vehicle_later": 517,
+        "share": 0.4612868047982552,
+        "mean_gap": -5.102333931777379
+      },
+      "vehicle": {
+        "history": 432,
+        "third": 297,
+        "tied": 10,
+        "within_50": 128,
+        "decisive": 287,
+        "vehicle_higher": 139,
+        "vehicle_later": 169,
+        "share": 0.4843205574912892,
+        "mean_gap": -14.289562289562289
+      },
+      "location": {
+        "history": 511,
+        "third": 323,
+        "tied": 7,
+        "within_50": 138,
+        "decisive": 316,
+        "vehicle_higher": 156,
+        "vehicle_later": 179,
+        "share": 0.4936708860759494,
+        "mean_gap": -6.513931888544891
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        },
+        "location": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 287
+        }
+      },
+      "signed_rule": {
+        "all": {
+          "brier": 0.5041459369817579,
+          "accuracy": 0.49585406301824214,
+          "mean_prediction": 0.4759535655058043,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.5046751642923301,
+          "accuracy": 0.49532483570766994
+        },
+        "location": {
+          "brier": 0.4936708860759494,
+          "accuracy": 0.5063291139240507,
+          "mean_prediction": 0.0,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.5156794425087108,
+          "accuracy": 0.4843205574912892,
+          "mean_prediction": 1.0,
+          "n": 287
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.25042835554656373,
+          "accuracy": 0.48756218905472637,
+          "mean_prediction": 0.48944343697213716,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.25039678215645467,
+          "accuracy": 0.4893320248754025
+        },
+        "location": {
+          "brier": 0.2510532909232054,
+          "accuracy": 0.4525316455696203,
+          "mean_prediction": 0.48953120858244453,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.24974027338970398,
+          "accuracy": 0.5261324041811847,
+          "mean_prediction": 0.4893467964534711,
+          "n": 287
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.2516328682741501,
+          "accuracy": 0.4792703150912106,
+          "mean_prediction": 0.4897395028570509,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.25157425759928403,
+          "accuracy": 0.48094098707714017
+        },
+        "location": {
+          "brier": 0.25279295542494756,
+          "accuracy": 0.4462025316455696,
+          "mean_prediction": 0.49393349055393865,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.2503555597736205,
+          "accuracy": 0.5156794425087108,
+          "mean_prediction": 0.48512173243120943,
+          "n": 287
+        }
+      },
+      "context": {
+        "all": {
+          "brier": 0.2554099433162356,
+          "accuracy": 0.4660033167495854,
+          "mean_prediction": 0.48829780437663406,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2554644832410148,
+          "accuracy": 0.46620429585851014
+        },
+        "location": {
+          "brier": 0.2543304289430209,
+          "accuracy": 0.4620253164556962,
+          "mean_prediction": 0.49216086847010615,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.25659853753900863,
+          "accuracy": 0.47038327526132406,
+          "mean_prediction": 0.48404439582772396,
+          "n": 287
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.2565148360471037,
+          "accuracy": 0.46434494195688225,
+          "mean_prediction": 0.48866162008134606,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2565548229870687,
+          "accuracy": 0.4643022537820315
+        },
+        "location": {
+          "brier": 0.2557233704077963,
+          "accuracy": 0.4651898734177215,
+          "mean_prediction": 0.4945645584150473,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.25738627556634114,
+          "accuracy": 0.4634146341463415,
+          "mean_prediction": 0.48216221759545885,
+          "n": 287
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.25440311293122,
+          "accuracy": 0.47761194029850745,
+          "mean_prediction": 0.4880018028679205,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2544803727267464,
+          "accuracy": 0.47823953601199665
+        },
+        "location": {
+          "brier": 0.2528739018059712,
+          "accuracy": 0.4651898734177215,
+          "mean_prediction": 0.48987270203536326,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.25608684364752166,
+          "accuracy": 0.4912891986062718,
+          "mean_prediction": 0.4859418581400046,
+          "n": 287
+        }
+      },
+      "history": {
+        "all": {
+          "brier": 0.26897517147858485,
+          "accuracy": 0.4792703150912106,
+          "mean_prediction": 0.48935759639060605,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2688462646184985,
+          "accuracy": 0.4788625237066114
+        },
+        "location": {
+          "brier": 0.27152663829546664,
+          "accuracy": 0.4873417721518987,
+          "mean_prediction": 0.4931686053911711,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.26616589094153037,
+          "accuracy": 0.47038327526132406,
+          "mean_prediction": 0.4851615028568829,
+          "n": 287
+        }
+      },
+      "history_group": {
+        "all": {
+          "brier": 0.2696097613063492,
+          "accuracy": 0.47761194029850745,
+          "mean_prediction": 0.48970620950370564,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.26947140051616514,
+          "accuracy": 0.47680059983239975
+        },
+        "location": {
+          "brier": 0.27234835073964675,
+          "accuracy": 0.4936708860759494,
+          "mean_prediction": 0.49078941005699095,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.2665944502926836,
+          "accuracy": 0.45993031358885017,
+          "mean_prediction": 0.488513556629705,
+          "n": 287
+        }
+      },
+      "progress": {
+        "all": {
+          "brier": 0.25686119494833815,
+          "accuracy": 0.4792703150912106,
+          "mean_prediction": 0.48969227382515607,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2569224038256218,
+          "accuracy": 0.4793421690998103
+        },
+        "location": {
+          "brier": 0.255649681308309,
+          "accuracy": 0.4778481012658228,
+          "mean_prediction": 0.4913634996119437,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.2581951263429347,
+          "accuracy": 0.4808362369337979,
+          "mean_prediction": 0.48785217853378,
+          "n": 287
+        }
+      },
+      "progress_group": {
+        "all": {
+          "brier": 0.2578589611574506,
+          "accuracy": 0.47429519071310117,
+          "mean_prediction": 0.48996887036721287,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2579126571667991,
+          "accuracy": 0.4741156882635734
+        },
+        "location": {
+          "brier": 0.25679615048965526,
+          "accuracy": 0.4778481012658228,
+          "mean_prediction": 0.4948824808751246,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.2590291638439429,
+          "accuracy": 0.47038327526132406,
+          "mean_prediction": 0.48455876263027853,
+          "n": 287
+        }
+      },
+      "continuous": {
+        "all": {
+          "brier": 0.25636007678326833,
+          "accuracy": 0.47429519071310117,
+          "mean_prediction": 0.4887259688995214,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2563987113079714,
+          "accuracy": 0.4742755700613064
+        },
+        "location": {
+          "brier": 0.2555953796391438,
+          "accuracy": 0.47468354430379744,
+          "mean_prediction": 0.508835167838458,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.2572020429767991,
+          "accuracy": 0.4738675958188153,
+          "mean_prediction": 0.466584829998114,
+          "n": 287
+        }
+      },
+      "rating_style": {
+        "all": {
+          "brier": 0.25743268177184575,
+          "accuracy": 0.5107794361525705,
+          "mean_prediction": 0.4889964293344225,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2573116350478867,
+          "accuracy": 0.5103647510254488
+        },
+        "location": {
+          "brier": 0.25982857210124155,
+          "accuracy": 0.5189873417721519,
+          "mean_prediction": 0.4978544450157385,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.25479469799453186,
+          "accuracy": 0.5017421602787456,
+          "mean_prediction": 0.4792433528351339,
+          "n": 287
+        }
+      },
+      "novel": {
+        "all": {
+          "brier": 0.25419528541606046,
+          "accuracy": 0.5091210613598673,
+          "mean_prediction": 0.48538746120703774,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2541593048798336,
+          "accuracy": 0.5089423543421691
+        },
+        "location": {
+          "brier": 0.2549074518917228,
+          "accuracy": 0.5126582278481012,
+          "mean_prediction": 0.48435920753876716,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.2534111578679444,
+          "accuracy": 0.5052264808362369,
+          "mean_prediction": 0.4865196150717539,
+          "n": 287
+        }
+      },
+      "novel_group": {
+        "all": {
+          "brier": 0.25489971011629253,
+          "accuracy": 0.5058043117744611,
+          "mean_prediction": 0.48615812669533687,
+          "n": 603
+        },
+        "balanced": {
+          "brier": 0.2548123729244717,
+          "accuracy": 0.5054580337846778
+        },
+        "location": {
+          "brier": 0.256628384188886,
+          "accuracy": 0.5126582278481012,
+          "mean_prediction": 0.4843354714030993,
+          "n": 316
+        },
+        "vehicle": {
+          "brier": 0.2529963616600573,
+          "accuracy": 0.49825783972125437,
+          "mean_prediction": 0.48816495273138927,
+          "n": 287
+        }
+      }
+    },
+    "gains": {
+      "context": -0.001104892730868097,
+      "swapped": -0.00211172311588378,
+      "novel": -0.0007044247002321305,
+      "history": -0.0006345898277643621,
+      "progress": -0.0009977662091124333,
+      "rating_style": 0.000917845724742054
+    },
+    "support": {
+      "minimum": 257,
+      "median": 373.0,
+      "empty": 0
+    },
+    "folds": [
+      117,
+      129,
+      135,
+      124,
+      98
+    ],
+    "orders": {
+      "order_location_later": {
+        "n": 255,
+        "gain": -0.0013669520582869792,
+        "location": [
+          61,
+          137
+        ],
+        "vehicle": [
+          55,
+          118
+        ]
+      },
+      "order_vehicle_later": {
+        "n": 348,
+        "gain": -0.0009128664995697783,
+        "location": [
+          95,
+          179
+        ],
+        "vehicle": [
+          84,
+          169
+        ]
+      },
+      "last_location_later": {
+        "n": 163,
+        "gain": -0.0004801012658679453,
+        "location": [
+          33,
+          74
+        ],
+        "vehicle": [
+          42,
+          89
+        ]
+      },
+      "last_vehicle_later": {
+        "n": 440,
+        "gain": -0.001336349569038608,
+        "location": [
+          123,
+          242
+        ],
+        "vehicle": [
+          97,
+          198
+        ]
+      }
+    }
+  }
+}
