@@ -63,6 +63,12 @@ In [Volden's COLTAG data](https://zenodo.org/records/17723526), participants sel
 
 **Product decision.** Show a player repeating a failed action and what followed. Ask whether the cause was understandable and the next attempt promising. A repeat can indicate deliberate practice, experimentation or a dead end.
 
+### 6 · A stable-looking player profile can depend on repeated answers
+
+In the [Platformer Experience Dataset](https://ped.institutedigitalgames.com/dataset-description/), 22 of 58 preference files repeated all nine answers across every pair. We asked whether someone who found the harder of two levels more engaging would show the same relationship later. Keeping all answers, a personal rule scored **76.7%**, compared with **72.9%** for a shared rule. Counting each complete response pattern once per person changed those figures to **64.5% and 67.4%**. Uncertainty was wide in both cases. The repeats may be genuine. These figures describe the association between two reports after playing. [Study F, source checks and sensitivity](study/README.md#f--do-repeated-answers-inflate-a-player-profile)
+
+**Product decision.** Keep every answer, flag exact repeats, show counts for distinct participant codes and examine sensitivity to how repeats are treated. Separate the question of how challenging the game felt from the question of wanting another round.
+
 ## What the first tool should do
 
 1. **Declare the audience and a decision.** Set a primary group, contrast group, exposure and skill assumptions, proposed change, safety constraints and evidence that could reverse the team's preference.

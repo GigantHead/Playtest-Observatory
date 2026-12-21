@@ -2,7 +2,7 @@
 
 An open-source lab for watching game-playing agents, replaying their decisions and testing design changes for a specific audience.
 
-**Research edition · 21 December 2026.** Start with the [research brief](research/README.md) and [the five reproducible studies](research/study/README.md). The first implementation is in development.
+**Research edition · 21 December 2026.** Start with the [research brief](research/README.md) and [the six reproducible studies](research/study/README.md). The first implementation is in development.
 
 ![Two equally challenge-oriented groups have very different multiplayer preferences](research/study/audiences.svg)
 

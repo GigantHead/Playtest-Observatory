@@ -1,8 +1,8 @@
-# Five secondary analyses
+# Six secondary analyses
 
 [Research brief](../README.md) · [Initial analysis plan](plan.md) · [Individual preferences plan](audience-plan.md)
 
-The unit of analysis changes from rule variants to moments, levels and people. The results answer different questions. We specify the unit before quoting a number. None estimates how often a new agent will match the next human tester.
+The unit of analysis changes from rule variants to moments, levels and people. The results answer different questions. We specify the unit before quoting a number. None estimates how often a new agent will match the next human tester. Studies A through E use the commands below. [Study F](#f--do-repeated-answers-inflate-a-player-profile) uses separately obtained tabular data.
 
 ## Reproduce the calculations
 
@@ -134,6 +134,28 @@ Is the multidimensional view useful for other survey items? Compare ridge regres
 | Puzzle score | 4.87% | 5.84% |
 
 This is an exploratory extension motivated by an example, outside the initial plan. The same instrument measures related constructs at the same sitting, especially social and multiplayer interest. Expect overlap, selection effects and weak transport to other populations. No model here observes a person trying a new game. No individual was assigned a psychological diagnosis or an inferred identity.
+
+## F · Do repeated answers inflate a player profile?
+
+[Karpouzis, Yannakakis, Shaker and Asteriadis, The Platformer Experience Dataset, ACII 2015](https://yannakakis.net/wp-content/uploads/2015/11/ACII2015final.pdf) · [Study protocol](https://ped.institutedigitalgames.com/dataset-description/) · [Release and codebooks](https://ped.institutedigitalgames.com/download/) · [Analysis plan](platformer-plan.md) · [Code](platformer.py) · [Aggregate results](platformer_results.json)
+
+Use only the separate preference tables in the published release. From a local directory with one `Pref.csv` or `*_Pref.csv` per subfolder, run `python platformer.py /path/to/tables` from this directory. No video, demographics, game build or participant identifiers are needed. Compare `normalized_sha256` in the result to the archived output. This hashes the sorted numerical panels rather than filenames, delimiters or line endings. The calculation here used the public text of those tables. Raw tables remain with their publishers.
+
+**Source check.** There were 58 nonempty preference tables with 193 numbered pair rows. One skips a pair number. Keep the existing order and leave the gap empty. The paper distinguishes 380 games played from 321 usable video sessions. Across the folders with preferences we counted 380 event CSV filenames. In three folders, file counts differ from two per preference row. As an additional check, excluding those three left all primary estimates unchanged. Pass `--audit-counts` with the A/B CSV filenames present to reproduce `event_check`. It only inspects names. The first calculation with preference tables alone reproduces every other field. There were no identical full files after numerical normalization. Within 22 of the 58 tables, every row repeated the same six ratings and three direct choices, excluding pair numbers. This accounts for 49 additional rows. Possible explanations include genuine consistency and a recording or export issue. We cannot tell them apart.
+
+The website describes higher ratings as stronger. Both release codebooks label zero as the strongest response. Among pairs with unequal valid engagement ratings and a decisive direct choice, the lower numerical rating agreed with the direct choice in **72 of 79**. The reverse mapping agreed in seven. The corresponding lower-number counts were 90/99 for frustration and 82/105 for challenge. Use only direct choices for the following analysis, avoiding that coding ambiguity.
+
+**Task.** Take the first pair where both engagement and challenge have a direction. Classify the person by whether they found the more challenging level more engaging. In later decisive pairs, ask whether the same relationship holds. The comparator uses the majority relationship on the first eligible pair from the other files. Average each person's score first. This asks about *association after both levels have been experienced*. Knowing which level someone found more challenging is extra information. It cannot be treated as a forecast from game code.
+
+| Handling of repeats | People with a later pair | Later comparisons | Personal rule | Other people's rule | Difference and 95% range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keep all | 35 | 65 | 76.67% | 72.86% | +3.81 pp (−11.43 to +19.05) |
+| Retain first instance per answer vector and person | 23 | 37 | 64.49% | 67.39% | −2.90 pp (−21.74 to +15.94) |
+| Exclude files with any complete repeat | 23 | 37 | 64.49% | 67.39% | −2.90 pp (−21.74 to +15.94) |
+
+All 193 rows contribute to the response audit. The engagement choices were 62 first, 64 second, 62 equal, four neither and one invalid. Both challenge and engagement must have a direction to test the association. In the distinct-vector analysis, the 13 initially aligned files had 78.2% alignment later, compared with 53.3% among the ten initially unaligned files. Both groups still lean toward alignment, which explains why a single preference bit fails to beat the majority rule. For frustration in place of challenge the estimated advantage falls from 10.0 to 4.76 points. Both intervals include zero.
+
+Intervals resample respondent-level paired differences 5,000 times with predictions fixed. They omit uncertainty in shared training votes. Removing repeats changes who remains eligible. The comparison is a sensitivity check, without a causal estimate of bias. No labels were inferred for discarded choices. An independent tabulation also reproduced the denominators, both primary accuracies and the count of repeated rows.
 
 ## Attribution and integrity
 
