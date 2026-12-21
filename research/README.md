@@ -85,6 +85,8 @@ In the same data we compared jobs involving vehicles with jobs involving locatio
 
 [Imitation and transfer](prototype.md) tests whether predicting one input correctly means the controller can forecast the effect of a game change. [When two players both want a challenge](profiles.md) studies which profile differences are lost or invented by a learned controller. The newer explicit-goal pilot matched both reference commands on 52.3% of the cases that distinguished the two planning profiles. That is a concrete improvement against an artificial reference. Human preferences remain a separate question.
 
+[When audience summaries hide opposite choices](joint.md) tests a stricter question. Can two synthetic groups agree on every pair of interest scores and still favor opposite changes? The answer was yes on 92 of 128 courses for high-planning newcomers under a crystal rule. Carrying the exact groups to the next course repeated the reversal only twice in 47 eligible cases. The [dashboard](../docs/guide.md#look-for-disagreement-inside-one-audience) lets you repeat these checks.
+
 ## What the first tool should do
 
 1. **Declare the audience and a decision.** Set a primary group, contrast group, exposure and skill assumptions, proposed change, safety constraints and evidence that could reverse the team's preference.

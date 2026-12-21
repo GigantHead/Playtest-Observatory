@@ -1,5 +1,6 @@
 // Eligibility is declared by the researcher. A participant answers four unprimed questions before play.
 import { mean, wilson } from './analysis.mjs';
+import { hypothesis } from './hypothesis.mjs';
 
 export const SCALE = [0, 25, 50, 75, 100];
 export const TARGETS = {
@@ -66,6 +67,7 @@ export function protocol(input) {
   }
   if (JSON.stringify(out.primary) === JSON.stringify(out.contrast))
     throw Error('Give the audiences at least one different range.');
+  if (input.hypothesis != null) out.hypothesis = hypothesis(input.hypothesis);
   return out;
 }
 export function classify(target, values) {

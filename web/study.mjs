@@ -4,6 +4,8 @@ import { PROBE_METRICS, STUDY_LENGTH, STUDY_SECONDS, PROBE_PANELS } from './engi
 import { calibration, responseGroups } from './engine/responses.mjs';
 import { classify, stratum, audienceResults } from './engine/audiences.mjs';
 import { editor, bindTarget, readTarget, preferenceQuestions, audienceReport } from './audiences.mjs';
+import { bindForecasts, rule } from './forecasts.mjs';
+import { predictBehavior } from './engine/hypothesis.mjs';
 import { draw } from './art/sky.mjs';
 import {
   $,
@@ -77,7 +79,7 @@ function report() {
       .map(({ rows: list, eligible, correct, prefer, rated, participants, challenge }, i) => {
         const r = list[0];
         return `<tr><td>${r.target ? 'Four preferences · ' + classify(r.target, r.traits.custom) + ' · Seed ' + r.seed : PROFILES[r.audience].title} · ${SKILLS[r.skill].title}<br><small>${r.traits[r.audience].join(' / ')}</small></td>
-        <td>${BUILDS[r.builds[0]].title} · ${BUILDS[r.builds[1]].title}<br><small>${r.selection ? r.selection.mode + ' · ' + PROBE_METRICS[r.selection.plan.metric] + ' · ' + PROBE_PANELS[r.selection.plan.panel ?? 'original'] : 'Manual'}</small></td>
+        <td>${BUILDS[r.builds[0]].title} · ${BUILDS[r.builds[1]].title}<br><small>${r.selection ? r.selection.mode + ' · ' + PROBE_METRICS[r.selection.plan.metric] + ' · ' + PROBE_PANELS[r.selection.plan.panel ?? 'original'] : r.target?.hypothesis ? rule(r.target.hypothesis) : 'Manual'}</small></td>
         <td>${participants}</td>
         ${Object.keys(choices)
           .map((k) => '<td>' + list.filter((x) => x.choice === k).length + '</td>')
@@ -115,7 +117,7 @@ function report() {
    </details>`;
 }
 
-export async function render(app, A) {
+export async function render(app, A, demo = false) {
   cleanup();
   $('#bar').hidden = false;
   app.pageCleanup = cleanup;
@@ -144,7 +146,7 @@ export async function render(app, A) {
           ${field('B · Second option', 'studyB', select('studyB', available, b))}
           ${field('Base seed', 'humanSeed', `<input id="humanSeed" type="number" min="0" max="2147483647" value="${selection?.seed ?? active?.seed ?? c.seed}">`)}
         </div>
-        ${plan ? '' : editor(active)}
+        ${plan ? '' : editor(active?.target)}
         <div id="regularStudy"><div class="group two">
           ${field('Intended audience', 'intended', select('intended', PROFILES, primary))}
           ${field('Prediction for that audience', 'forecast', select('forecast', { none: 'No prediction', A: 'Prefer A', B: 'Prefer B' }, 'none'))}
@@ -165,14 +167,17 @@ export async function render(app, A) {
     </div>`;
   if (plan) for (const id of ['#studyA', '#studyB', '#intended', '#humanSeed']) $(id).disabled = true;
   else bindTarget(active?.target);
+  const load = ({ target, builds, seed }, example = false) => {
+    savedTarget = { target, builds, seed };
+    render(app, A, example)
+      .then(() => {
+        if (!example) window.scrollTo(0, 0);
+      })
+      .catch(A.showError);
+  };
   for (const b of $$('.reuse-plan'))
-    b.onclick = () => {
-      const { target, builds, seed } = audienceResults(records)[Number(b.dataset.plan)];
-      savedTarget = { target, builds, seed };
-      render(app, A)
-        .then(() => window.scrollTo(0, 0))
-        .catch(A.showError);
-    };
+    b.onclick = () => load(audienceResults(records)[Number(b.dataset.plan)]);
+  bindForecasts(records, readTarget, load, demo);
 }
 
 function intake(app) {
@@ -197,6 +202,7 @@ function intake(app) {
     <p>Try two versions of Sky Relay and tell us which you would choose to play again. There is no right answer. You can stop at any time or skip a question.</p>
     <div class="block stack"><h3>What will be kept?</h3>
      <p>Only after you save, this computer keeps a random code, the time, your optional ratings and choices, your selected play preferences and skill, the course settings, play order and basic outcomes. The operator can compare play with simulated pilots, export responses or erase your record using your code. No names, video, audio or individual key presses are saved.</p>
+    ${target?.hypothesis ? '<p>A local pilot will also simulate both flights from your initial answers. If you save, the prediction may be stored with your response and compared with your results.</p>' : ''}
      <p>If you prefer not to share this, choose Leave. Use the same code when repeating a test with this operator.</p>
     </div>
     <div class="group two">
@@ -269,6 +275,7 @@ function confirmParticipation() {
           ? 'AB'
           : 'BA';
   Object.assign(test, { audience, skill, traits: { [audience]: traits }, order });
+  test.forecast = predictBehavior(test, traits, arm);
   if (audience !== test.intended || (selection && selection.plan.skill !== skill)) test.prediction = 'none';
   ready();
 }
@@ -482,6 +489,7 @@ export async function act(cmd, arg, el, app, A) {
     try {
       await api('rating', {
         target: test.target,
+        forecast: test.forecast,
         participant,
         builds,
         order,

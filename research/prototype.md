@@ -126,7 +126,7 @@ npm test
 npm run replicate
 ```
 
-The second command regenerates and compares six JSON results, writing to `artifacts/`. Its stages are `tools/benchmark.mjs`, `tools/check-transfer.mjs`, `tools/evaluate-mixed.mjs`, `tools/check-rescue.mjs`, `tools/check-profiles.mjs` and `tools/check-goals.mjs`. For a much shorter check, `npm run bench -- --quick --out artifacts/quick` runs only part of the first benchmark. Keep the smaller results separate.
+The second command regenerates and compares seven JSON results, writing to `artifacts/`. Its stages are `tools/benchmark.mjs`, `tools/check-transfer.mjs`, `tools/evaluate-mixed.mjs`, `tools/check-rescue.mjs`, `tools/check-profiles.mjs`, `tools/check-goals.mjs` and `tools/check-joint.mjs`. The [matched audience study](joint.md) also includes a separate implementation check. For a much shorter check, `npm run bench -- --quick --out artifacts/quick` runs only part of the first benchmark. Keep the smaller results separate.
 
 Optional retraining uses Python 3.12 and NumPy 2.2.4 on a little-endian machine with Node on the path. The training runs use the same numeric recipe. Results can differ across math libraries and hardware. Generated files are written outside the runtime source tree. Mixed training always uses the checked-in first network as the second trajectory driver. The goals option trains the [matched pair](profiles.md) and writes to `artifacts/goals/`.
 

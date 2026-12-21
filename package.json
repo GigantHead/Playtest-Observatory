@@ -1,6 +1,6 @@
 {
   "name": "playtest-observatory",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Watch playtesting agents, replay inputs and compare game changes for declared audiences.",
   "private": true,
   "type": "module",

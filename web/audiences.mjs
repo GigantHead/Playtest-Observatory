@@ -2,6 +2,7 @@ import { $, field, select, icon, pct, num, delta, mark } from './ui.mjs';
 import { SCALE, ARMS, TARGETS, protocol, audienceResults } from './engine/audiences.mjs';
 import { TRAITS, SKILLS } from './engine/pilots.mjs';
 import { BUILDS } from './engine/course.mjs';
+import { forecastEditor, readHypothesis, forecastReport, rule } from './forecasts.mjs';
 
 const factors = TRAITS.slice(0, 4),
   levels = Object.fromEntries(SCALE.map((x) => [x, x]));
@@ -17,12 +18,16 @@ const pp = (v) => delta(v * 100, 1) + ' pp';
 
 export function editor(active) {
   return `<div class="block stack" id="audienceSetup">
-    <label class="control-row"><input type="checkbox" id="targetMode" ${active ? 'checked' : ''}> Compare two target audiences</label>
+    <div class="panel-title">
+      <label class="control-row"><input type="checkbox" id="targetMode" ${active ? 'checked' : ''}> Compare two target audiences</label>
+      <button type="button" id="flightExample" class="small">${icon('wall')} Load six-flight example</button>
+    </div>
     <div id="targetFields" ${active ? '' : 'hidden'}><div class="stack">
-      <p>Choose ranges before play. A player answers four questions without seeing the ranges. They can qualify for either group, both, or neither. Compare only the two exclusive groups on this course within one familiarity level.</p>
+      <p>Choose ranges before play. A player answers four questions without seeing the ranges. They can qualify for either group, both, or neither. Compare the two exclusive groups at the same familiarity level.</p>
       ${field('Load example ranges', 'targetPreset', select('targetPreset', { custom: 'Edit ranges', ...TARGETS }, active ? 'custom' : 'planning'))}
       <div id="ranges"></div>
-      <p class="note">All endpoints count. Zero means no interest and 100 means very high interest. Adjusting a range, version, seed or familiarity creates a separate comparison. No uploaded data or simulated participant responses.</p>
+      <p class="note">Zero means no interest and 100 means very high interest. Endpoints count. Saving a plan keeps versions, seed, ranges and any hypothesis, with no participant responses.</p>
+      ${forecastEditor(active?.hypothesis)}
     </div></div>
   </div>`;
 }
@@ -44,7 +49,7 @@ export function bindTarget(saved) {
             [0, 1]
               .map(
                 (j) =>
-                  `<td>${select(arm + i + j, levels, plan[arm][i][j]).replace('<select ', `<select aria-label="${arm} ${name} ${j ? 'maximum' : 'minimum'}" `)}</td>`
+                  `<td data-bound="${arm} ${j ? 'max' : 'min'}">${select(arm + i + j, levels, plan[arm][i][j]).replace('<select ', `<select aria-label="${arm} ${name} ${j ? 'maximum' : 'minimum'}" `)}</td>`
               )
               .join('')
           ).join('')}</tr>`
@@ -63,11 +68,12 @@ export function bindTarget(saved) {
 }
 export function readTarget() {
   if (!$('#targetMode')?.checked) return null;
-  return protocol(
-    Object.fromEntries(
+  return protocol({
+    hypothesis: readHypothesis(),
+    ...Object.fromEntries(
       ARMS.map((k) => [k, factors.map((_, i) => [0, 1].map((j) => Number($('#' + k + i + j).value)))])
-    )
-  );
+    ),
+  });
 }
 export function preferenceQuestions() {
   const prompts = [
@@ -97,6 +103,7 @@ function one(g, index) {
     <div class="panel-title"><h3>${name(builds[0])} vs ${name(builds[1])} · ${SKILLS[skill].title} · Seed ${seed}</h3>
       <button type="button" data-plan="${index}" class="small reuse-plan">Use these ranges and course</button></div>
     <p>${first} first responses · ${extra} more from linked codes. This table counts only the earliest saved response per code, including nondecisive responses.</p>
+    ${target.hypothesis ? `<p class="note">${rule(target.hypothesis)} · See Check predictions across courses.</p>` : ''}
     ${ARMS.map((arm) => `<p class="note"><b>${arm === 'primary' ? 'Primary' : 'Contrast'}</b> · ${target[arm].map((range, i) => factors[i] + ' ' + label(range)).join(' · ')}</p>`).join('')}
     <div class="table-wrap"><table>
     <thead><tr><th>Audience</th><th>Codes</th><th>AB / BA</th><th>A</th><th>B</th><th>Both</th><th>Neither</th><th>Unsure</th><th>Skip</th><th>Enjoyment A / tie / B</th><th>B among decisive · 95%</th></tr></thead>
@@ -129,5 +136,6 @@ export function audienceReport(records) {
   return `<section id="audienceReport" class="stack">
    <div class="panel-title"><h2>${icon('target')} Target audience comparisons</h2>${mark('Voluntary responses')}</div>
    <p>Replay choice is the main outcome. Enjoyment counts use paired answers only. Ranges assume independent codes. A small convenience sample, a reused route or order effects can limit what the numbers tell you.</p>
+   ${forecastReport(records)}
    ${items.map(one).join('')}<h3>All responses by exact preference</h3></section>`;
 }

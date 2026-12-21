@@ -104,6 +104,45 @@ The main estimate is the difference in the share wanting to play B again, primar
 
 To score a choice, both exclusive groups must have at least one earlier decisive code. Responses saved at the same timestamp cannot inform one another. The [Brier score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html) averages the squared difference between the predicted probability and the actual B indicator. Compare the group, its counterpart, the two pooled groups and a 50% prediction on the same scored answers. A lower score is better. Examine coverage and both groups. One or two people cannot validate a population model. Erasing a response recomputes the sequence. A new person, route or version calls for independent validation.
 
+### Test a pilot prediction
+
+Choose **Player study → Load six-flight example**. The example replaces the current setup with a synthetic demonstration. It sets both groups high on precision, separates planning interest, uses seed 127 and compares Original course against Faster flight. The proposed preference rule for each group favors more crystals. The simulation pauses at the first difference between the two example pilots. At 0.40 seconds on A the low-planning newcomer dives toward a crystal while the high-planning newcomer climbs toward the opening. Press **Play**, step one tick, drag the timeline or jump to a version's first different active input. Identical inputs across the two profiles leave no jump for that version.
+
+![Two examples and a fixed midpoint pilot, on each version](media/forecasts.png)
+
+To design your own, enable **Compare two target audiences → Test a pilot prediction before play**. Choose a controller, a measure and a direction for each group. For instance, is a short wait after crashing more important to people who want to try again, or to those reluctant to repeat a task? Make an explicit prediction. The rule maps an outcome to a choice. The software cannot tell you whether the rule is true until you compare it against player evidence.
+
+**Preview audiences** selects one eligible grid point nearest the center of each set of ranges by squared distance. Ties go to the first in increasing numerical order, from precision through retry tolerance. Fully overlapping ranges can leave no exclusive example. The midpoint pilot fixes all interests at 50 while retaining the same familiarity, planner, course and choice rule. It is a control for removing the interest information. It represents no measured population. In the example the high-planning newcomer earns 0 → 1 crystals, giving B. The midpoint earns 5 → 4, giving A. The low-planning newcomer earns 5 → 5 and abstains.
+
+**Save plan** exports the two versions, course seed, ranges and optional pilot rule. **Load plan** checks a small JSON file and replaces this setup. The preview and anonymous examples do not create participant responses. Record the software revision alongside important plans.
+
+### Look for disagreement inside one audience
+
+After a two-group preview with a pilot rule, choose **Check all profiles**. The instrument classifies all 625 combinations of four interests rated at five levels. It simulates the exclusive members of each audience on both versions at each of three familiarity levels. Excluded and overlapping counts stay visible. The bars count A, ties and B. No survey weights are assumed.
+
+![Counts by skill and changes between adjacent settings](media/grid.png)
+
+- Select **See split** or **Inspect** to check one skill. Each step changes one interest by 25 while keeping membership and the other values fixed. An opposite pick moves directly from A to B or back. Moving between a pick and a tie counts separately.
+- **Closest opposite picks** minimizes the sum of steps across interests. The first such pair in A then B grid order wins a tie. If possible, select an individual interest to see an adjacent reversal. **Watch this pair** replays the two settings from the same audience and a fixed midpoint. **Watch six flights** returns to one example from each group.
+- **Can identical audience summaries favor opposite versions?** constructs pairs of groups that agree on the counts for single interests, pairs or triples. The [method](../research/joint.md) requires every corner in a comparison to be eligible. Each setting votes once. Compare the two vote totals, including ties, and read the members of the first reversal. A missing example means this particular search found none.
+- **Test these groups on 24 more courses** holds those members fixed. The seeds add 100,003 each time, wrapping at 2³¹. The result distinguishes the same reversal, sides switched, agreement and at least one tied group. Course seeds can overlap with previous work. Keep this separate from an independent evaluation. Save the original settings and every outcome for inspection. **Save sensitivity data** saves the full grid. Waiting times in the underlying JSON are ticks, with 30 ticks per second.
+
+### Compare predictions with real responses
+
+When you choose **Hand to player**, the setup and simulations leave the screen. The participant sees that local predictions may be stored. After consent, before the first flight, a pilot simulates A and B from the actual four answers and familiarity. The midpoint pilot runs with the same skill. Overlap and out-of-range cases contribute no pilot prediction. A tied simulated measure gives no pick. The server recomputes the pilot results when saving and rejects inconsistent data. That check cannot certify when a design assumption was made or who played.
+
+In **Check predictions across courses**, read the first panel for each design with a pilot rule.
+
+1. **Direction correct** compares whether the measured quantity rose, fell or stayed level. It includes undecided answers and unchanged outcomes.
+2. **Matched pick** and **Midpoint pick** use only decisive replay choices with a prediction from that pilot. Compare them on the shared cases and the disagreements shown below the table. One can appear more accurate by frequently abstaining.
+3. **Actual result fits choice** applies the rule to the participant's own measured result. This is an after-play diagnostic. If the behavior prediction succeeds while this fails, reconsider the rule linking that behavior to preference.
+
+For cross-course checks, hold ranges, pilot rule, ordered versions and familiarity fixed. In each design a code contributes its earliest saved response across all seeds, including a skip. A course's B probabilities use only the earlier decisive votes from other courses available **before its first saved response**. That first record may be outside the groups or a linked repeat. No response with the same timestamp can contribute. The probabilities stay fixed for that course. Scores begin when both groups have earlier evidence.
+
+Compare each group's Brier error with the pooled, swapped and 50% forecasts. Positive gain means pooling did worse. **Gain by course** gives each scored course the same weight, useful when one course dominates the response count. **Which answers could each forecast use?** lists the earlier counts, the predictions and the eventual votes. **Use ranges on a fresh course** draws a seed outside the local responses while retaining the rule and versions. Verify the familiarity reported by each participant. The study never preselects an answer.
+
+Erasing an answer changes reconstructed results. Prior exposure, linked or unlinked repeats, order and picking especially interesting courses can all affect them. An aggregate export includes small counts by seed. See [data handling](../SECURITY.md) before exporting any volunteered data.
+
 ## Headless runs
 
 From the repository root, use any of the following.

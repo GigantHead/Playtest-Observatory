@@ -12,6 +12,12 @@ import { feedback } from '../lib/library.mjs';
 import { seeds, challenges } from '../tools/benchmark.mjs';
 import { challengePair, profileAudit, visitDecisions } from '../web/engine/profiles.mjs';
 import { decide } from '../web/engine/pilots.mjs';
+import { studyPlan, readPlan, preview, transferResults } from '../web/engine/transfer.mjs';
+import { PILOTS, predictBehavior, pick, units } from '../web/engine/hypothesis.mjs';
+import { pairedStudy } from '../web/engine/paired.mjs';
+import { sensitivity } from '../web/engine/sensitivity.mjs';
+import { boxes, matchedCases, retest } from '../web/engine/composition.mjs';
+import { PROBE_METRICS } from '../web/engine/probes.mjs';
 import {
   TARGETS,
   protocol,
@@ -530,4 +536,328 @@ test('difference intervals reduce to zero contrast with equal arms and reflect u
       close(f.limits[0], -g.limits[1], 1e-9);
       close(f.limits[1], -g.limits[0], 1e-9);
     }
+});
+
+const hypothesis = { controller: 'search', metric: 'crystals', primary: 'higher', contrast: 'higher' };
+const planning = studyPlan({ ...plan, target: { ...TARGETS.planning, hypothesis } });
+
+test('audience plans keep only the study design, check keys and require an exclusive example', () => {
+  const extra = structuredClone(planning);
+  extra.participant = randomUUID();
+  extra.target.annotations = ['unrelated'];
+  extra.target.hypothesis.choice = 'A';
+  const clean = readPlan(JSON.stringify(extra));
+  assert.deepEqual(clean, planning);
+  assert.deepEqual(
+    preview(clean).map((x) => x.values),
+    [
+      [75, 0, 50, 50],
+      [75, 75, 50, 50],
+    ]
+  );
+  assert.equal(preview({ ...clean, target: TARGETS.planning })[0].flights.length, 0);
+  const contained = structuredClone(clean);
+  contained.target.primary[1] = [0, 100];
+  assert.deepEqual(preview(contained)[1], { arm: 'contrast', values: null, flights: [] });
+  assert.throws(() => pairedStudy(contained, '0'), /exclusive/);
+  assert.throws(() => pairedStudy(clean, 'mixed'));
+  assert.throws(() => readPlan('['));
+  assert.throws(() => readPlan(' '.repeat(16385)));
+  assert.throws(() => readPlan(JSON.stringify({ ...clean, schema: 'new' })));
+  for (const unsafe of [
+    { seed: -1 },
+    { builds: ['double', 'wall'] },
+    { builds: ['__proto__', 'rush'] },
+    { seed: '127' },
+  ])
+    assert.throws(() => studyPlan({ ...clean, ...unsafe }));
+  for (const unsafe of [
+    { primary: 'B' },
+    { contrast: 'constructor' },
+    { controller: 'idle' },
+    { metric: '__proto__' },
+    { metric: 'score' },
+  ])
+    assert.throws(() =>
+      studyPlan({ ...clean, target: { ...clean.target, hypothesis: { ...hypothesis, ...unsafe } } })
+    );
+});
+
+test('the two synthetic examples and midpoint replay exactly, including after backward jumps', () => {
+  const w = pairedStudy(planning, '0');
+  assert.deepEqual(w.splits, [12, 12]);
+  const first = w.seek(12);
+  assert.deepEqual(
+    first.map((f) => f.lane.decision.data.move),
+    [1, 1, -1, -1, 1, -1]
+  );
+  assert.deepEqual(
+    w.seek(750).map((f) => f.score),
+    [5, 5, 0, 1, 5, 4]
+  );
+  assert.throws(() => w.seek(751));
+  assert.throws(() => w.seek(-1));
+  assert.throws(() => w.seek(1.1));
+  const ms = Object.keys(PROBE_METRICS);
+  for (const [i, controller] of PILOTS.entries())
+    for (const [k, skill] of ['0', '1', '2'].entries()) {
+      const h = { ...hypothesis, controller, metric: ms[(3 * i + k) % ms.length] };
+      const config = { ...planning, seed: 999 + i, target: { ...planning.target, hypothesis: h } };
+      const [primary, contrast] = preview(config).map((p) => p.flights[k]);
+      const check = pairedStudy(config, skill);
+      const snapshot = (t) => check.seek(t).map(({ lane: l }) => ({ ...l.s }));
+      const start = snapshot(0),
+        early = snapshot(121);
+      const final = check.seek(check.end);
+      assert(final.every((f) => f.done));
+      assert.deepEqual(
+        final.map((f) => f.score),
+        [...primary.matched, ...contrast.matched, ...primary.neutral]
+      );
+      assert.deepEqual(contrast.neutral, primary.neutral);
+      assert.deepEqual(snapshot(121), early);
+      assert.deepEqual(snapshot(0), start);
+      assert.deepEqual(
+        check.seek(check.end).map((f) => f.score),
+        final.map((f) => f.score)
+      );
+    }
+});
+
+function plannedResponse(planningValue, choice, t) {
+  const r = {
+    ...targeted(choice, planningValue, t),
+    ...planning,
+    skill: '0',
+    traits: { custom: [75, planningValue, 50, 50] },
+  };
+  r.forecast = predictBehavior(r, r.traits.custom, classify(r.target, r.traits.custom));
+  const validated = feedback(r);
+  return { ...validated, created: r.created };
+}
+test('the server checks forecasts from intake only, abstains on ties, and rejects modified inputs', () => {
+  const a = plannedResponse(75, 'B', 2),
+    b = plannedResponse(0, 'A', 3);
+  assert.deepEqual(a.forecast, {
+    version: 1,
+    arm: 'contrast',
+    matched: [0, 1],
+    neutral: [5, 4],
+    prediction: 'B',
+    control: 'A',
+  });
+  assert.equal(b.forecast.prediction, null);
+  assert.equal(plannedResponse(50, 'A', 1).forecast, undefined);
+  assert.equal(predictBehavior(a, a.traits.custom, 'overlap'), null);
+  assert.equal(pick([5, 7], 'lower'), 'A');
+  assert.equal(pick([7, 5], 'lower'), 'B');
+  assert.equal(pick([6, 6], 'higher'), null);
+  assert.equal(units(45, 'idleTicks'), 1.5);
+  const flipped = feedback({ ...a, choice: 'A', order: 'AB', outcomes: a.outcomes.slice().reverse() });
+  assert.deepEqual(flipped.forecast, a.forecast);
+  const sham = { ...a, builds: ['swift', 'swift'] };
+  const same = predictBehavior(sham, a.traits.custom, 'contrast');
+  assert.equal(same.prediction, null);
+  assert.equal(same.control, null);
+  for (const bad of [
+    undefined,
+    { ...a.forecast, matched: [2, 3] },
+    { ...a.forecast, control: 'B' },
+    { ...a.forecast, arm: 'primary' },
+  ]) {
+    assert.throws(() => feedback({ ...a, forecast: bad }), /pre-play/);
+  }
+  assert.throws(() => feedback({ ...a, target: TARGETS.planning }), /pre-play/);
+});
+test('profile and midpoint comparisons separate behavior change, replay choice and coverage', () => {
+  const a = plannedResponse(75, 'B', 1),
+    b = plannedResponse(0, 'A', 2),
+    c = plannedResponse(75, 'skip', 3);
+  const observed = (r, values) => ({
+    ...r,
+    outcomes: r.outcomes.map((o, i) => ({ ...o, crystals: values[i] })),
+  });
+  const [g] = transferResults([
+    observed(a, [3, 2]),
+    observed(b, [1, 1]),
+    observed(c, [0, 1]),
+    { ...a, created: c.created, choice: 'A' },
+  ]);
+  const p = g.groups.contrast.pilot,
+    q = g.groups.primary.pilot;
+  assert.equal(g.extra, 1);
+  assert.deepEqual(p.directions, { n: 2, correct: 1 });
+  assert.deepEqual(p.matched, { n: 1, correct: 1 });
+  assert.deepEqual(p.achieved, { n: 1, correct: 0 });
+  assert.deepEqual(p.neutral, { n: 1, correct: 0 });
+  assert.deepEqual([p.split, p.matchedWinsOnSplit, p.shared, p.skipped], [1, 1, 1, 1]);
+  assert.equal(q.matched.n, 0);
+  assert.deepEqual(q.directions, { n: 1, correct: 1 });
+  assert.equal(q.pilotTies, 1);
+  assert.equal(q.actualTies, 1);
+  assert.equal(q.neutral.correct, 1);
+  assert.equal(q.shared, 0);
+  for (const r of [a, b, c]) assert(!JSON.stringify(g).includes(r.participant));
+});
+test('other-course forecasts use earlier codes exclusively and freeze on the earliest saved row of any kind', () => {
+  const a = targeted('B', 25, 1),
+    b = targeted('A', 75, 2);
+  const next = (choice, v, t, seed) => ({ ...targeted(choice, v, t), seed });
+  const simultaneous = next('A', 75, 2, 300);
+  const missed = next('neither', 50, 3, 400);
+  const c = next('B', 25, 4, 400),
+    d = next('A', 75, 5, 400);
+  const q = next('skip', 0, 6, 500),
+    again = { ...next('A', 0, 7, 500), participant: q.participant };
+  const more = [next('A', 25, 8, 500), next('B', 100, 9, 500), next('B', 0, 10, 400)];
+  const rows = [a, b, simultaneous, missed, c, d, q, again, ...more];
+  const [r] = transferResults(rows);
+  assert.deepEqual(transferResults(rows.slice().reverse()), [r]);
+  assert.equal(r.first, 10);
+  assert.equal(r.extra, 1);
+  assert.equal(r.outside, 1);
+  assert.equal(r.courses[0].forecast, null);
+  assert.equal(r.courses[1].forecast, null);
+  assert.deepEqual(r.courses[2].forecast, { primary: 2 / 3, contrast: 1 / 4, pooled: 2 / 5 });
+  assert.deepEqual(r.courses[3].forecast, { primary: 3 / 4, contrast: 1 / 5, pooled: 3 / 7 });
+  assert.deepEqual(r.courses[2].observed.primary, { n: 2, b: 2 });
+  const p = r.groups.primary;
+  assert.deepEqual([p.decisive, p.scored, p.courseCount, p.improved], [4, 3, 2, 1]);
+  close(p.own, (2 / 9 + 9 / 16) / 3);
+  close(p.other, ((2 * 9) / 16 + 1 / 25) / 3);
+  close(p.pooled, ((2 * 9) / 25 + 9 / 49) / 3);
+  close(p.byCourse, (9 / 25 - 1 / 9 + 9 / 49 - 9 / 16) / 2);
+  assert.notEqual(p.byCourse, p.gain);
+  assert.equal(p.even, 0.25);
+  assert.equal(p.pilot, null);
+  assert.equal(r.groups.contrast.scored, 2);
+  assert.equal(transferResults([a, c])[0].groups.primary.own, null);
+  const [trainOnly] = transferResults([a, b, c, d]);
+  for (const arm of Object.values(trainOnly.groups)) {
+    close(arm.own, 1 / 9);
+    close(arm.other, 4 / 9);
+    close(arm.pooled, 0.25);
+    assert(arm.gain > 0);
+  }
+  const overlap = protocol(TARGETS.planning);
+  overlap.primary[1] = [0, 75];
+  assert.equal(transferResults([{ ...b, target: overlap }])[0].overlap, 1);
+  assert.equal(
+    transferResults([
+      a,
+      response(),
+      { ...b, skill: '0' },
+      { ...a, builds: a.builds.slice().reverse() },
+      { ...a, target: overlap },
+      plannedResponse(25, 'A', 2),
+    ]).length,
+    5
+  );
+});
+
+test('the full grid distinguishes interest settings and simulates the exact nearest opposing pair', async () => {
+  const g = await sensitivity(planning);
+  assert.deepEqual(g.membership, { primary: 100, contrast: 100, overlap: 0, outside: 425 });
+  assert.equal(g.results.length, 6);
+  const r = g.results[1];
+  assert.equal(r.arm, 'contrast');
+  assert.deepEqual(r.counts, { A: 28, tie: 64, B: 8 });
+  assert.deepEqual(
+    r.edges.map((e) => [e.n, e.opposite, e.tieBoundary]),
+    [
+      [50, 2, 14],
+      [50, 2, 14],
+      [80, 7, 31],
+      [80, 5, 8],
+    ]
+  );
+  assert.deepEqual(r.example, { values: [75, 75, 50, 50], outcomes: [0, 1], pick: 'B' });
+  assert.equal(r.nearest.steps, 1);
+  assert.deepEqual(r.nearest.example[0].values, [75, 75, 50, 75]);
+  assert.equal(g.results[0].nearest, null);
+  const within = { pair: r.nearest.example.map((x) => x.values), arm: 'contrast' };
+  const w = pairedStudy(planning, '0', within);
+  assert.throws(() => pairedStudy(planning, '0', { ...within, arm: 'primary' }), /same audience/);
+  assert.deepEqual(w.splits, [67, null]);
+  assert.deepEqual(
+    w.seek(w.end).map((f) => f.score),
+    [4, 1, 0, 1, 5, 4]
+  );
+  const ordered = preview(planning);
+  for (const [i, t] of g.results.entries()) {
+    const p = ordered[i % 2].flights[Number(t.skill)];
+    assert.equal(t.example.pick, p.prediction);
+    assert.equal(t.midpoint.pick, p.control);
+    const set = new Set();
+    for (const j of t.rows) {
+      assert.equal(classify(planning.target, j.values), t.arm);
+      set.add(j.values.join('/'));
+    }
+    assert.equal(set.size, 100);
+  }
+  assert.equal(await sensitivity(planning, (done) => done < 16), null);
+  await assert.rejects(sensitivity({ ...planning, target: TARGETS.planning }), /pilot prediction/);
+});
+test('overlap, missing corners and sham builds never invent a reversal', async () => {
+  const p = structuredClone(planning);
+  p.target.primary[1] = [0, 75];
+  p.builds = ['rush', 'rush'];
+  const g = await sensitivity(p);
+  assert.deepEqual(g.membership, { primary: 150, contrast: 50, overlap: 50, outside: 375 });
+  for (const r of g.results) {
+    assert.equal(r.counts.tie, r.rows.length);
+    assert(!r.nearest);
+    for (const e of r.edges) assert(!e.opposite && !e.tieBoundary);
+    for (const cut of matchedCases(r.rows)) assert(!cut.reversed && !cut.example);
+  }
+  const corner = [
+    [0, 0, 0, 0],
+    [0, 25, 0, 0],
+    [25, 0, 0, 0],
+    [25, 25, 0, 0],
+  ];
+  assert.equal(boxes(corner.slice(0, 3))[2].length, 0);
+  const [c] = matchedCases(corner.map((values, i) => ({ values, pick: ['A', 'B', 'B', 'A'][i] })));
+  assert.deepEqual([c.count, c.reversed, c.unanimous], [1, 1, 1]);
+  assert.deepEqual(c.example.sums, [-2, 2]);
+});
+test('identical lower dimensional counts can hide different votes and fail the next course', async () => {
+  const plan = { ...planning, seed: 1510000001 };
+  const r = (await sensitivity(plan)).results[1];
+  const studies = matchedCases(r.rows);
+  assert.deepEqual(
+    studies.map((k) => k.count),
+    [825, 500, 100]
+  );
+  const check = studies[1];
+  assert.equal(check.reversed, 40);
+  assert.equal(check.unanimous, 0);
+  assert.deepEqual(check.example.sums, [-1, 2]);
+  for (const { k, example } of studies) {
+    if (!example) continue;
+    for (let mask = 1; mask < 16; mask++) {
+      const selected = [0, 1, 2, 3].filter((j) => mask & (1 << j));
+      if (selected.length >= k) continue;
+      const [a, b] = example.groups.map((side) =>
+        side.map((x) => selected.map((j) => x.values[j]).join('/')).sort()
+      );
+      assert.deepEqual(a, b);
+    }
+  }
+  const file = JSON.parse(await readFile('research/study/joint.json', 'utf8'));
+  const primary = file.groups['contrast-newcomer'].bySize[3];
+  assert.deepEqual(primary.first, { seed: plan.seed, ...check.example });
+  assert.equal(primary.seeds, 92);
+  assert.equal(primary.transfer.same, 2);
+  assert.equal(primary.transfer.eligible, 47);
+  assert(!primary.transfer.passed);
+  const recheck = await retest(plan, r, check);
+  assert.deepEqual(recheck.counts, { same: 0, flipped: 0, agree: 17, tie: 7 });
+  assert.equal(new Set([plan.seed, ...recheck.courses.map((x) => x.seed)]).size, 25);
+  for (const c of recheck.courses) {
+    const coords = (pair) => pair.groups.map((a) => a.map((v) => v.values));
+    assert.deepEqual(coords(c), coords(check.example));
+  }
+  assert.equal(await retest(plan, r, check, () => false), null);
+  await assert.rejects(retest(plan, r, { example: null }), /opposite/);
 });

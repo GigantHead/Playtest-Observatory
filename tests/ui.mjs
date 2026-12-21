@@ -293,6 +293,161 @@ await sandbox(async (dir, b) => {
     await p.getByText('No player responses collected').waitFor();
     assert.equal((await get('rating')).length, 0);
     console.log('Predeclared audience criteria, blind preferences, condition reuse and erasure passed.');
+    await p.click('#flightExample');
+    await visible('#flightClock');
+    assert.equal(await p.locator('#flightComparison canvas').count(), 6);
+    assert.match(await p.textContent('.opposition'), /Contrast .* Newcomer/);
+    assert.equal(await p.inputValue('#flightTime'), '12');
+    const scores = () => p.locator('.flight-card strong').allTextContents();
+    assert.match(await p.locator('.flight-card').first().innerText(), /Dive .* target crystal/);
+    for (const width of [370, 820, 1100, 1550]) {
+      await p.setViewportSize({ width, height: 880 });
+      await fit();
+      for (const el of await p
+        .locator('#pilotPreview .table-wrap, #flightComparison, #ranges .table-wrap')
+        .all())
+        assert(await el.evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
+    }
+    await p.click('#flightStep');
+    assert.equal(await p.inputValue('#flightTime'), '13');
+    await p.click('#flightPlay');
+    await p.clock.runFor(600);
+    await p.click('#flightPlay');
+    assert(Number(await p.inputValue('#flightTime')) > 23);
+    await p.locator('#flightTime').fill('750');
+    assert.deepEqual(await scores(), ['5', '5', '0', '1', '5', '4']);
+    assert(await p.isDisabled('#flightStep'));
+    await p.locator('.jump-input').first().click();
+    assert.equal(await p.inputValue('#flightTime'), '12');
+    assert.deepEqual(await scores(), Array(6).fill('0'));
+    await p.selectOption('#pilotSkill', '1');
+    await p.selectOption('#flightSpeed', '4');
+    await p.click('#flightPlay');
+    await p.clock.runFor(6500);
+    assert.match(await p.textContent('#flightPlay'), /Replay/);
+    assert.deepEqual(await scores(), ['6', '6', '2', '0', '6', '5']);
+    assert.equal((await get('rating')).length, 0);
+    const downloadJson = async (selector) => {
+      const event = p.waitForEvent('download');
+      await p.click(selector);
+      return JSON.parse(await readFile(await (await event).path(), 'utf8'));
+    };
+    await p.click('#scanProfiles');
+    await visible('#gridAxis');
+    const grid = await downloadJson('#exportGrid');
+    assert.deepEqual(grid.results[1].counts, { A: 28, tie: 64, B: 8 });
+    assert.match(await p.innerText('#gridExplanation'), /Retry tolerance 75/);
+    await p.click('#watchEdge');
+    assert.equal(await p.inputValue('#flightTime'), '67');
+    await p.locator('#flightTime').fill('750');
+    assert.deepEqual(await scores(), ['4', '1', '0', '1', '5', '4']);
+    await p.selectOption('#gridAxis', '0-axis');
+    assert(await p.isHidden('#flightComparison'));
+    assert.match(await p.innerText('#gridExplanation'), /Precision challenge 75/);
+    await p.click('.matched-panel>summary');
+    await visible('#matchSize');
+    assert.equal(await p.inputValue('#matchSize'), '3');
+    assert.match(await p.innerText('#matchedCase'), /41 of 500/);
+    await p.selectOption('#matchSize', '4');
+    assert.match(await p.innerText('#matchedCase'), /10 of 100/);
+    assert.equal(await p.locator('.matched-member').count(), 16);
+    await p.click('#rerunMatched');
+    await visible('#saveMatched');
+    await p.click('#matchedTransfer summary');
+    const retest = await downloadJson('#saveMatched');
+    assert.equal(retest.courses.length, 24);
+    assert.equal(retest.skill, '0');
+    assert.equal(retest.arm, 'contrast');
+    assert.equal(await p.locator('#matchedTransfer tbody tr').count(), 24);
+    await p.setViewportSize({ width: 360, height: 780 });
+    await fit();
+    await p.locator('.grid-inspect[data-row="0"]').click();
+    assert.equal(await p.locator('#watchEdge').count(), 0);
+    assert.equal(await p.locator('#saveMatched').count(), 0);
+    assert.equal((await get('rating')).length, 0);
+    await p.setViewportSize({ width: 1280, height: 860 });
+    console.log(
+      'Full interest grid, paired changes, matched audience tables and fixed-group retests passed.'
+    );
+    const saved = await downloadJson('#savePlan');
+    assert.equal(saved.target.hypothesis.metric, 'crystals');
+    assert.deepEqual(Object.keys(saved).sort(), ['builds', 'schema', 'seed', 'target']);
+    await p.selectOption('#pilotMetric', 'idleTicks');
+    assert(await p.isHidden('#pilotPreview'));
+    await p.fill('#humanSeed', '32');
+    await p.uncheck('#testPilot');
+    await p.setInputFiles('#planFile', {
+      name: 'plan.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(saved)),
+    });
+    await p.waitForFunction(() => document.querySelector('#humanSeed')?.value === '127');
+    assert(await p.isChecked('#testPilot'));
+    assert.equal(await p.inputValue('#pilotMetric'), 'crystals');
+    await p.click('#previewPlan');
+    await p.click('#watchFlights');
+    await p.clock.runFor(500);
+    assert(Number(await p.inputValue('#flightTime')) > 0);
+    await hit('hand-off');
+    await visible('#interest0');
+    assert.equal(await p.locator('#flightComparison').count(), 0);
+    const masked = async () =>
+      assert.doesNotMatch(
+        await p.innerText('#main'),
+        /127|Original course|Faster flight|Midpoint|Pick A|Pick B|Primary only|Contrast|Trajectory search/
+      );
+    await masked();
+    await p.selectOption('#familiarity', '0');
+    for (const [j, n] of [75, 75, 50, 50].entries()) await p.selectOption('#interest' + j, String(n));
+    await p.check('#agree');
+    await hit('instructions');
+    await masked();
+    for (let i = 0; i < 2; i++) {
+      await hit('fly');
+      await visible('#remaining');
+      await p.clock.runFor(25300);
+      await visible('#enjoyment');
+      await masked();
+      await hit('rate');
+    }
+    await p.selectOption('#humanPick', 'first');
+    assert.equal((await get('rating')).length, 0);
+    await hit('submit');
+    await p.getByText('Response saved locally').waitFor();
+    const [checked] = await get('rating');
+    assert.equal(checked.choice, checked.order[0]);
+    assert.deepEqual(checked.forecast, {
+      version: 1,
+      arm: 'contrast',
+      matched: [0, 1],
+      neutral: [5, 4],
+      prediction: 'B',
+      control: 'A',
+    });
+    await hit('leave');
+    await p.click('#transferReport>summary');
+    await p.click('#transferReport details>summary');
+    await p.setViewportSize({ width: 370, height: 840 });
+    await fit();
+    assert.match(await p.innerText('#transferReport'), /They disagreed 1/);
+    const report = await downloadJson('.save-transfer');
+    assert.equal(report.groups.contrast.pilot.matchedWins, Number(checked.choice === 'B'));
+    assert.equal(report.groups.contrast.pilot.split, 1);
+    assert(!JSON.stringify(report).includes(checked.participant));
+    assert(!JSON.stringify(report).includes(checked.file));
+    await p.click('.fresh-course');
+    await p.waitForFunction(() => document.querySelector('#humanSeed')?.value !== '127');
+    assert.equal(await p.inputValue('#studyB'), 'rush');
+    assert.equal(await p.inputValue('#contrastSign'), 'higher');
+    await p.locator('details summary').last().click();
+    await hit('erase-rating:' + checked.file);
+    await hit('delete-response:' + checked.file);
+    await p.getByText('No player responses collected').waitFor();
+    assert.equal(await p.locator('#transferReport').count(), 0);
+    assert.equal((await get('rating')).length, 0);
+    console.log(
+      'Paired simulation, save and restore, hidden predictions, export, new seed and erasure passed.'
+    );
     console.log(
       'Sham and real pairs, selected course, masked play, pause, choice mapping, calibration and withdrawal passed.'
     );

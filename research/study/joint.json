@@ -1,0 +1,3061 @@
+{
+  "engine": "sky-relay/1",
+  "design": {
+    "builds": [
+      "standard",
+      "rush"
+    ],
+    "target": {
+      "title": "High precision · planning",
+      "primary": [
+        [
+          75,
+          100
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          0,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "contrast": [
+        [
+          75,
+          100
+        ],
+        [
+          75,
+          100
+        ],
+        [
+          0,
+          100
+        ],
+        [
+          0,
+          100
+        ]
+      ],
+      "hypothesis": {
+        "controller": "search",
+        "metric": "crystals",
+        "primary": "higher",
+        "contrast": "higher"
+      }
+    }
+  },
+  "base": 1510000001,
+  "stride": 100003,
+  "count": 128,
+  "flights": 153600,
+  "controls": {
+    "shamPairs": 600,
+    "shamReversals": 0,
+    "templatesChecked": 2850,
+    "projectionMismatches": 0,
+    "linearDifferences": 0
+  },
+  "groups": {
+    "primary-newcomer": {
+      "arm": "primary",
+      "skill": "0",
+      "settings": 12800,
+      "A": 3694,
+      "B": 3081,
+      "tie": 6025,
+      "opposingSeeds": 89,
+      "adjacentSeeds": 89,
+      "bySize": {
+        "2": {
+          "tested": 105600,
+          "reversals": 3291,
+          "unanimous": 40,
+          "seeds": 87,
+          "unanimousSeeds": 14,
+          "first": {
+            "seed": 1510100004,
+            "lower": [
+              75,
+              0,
+              0,
+              0
+            ],
+            "upper": [
+              75,
+              25,
+              50,
+              0
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    25,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    1,
+                    2
+                  ],
+                  "pick": "B"
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 20,
+            "eligible": 44,
+            "same": 4,
+            "flipped": 2,
+            "agree": 18,
+            "tie": 20,
+            "passed": false
+          }
+        },
+        "3": {
+          "tested": 64000,
+          "reversals": 1702,
+          "unanimous": 0,
+          "seeds": 88,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510100004,
+            "lower": [
+              75,
+              0,
+              0,
+              0
+            ],
+            "upper": [
+              100,
+              25,
+              50,
+              0
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    1,
+                    1
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    1,
+                    2
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 20,
+            "eligible": 44,
+            "same": 3,
+            "flipped": 3,
+            "agree": 27,
+            "tie": 11,
+            "passed": false
+          }
+        },
+        "4": {
+          "tested": 12800,
+          "reversals": 431,
+          "unanimous": 0,
+          "seeds": 72,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510100004,
+            "lower": [
+              75,
+              0,
+              0,
+              0
+            ],
+            "upper": [
+              100,
+              25,
+              50,
+              25
+            ],
+            "sums": [
+              -1,
+              2
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    1,
+                    1
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    0,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    0,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    50,
+                    25
+                  ],
+                  "outcomes": [
+                    1,
+                    4
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    50,
+                    25
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    1,
+                    2
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    0,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    50,
+                    25
+                  ],
+                  "outcomes": [
+                    1,
+                    2
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    50,
+                    25
+                  ],
+                  "outcomes": [
+                    2,
+                    2
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 29,
+            "eligible": 35,
+            "same": 1,
+            "flipped": 2,
+            "agree": 23,
+            "tie": 9,
+            "passed": false
+          }
+        }
+      }
+    },
+    "contrast-newcomer": {
+      "arm": "contrast",
+      "skill": "0",
+      "settings": 12800,
+      "A": 4865,
+      "B": 1740,
+      "tie": 6195,
+      "opposingSeeds": 95,
+      "adjacentSeeds": 93,
+      "bySize": {
+        "2": {
+          "tested": 105600,
+          "reversals": 3820,
+          "unanimous": 59,
+          "seeds": 94,
+          "unanimousSeeds": 23,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              75,
+              0,
+              0
+            ],
+            "upper": [
+              75,
+              75,
+              50,
+              50
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    50
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    1
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 17,
+            "eligible": 47,
+            "same": 3,
+            "flipped": 1,
+            "agree": 26,
+            "tie": 17,
+            "passed": false
+          }
+        },
+        "3": {
+          "tested": 64000,
+          "reversals": 1949,
+          "unanimous": 0,
+          "seeds": 92,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              75,
+              0,
+              0
+            ],
+            "upper": [
+              75,
+              100,
+              50,
+              50
+            ],
+            "sums": [
+              -1,
+              2
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    50
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    1
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    50,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    1
+                  ],
+                  "pick": "B"
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 17,
+            "eligible": 47,
+            "same": 2,
+            "flipped": 1,
+            "agree": 32,
+            "tie": 12,
+            "passed": false
+          }
+        },
+        "4": {
+          "tested": 12800,
+          "reversals": 439,
+          "unanimous": 0,
+          "seeds": 70,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              75,
+              0,
+              0
+            ],
+            "upper": [
+              100,
+              100,
+              100,
+              50
+            ],
+            "sums": [
+              -2,
+              2
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    100,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    100,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    100,
+                    50
+                  ],
+                  "outcomes": [
+                    2,
+                    5
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    100,
+                    50
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    100,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    3
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    100,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    100,
+                    50
+                  ],
+                  "outcomes": [
+                    2,
+                    4
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    100,
+                    50
+                  ],
+                  "outcomes": [
+                    2,
+                    3
+                  ],
+                  "pick": "B"
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 28,
+            "eligible": 36,
+            "same": 0,
+            "flipped": 0,
+            "agree": 28,
+            "tie": 8,
+            "passed": false
+          }
+        }
+      }
+    },
+    "primary-practiced": {
+      "arm": "primary",
+      "skill": "1",
+      "settings": 12800,
+      "A": 3640,
+      "B": 1088,
+      "tie": 8072,
+      "opposingSeeds": 55,
+      "adjacentSeeds": 53,
+      "bySize": {
+        "2": {
+          "tested": 105600,
+          "reversals": 1660,
+          "unanimous": 10,
+          "seeds": 53,
+          "unanimousSeeds": 5,
+          "first": {
+            "seed": 1510500016,
+            "lower": [
+              75,
+              0,
+              0,
+              0
+            ],
+            "upper": [
+              75,
+              0,
+              50,
+              25
+            ],
+            "sums": [
+              1,
+              -1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    50,
+                    25
+                  ],
+                  "outcomes": [
+                    4,
+                    5
+                  ],
+                  "pick": "B"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    4,
+                    3
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 35,
+            "eligible": 29,
+            "same": 0,
+            "flipped": 0,
+            "agree": 10,
+            "tie": 19,
+            "passed": false
+          }
+        },
+        "3": {
+          "tested": 64000,
+          "reversals": 990,
+          "unanimous": 0,
+          "seeds": 53,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510500016,
+            "lower": [
+              75,
+              0,
+              25,
+              25
+            ],
+            "upper": [
+              100,
+              0,
+              50,
+              75
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    50,
+                    25
+                  ],
+                  "outcomes": [
+                    4,
+                    3
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    4,
+                    6
+                  ],
+                  "pick": "B"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    0,
+                    25,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    50,
+                    25
+                  ],
+                  "outcomes": [
+                    4,
+                    5
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    3,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    4,
+                    5
+                  ],
+                  "pick": "B"
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 36,
+            "eligible": 28,
+            "same": 0,
+            "flipped": 0,
+            "agree": 18,
+            "tie": 10,
+            "passed": false
+          }
+        },
+        "4": {
+          "tested": 12800,
+          "reversals": 251,
+          "unanimous": 0,
+          "seeds": 45,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510500016,
+            "lower": [
+              75,
+              0,
+              25,
+              50
+            ],
+            "upper": [
+              100,
+              25,
+              100,
+              75
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    50
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    25,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    100,
+                    50
+                  ],
+                  "outcomes": [
+                    4,
+                    6
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    100,
+                    50
+                  ],
+                  "outcomes": [
+                    6,
+                    6
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    100,
+                    75
+                  ],
+                  "outcomes": [
+                    4,
+                    6
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    100,
+                    75
+                  ],
+                  "outcomes": [
+                    6,
+                    6
+                  ],
+                  "pick": null
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    0,
+                    25,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    25,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    100,
+                    50
+                  ],
+                  "outcomes": [
+                    4,
+                    6
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    100,
+                    50
+                  ],
+                  "outcomes": [
+                    6,
+                    6
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    3,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    100,
+                    75
+                  ],
+                  "outcomes": [
+                    4,
+                    6
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    100,
+                    75
+                  ],
+                  "outcomes": [
+                    6,
+                    6
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 40,
+            "eligible": 24,
+            "same": 0,
+            "flipped": 1,
+            "agree": 20,
+            "tie": 3,
+            "passed": false
+          }
+        }
+      }
+    },
+    "contrast-practiced": {
+      "arm": "contrast",
+      "skill": "1",
+      "settings": 12800,
+      "A": 5574,
+      "B": 665,
+      "tie": 6561,
+      "opposingSeeds": 58,
+      "adjacentSeeds": 58,
+      "bySize": {
+        "2": {
+          "tested": 105600,
+          "reversals": 2016,
+          "unanimous": 18,
+          "seeds": 58,
+          "unanimousSeeds": 9,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              75,
+              0,
+              0
+            ],
+            "upper": [
+              75,
+              75,
+              50,
+              75
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    3,
+                    1
+                  ],
+                  "pick": "A"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    1
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 33,
+            "eligible": 31,
+            "same": 0,
+            "flipped": 1,
+            "agree": 18,
+            "tie": 12,
+            "passed": false
+          }
+        },
+        "3": {
+          "tested": 64000,
+          "reversals": 929,
+          "unanimous": 0,
+          "seeds": 57,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              75,
+              0,
+              0
+            ],
+            "upper": [
+              75,
+              100,
+              50,
+              75
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    3,
+                    1
+                  ],
+                  "pick": "A"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    1
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    1
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 34,
+            "eligible": 30,
+            "same": 0,
+            "flipped": 0,
+            "agree": 23,
+            "tie": 7,
+            "passed": false
+          }
+        },
+        "4": {
+          "tested": 12800,
+          "reversals": 224,
+          "unanimous": 0,
+          "seeds": 44,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              75,
+              0,
+              0
+            ],
+            "upper": [
+              100,
+              100,
+              50,
+              75
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    3,
+                    1
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    1
+                  ],
+                  "pick": null
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    1
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    1
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    50,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    1
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 44,
+            "eligible": 20,
+            "same": 0,
+            "flipped": 1,
+            "agree": 16,
+            "tie": 3,
+            "passed": false
+          }
+        }
+      }
+    },
+    "primary-expert": {
+      "arm": "primary",
+      "skill": "2",
+      "settings": 12800,
+      "A": 3972,
+      "B": 233,
+      "tie": 8595,
+      "opposingSeeds": 33,
+      "adjacentSeeds": 33,
+      "bySize": {
+        "2": {
+          "tested": 105600,
+          "reversals": 1243,
+          "unanimous": 13,
+          "seeds": 33,
+          "unanimousSeeds": 5,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              0,
+              0,
+              50
+            ],
+            "upper": [
+              75,
+              0,
+              25,
+              75
+            ],
+            "sums": [
+              1,
+              -1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    2
+                  ],
+                  "pick": "B"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    50
+                  ],
+                  "outcomes": [
+                    1,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 48,
+            "eligible": 16,
+            "same": 0,
+            "flipped": 0,
+            "agree": 5,
+            "tie": 11,
+            "passed": false
+          }
+        },
+        "3": {
+          "tested": 64000,
+          "reversals": 952,
+          "unanimous": 0,
+          "seeds": 31,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              0,
+              0,
+              0
+            ],
+            "upper": [
+              75,
+              25,
+              25,
+              75
+            ],
+            "sums": [
+              1,
+              -1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    25,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    2
+                  ],
+                  "pick": "B"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    25,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    0
+                  ],
+                  "pick": "A"
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 49,
+            "eligible": 15,
+            "same": 0,
+            "flipped": 0,
+            "agree": 8,
+            "tie": 7,
+            "passed": false
+          }
+        },
+        "4": {
+          "tested": 12800,
+          "reversals": 236,
+          "unanimous": 0,
+          "seeds": 29,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              0,
+              0,
+              0
+            ],
+            "upper": [
+              100,
+              25,
+              25,
+              75
+            ],
+            "sums": [
+              1,
+              -2
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    25,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    25,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    2
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    25,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    25,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    0,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    25,
+                    0,
+                    75
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    0,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    75,
+                    25,
+                    25,
+                    75
+                  ],
+                  "outcomes": [
+                    1,
+                    0
+                  ],
+                  "pick": "A"
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 50,
+            "eligible": 14,
+            "same": 0,
+            "flipped": 0,
+            "agree": 8,
+            "tie": 6,
+            "passed": false
+          }
+        }
+      }
+    },
+    "contrast-expert": {
+      "arm": "contrast",
+      "skill": "2",
+      "settings": 12800,
+      "A": 5955,
+      "B": 280,
+      "tie": 6565,
+      "opposingSeeds": 38,
+      "adjacentSeeds": 38,
+      "bySize": {
+        "2": {
+          "tested": 105600,
+          "reversals": 1284,
+          "unanimous": 5,
+          "seeds": 38,
+          "unanimousSeeds": 2,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              75,
+              0,
+              25
+            ],
+            "upper": [
+              75,
+              100,
+              75,
+              25
+            ],
+            "sums": [
+              1,
+              -1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    75,
+                    25
+                  ],
+                  "outcomes": [
+                    2,
+                    3
+                  ],
+                  "pick": "B"
+                }
+              ],
+              [
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    25
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    75,
+                    25
+                  ],
+                  "outcomes": [
+                    6,
+                    4
+                  ],
+                  "pick": "A"
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 43,
+            "eligible": 21,
+            "same": 0,
+            "flipped": 0,
+            "agree": 10,
+            "tie": 11,
+            "passed": false
+          }
+        },
+        "3": {
+          "tested": 64000,
+          "reversals": 754,
+          "unanimous": 0,
+          "seeds": 37,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1510000001,
+            "lower": [
+              75,
+              100,
+              0,
+              0
+            ],
+            "upper": [
+              100,
+              100,
+              75,
+              50
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    75,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    0
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    75,
+                    50
+                  ],
+                  "outcomes": [
+                    4,
+                    4
+                  ],
+                  "pick": null
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    75,
+                    0
+                  ],
+                  "outcomes": [
+                    2,
+                    2
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    50
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    75,
+                    50
+                  ],
+                  "outcomes": [
+                    2,
+                    3
+                  ],
+                  "pick": "B"
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 44,
+            "eligible": 20,
+            "same": 0,
+            "flipped": 0,
+            "agree": 14,
+            "tie": 6,
+            "passed": false
+          }
+        },
+        "4": {
+          "tested": 12800,
+          "reversals": 176,
+          "unanimous": 0,
+          "seeds": 29,
+          "unanimousSeeds": 0,
+          "first": {
+            "seed": 1511000031,
+            "lower": [
+              75,
+              75,
+              0,
+              0
+            ],
+            "upper": [
+              100,
+              100,
+              50,
+              100
+            ],
+            "sums": [
+              -1,
+              1
+            ],
+            "groups": [
+              [
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    0,
+                    100
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    100
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    100
+                  ],
+                  "outcomes": [
+                    4,
+                    2
+                  ],
+                  "pick": "A"
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    50,
+                    100
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                }
+              ],
+              [
+                {
+                  "values": [
+                    100,
+                    75,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    0,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    50,
+                    0
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    75,
+                    75,
+                    0,
+                    100
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    100,
+                    0,
+                    100
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                },
+                {
+                  "values": [
+                    100,
+                    75,
+                    50,
+                    100
+                  ],
+                  "outcomes": [
+                    0,
+                    1
+                  ],
+                  "pick": "B"
+                },
+                {
+                  "values": [
+                    75,
+                    100,
+                    50,
+                    100
+                  ],
+                  "outcomes": [
+                    0,
+                    0
+                  ],
+                  "pick": null
+                }
+              ]
+            ]
+          },
+          "transfer": {
+            "absent": 49,
+            "eligible": 15,
+            "same": 0,
+            "flipped": 1,
+            "agree": 9,
+            "tie": 5,
+            "passed": false
+          }
+        }
+      }
+    }
+  }
+}
