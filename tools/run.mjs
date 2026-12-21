@@ -5,6 +5,7 @@ import { Session, playback, settings, DEFAULT } from '../web/engine/session.mjs'
 import { summarize, trial } from '../web/engine/analysis.mjs';
 import { runCSV, eventsCSV, runReport, trialCSV } from '../web/engine/outputs.mjs';
 import { rescue } from '../web/engine/rescue.mjs';
+import { profileAudit } from '../web/engine/profiles.mjs';
 
 const usage = `node tools/run.mjs [--config settings.json | --replay run.json]
   [--seed 127] [--build standard] [--controller search] [--job choice]
@@ -78,6 +79,11 @@ async function main() {
   await save('pilots.csv', runCSV(run));
   await save('events.csv', eventsCSV(run));
   await save('report.md', runReport(run));
+  const checks = run.config.profiles.slice(1);
+  await save(
+    'profiles.json',
+    (checks.length ? checks : [undefined]).map((key) => profileAudit(run, key))
+  );
   if (alt) {
     await save('comparison.json', alt);
     await save('pairs.csv', trialCSV(alt));

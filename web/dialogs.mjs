@@ -27,6 +27,7 @@ import {
 } from './ui.mjs';
 import { typeTitle, eventLine } from './room.mjs';
 import { rolesHTML, bindRoles } from './roster.mjs';
+import { challengePair } from './engine/profiles.mjs';
 
 const numberField = (label, key, current, min, max) =>
   field(
@@ -47,7 +48,8 @@ function planner(config) {
     'Design a playtest',
     `<div class="stack" id="testForm">
     <div class="stack">
-      <h3>${icon('target')} Audience and question</h3>
+      <div class="panel-title"><h3>${icon('target')} Audience and question</h3>
+        ${btn('challenge-pair', 'Load challenge example', 'target', 'small ghost')}</div>
       <div class="group three">
         ${field('Primary audience', 'p0', select('p0', PROFILES, c.profiles[0]))}
         ${field('Comparison 1', 'p1', select('p1', profileChoices, c.profiles[1] ?? 'none'))}
@@ -122,7 +124,7 @@ function planner(config) {
     $('#traits').innerHTML = [...new Set(profiles)]
       .map(
         (key) => `<div><h3 style="color:${PROFILES[key].color}">${PROFILES[key].title}</h3>
-      <p>${PROFILES[key].aim}</p>
+      <p>Template goal · ${PROFILES[key].aim}</p>
       <div class="group three">
       ${TRAITS.map((label, i) =>
         field(
@@ -154,7 +156,8 @@ function planner(config) {
       const prev = c.profiles[0];
       for (const name of ['p1', 'p2'])
         if ($('#' + name).value === e.target.value) $('#' + name).value = prev;
-      $('#audience').value = PROFILES[e.target.value].aim;
+      if ([DEFAULT.audience, PROFILES[prev].aim, ''].includes($('#audience').value))
+        $('#audience').value = PROFILES[e.target.value].aim;
     }
     if (e.target.type !== 'range') refresh();
   };
@@ -265,6 +268,11 @@ export async function act(cmd, arg, el, app, A) {
     return A.begin(config);
   }
   if (cmd === 'reset-design') return planner(DEFAULT);
+  if (cmd === 'challenge-pair') {
+    planner({ ...DEFAULT, ...challengePair });
+    $('#traitDetails').open = true;
+    return;
+  }
   if (cmd === 'repeat' || cmd === 'save-repeat') {
     if (cmd === 'save-repeat' && app.s.t) await A.save(A.recording(), true);
     return A.begin(app.s.config);

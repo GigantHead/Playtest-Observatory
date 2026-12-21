@@ -3,6 +3,7 @@ import { HZ, BUILDS } from './engine/course.mjs';
 import { PROFILES, SKILLS, CONTROLLERS, JOBS } from './engine/pilots.mjs';
 import { summarize, quantile, mean } from './engine/analysis.mjs';
 import { mixed, describePanel } from './engine/roster.mjs';
+import { auditPanel, bindAudit } from './profile-audit.mjs';
 
 const seconds = (n) => (n == null ? '—' : num(n, 2) + 's');
 const ticks = (n) => seconds(n == null ? null : n / HZ);
@@ -19,7 +20,7 @@ function profileCard(r, key, i) {
     s = summarize(rows);
   return `<article class="panel section profile-card" style="--ink:${a.color}">
     <div class="panel-title"><h2><span class="dot"></span>${a.title}</h2>${i ? mark('Contrast') : mark('Primary', 'ok')}</div>
-    <p>${a.aim} · ${s.n} pilots</p>
+    <p>${r.config.traits[key].some((v, j) => v !== a.values[j]) ? 'Edited profile · ' + r.config.traits[key].join(' / ') : a.aim} · ${s.n} pilots</p>
     ${meter('Course completion', s.finished, s.n)}
     ${meter('Gate clears per attempt', s.cleared, s.attempts)}
     ${meter('Crystals on first approach', s.firstCrystals, s.offers)}
@@ -139,6 +140,7 @@ export function render(app, A) {
     </header>
     <div class="stack results-blocks">${first}
       <div class="group cards">${c.profiles.map((key, i) => profileCard(r, key, i)).join('')}</div>
+      ${auditPanel(r)}
       <section class="panel section stack">
        <div class="panel-title"><h2>${icon('pulse')} Gate by gate</h2>${btn('view:experiments', 'Compare versions', 'lab', 'small')}</div>
        <p>Choose a cell for its evidence. Numbers count collisions. A check means a clean pass, amber means the pilot recovered and pink means a collision without a clear yet. An exclamation mark is a rule failure.</p>
@@ -185,6 +187,7 @@ export function render(app, A) {
         ${findings(r)}
       </section>
     </div>`;
+  bindAudit(app, r);
 }
 export async function act(cmd, arg, el, app, A) {
   if (cmd === 'pilot') {

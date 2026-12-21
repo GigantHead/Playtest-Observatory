@@ -10,6 +10,8 @@ import { probes, selectedCase, PANEL_SIZE } from '../web/engine/probes.mjs';
 import { trialCSV, csv } from '../web/engine/outputs.mjs';
 import { feedback } from '../lib/library.mjs';
 import { seeds, challenges } from '../tools/benchmark.mjs';
+import { challengePair, profileAudit, visitDecisions } from '../web/engine/profiles.mjs';
+import { decide } from '../web/engine/pilots.mjs';
 
 const plan = {
   seed: 127,
@@ -273,4 +275,56 @@ test('repeated answer patterns do not masquerade as independent votes', () => {
   close(interval[0], 0.09453);
   close(interval[1], 0.90547);
   assert.equal(responseGroups([d])[0].sensitivity.interval, null);
+});
+
+test('change one preference while preserving the original decision conditions', () => {
+  const r = new Session(challengePair).advance(Infinity).snapshot();
+  const snapshot = JSON.stringify(r);
+  let count = 0,
+    firstCount = 0;
+  visitDecisions(r, ({ a, s, level }, e, first) => {
+    const control = decide(s, level, a);
+    assert.deepEqual(control, e.data);
+    assert.equal(s.t, e.t - 1);
+    if (first) firstCount++;
+    count++;
+  });
+  const result = profileAudit(r);
+  assert.equal(result.total.n, count);
+  assert.equal(result.total.offers, firstCount);
+  assert.equal(result.total.intent, 395);
+  assert.equal(result.total.routes, 14);
+  assert.equal(result.total.intent, result.dimensions[1].intent);
+  assert.equal(result.total.routes, result.dimensions[1].routes);
+  assert(result.dimensions.every((row, i) => i === 1 || row.n === 0));
+  assert.equal(result.groups.length, 3);
+  assert.equal(
+    result.groups.reduce((sum, g) => sum + g.n, 0),
+    count
+  );
+  assert.equal(JSON.stringify(r), snapshot);
+  assert.throws(() => profileAudit(r, 'mastery'));
+  assert.throws(() => profileAudit(r, 'bad'));
+});
+test('profile check treats unsupported preferences and fixed baselines as negative controls', () => {
+  const original = challengePair.traits.mastery;
+  const traits = { mastery: original, strategy: [...original.slice(0, 4), 100, 0] };
+  for (const controller of ['search', 'neural', 'adapted', 'reflex', 'random', 'direct', 'idle']) {
+    const r = new Session({ ...challengePair, traits, seconds: 12, controller })
+      .advance(Infinity)
+      .snapshot();
+    const check = profileAudit(r);
+    for (const row of [check.total, ...check.groups, ...check.dimensions]) {
+      assert.equal(row.intent + row.applied + row.routes, 0);
+    }
+    assert(check.dimensions[5].n > 0);
+    if (['random', 'direct', 'idle'].includes(controller)) {
+      const t = profileAudit(r, 'explore');
+      assert(!t.flown);
+      assert.equal(t.total.intent + t.total.routes, 0);
+    }
+  }
+  const short = new Session({ profiles: ['explore'], count: 1 }).snapshot();
+  assert.equal(profileAudit(short).total.n, 0);
+  assert.equal(profileAudit(short).contrast, 'mastery');
 });
