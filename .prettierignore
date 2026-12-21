@@ -2,4 +2,6 @@ artifacts/
 node_modules/
 web/engine/weights.mjs
 web/engine/adapted.mjs
+web/engine/varied.mjs
+web/engine/guided.mjs
 web/favicon.svg

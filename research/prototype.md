@@ -4,6 +4,8 @@
 
 **An agent can imitate controls, match the original completion rate, and still disagree about which change improves performance.** We found this in Sky Relay, the small original game in this repository. We then reproduced the disagreement on fresh courses, tested an alternative explanation and trained a second controller. The reference is a simulated planner. These experiments measure agreement with that planner. They do not establish human likeness or predict enjoyment.
 
+**Follow-up.** When we asked whether a learner could reproduce two different choices at the same position, we found a weakness on new profile combinations. [The follow-up study](profiles.md) compares two more networks trained specifically to address it.
+
 ## The example that changed the dashboard
 
 A pilot guides a small craft through moving gates. Each clear earns 100 points and each optional crystal earns 35. A collision restarts that gate with a delay. Each crystal can be claimed only once. A designer wants to know whether increasing speed by 35% helps an explorer collect more.
@@ -124,14 +126,15 @@ npm test
 npm run replicate
 ```
 
-The second command regenerates and compares four JSON results, writing to `artifacts/`. Its stages are `tools/benchmark.mjs`, `tools/check-transfer.mjs`, `tools/evaluate-mixed.mjs` and `tools/check-rescue.mjs`. For a much shorter check, `npm run bench -- --quick --out artifacts/quick` runs only part of the first benchmark. Keep the smaller results separate.
+The second command regenerates and compares six JSON results, writing to `artifacts/`. Its stages are `tools/benchmark.mjs`, `tools/check-transfer.mjs`, `tools/evaluate-mixed.mjs`, `tools/check-rescue.mjs`, `tools/check-profiles.mjs` and `tools/check-goals.mjs`. For a much shorter check, `npm run bench -- --quick --out artifacts/quick` runs only part of the first benchmark. Keep the smaller results separate.
 
-Optional retraining uses Python 3.12 and NumPy 2.2.4 on a little-endian machine with Node on the path. Both trainers use the same numeric recipe. Results can differ across math libraries and hardware. Generated files are written outside the runtime source tree. Mixed training always uses the checked-in first network as the second trajectory driver.
+Optional retraining uses Python 3.12 and NumPy 2.2.4 on a little-endian machine with Node on the path. The training runs use the same numeric recipe. Results can differ across math libraries and hardware. Generated files are written outside the runtime source tree. Mixed training always uses the checked-in first network as the second trajectory driver. The goals option trains the [matched pair](profiles.md) and writes to `artifacts/goals/`.
 
 ```sh
 python -m pip install numpy==2.2.4
 python tools/train.py
 python tools/train.py --mixed
+python tools/train.py --goals
 ```
 
 Compare `artifacts/training/weights.mjs` and `artifacts/mixed/weights.mjs` to `web/engine/weights.mjs` and `web/engine/adapted.mjs` respectively. Compare the data fingerprints, validation curves and weight hashes in the corresponding JSON files. The software contains original synthetic weights. No external model credentials, human play logs, game art or third-party model weights are required to reproduce these studies.

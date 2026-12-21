@@ -8,6 +8,7 @@ for (const [cmd, file] of [
   ['evaluate-mixed', 'mixed-results'],
   ['check-rescue', 'rescue'],
   ['check-profiles', 'profiles'],
+  ['check-goals', 'goals'],
 ]) {
   const child = spawnSync(process.execPath, ['tools/' + cmd + '.mjs'], { stdio: 'inherit' });
   if (child.error) throw child.error;

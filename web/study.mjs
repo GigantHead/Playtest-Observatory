@@ -1,6 +1,6 @@
 import { course, startState, tick, BUILDS, HZ, clamp } from './engine/course.mjs';
 import { PROFILES, SKILLS, TRAITS, CONTROLLERS } from './engine/pilots.mjs';
-import { PROBE_METRICS, STUDY_LENGTH, STUDY_SECONDS } from './engine/probes.mjs';
+import { PROBE_METRICS, STUDY_LENGTH, STUDY_SECONDS, PROBE_PANELS } from './engine/probes.mjs';
 import { calibration, responseGroups } from './engine/responses.mjs';
 import { draw } from './art/sky.mjs';
 import {
@@ -74,7 +74,7 @@ function report() {
       .map(({ rows: list, eligible, correct, prefer, rated, participants, challenge }, i) => {
         const r = list[0];
         return `<tr><td>${PROFILES[r.audience].title} · ${SKILLS[r.skill].title}<br><small>${r.traits[r.audience].join(' / ')}</small></td>
-        <td>${BUILDS[r.builds[0]].title} · ${BUILDS[r.builds[1]].title}<br><small>${r.selection ? r.selection.mode + ' · ' + PROBE_METRICS[r.selection.plan.metric] : 'Manual'}</small></td>
+        <td>${BUILDS[r.builds[0]].title} · ${BUILDS[r.builds[1]].title}<br><small>${r.selection ? r.selection.mode + ' · ' + PROBE_METRICS[r.selection.plan.metric] + ' · ' + PROBE_PANELS[r.selection.plan.panel ?? 'original'] : 'Manual'}</small></td>
         <td>${participants}</td>
         ${Object.keys(choices)
           .map((k) => '<td>' + list.filter((x) => x.choice === k).length + '</td>')
@@ -225,6 +225,7 @@ function confirmParticipation() {
       x.audience === audience &&
       x.skill === skill &&
       x.selection?.mode === selection?.mode &&
+      (x.selection?.plan?.panel ?? 'original') === (selection?.plan?.panel ?? 'original') &&
       x.builds.join('/') === test.builds.join('/')
   );
   const balance = same.reduce((t, x) => t + (x.order === 'AB' ? 1 : -1), 0);

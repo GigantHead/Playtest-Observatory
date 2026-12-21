@@ -59,7 +59,11 @@ test('corruption in an action, state, policy evidence, or ID is rejected', () =>
 test('all controllers and supported jobs return bounded evidence', () => {
   for (const controller of Object.keys(CONTROLLERS))
     for (const job of Object.keys(JOBS)) {
-      if (['neural', 'adapted'].includes(controller) && !['opening', 'choice'].includes(job)) continue;
+      if (
+        ['neural', 'adapted', 'guided', 'varied'].includes(controller) &&
+        !['opening', 'choice'].includes(job)
+      )
+        continue;
       const s = new Session({ controller, job, seconds: 7 }).advance(Infinity);
       const r = s.snapshot();
       assert.ok(playback(r).verify(true));

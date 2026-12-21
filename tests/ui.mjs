@@ -164,6 +164,12 @@ await sandbox(async (dir, b) => {
     await visible('#endpoint');
     await p.selectOption('#endpoint', 'crystals');
     await p.selectOption('#probeProfile', 'explore');
+    await p.selectOption('#probePanel', 'goals');
+    await hit('scan');
+    await visible('[data-do="use-probe:selected"]');
+    assert.match(await p.innerText('#probeResults'), /explicit goals/);
+    await p.selectOption('#probePanel', 'original');
+    assert.equal(await p.textContent('#probeResults'), '');
     await hit('scan');
     await visible('[data-do="use-probe:selected"]');
     assert.match(await p.innerText('#probeResults'), /19855440/);

@@ -214,6 +214,8 @@ test('published parameters and disjoint evaluation splits match the recorded rec
   for (const [code, record] of [
     ['weights', 'training'],
     ['adapted', 'mixed-training'],
+    ['varied', 'varied-training'],
+    ['guided', 'guided-training'],
   ]) {
     const bytes = await readFile('web/engine/' + code + '.mjs');
     const meta = JSON.parse(await readFile('research/study/' + record + '.json', 'utf8'));
@@ -233,6 +235,11 @@ test('published parameters and disjoint evaluation splits match the recorded rec
     [14000, 24],
     [34000, 6],
     [86000, 128],
+    [62000, 64],
+    [52000, 32],
+    [21700, 20],
+    [40300, 5],
+    [78300, 64],
   ]) {
     for (let i = 0; i < n; i++) {
       const ids = new Set(agents(settings({ seed: base + i * 100003 })).map((a) => a.seed));
@@ -309,7 +316,17 @@ test('change one preference while preserving the original decision conditions', 
 test('profile check treats unsupported preferences and fixed baselines as negative controls', () => {
   const original = challengePair.traits.mastery;
   const traits = { mastery: original, strategy: [...original.slice(0, 4), 100, 0] };
-  for (const controller of ['search', 'neural', 'adapted', 'reflex', 'random', 'direct', 'idle']) {
+  for (const controller of [
+    'search',
+    'neural',
+    'adapted',
+    'varied',
+    'guided',
+    'reflex',
+    'random',
+    'direct',
+    'idle',
+  ]) {
     const r = new Session({ ...challengePair, traits, seconds: 12, controller })
       .advance(Infinity)
       .snapshot();
@@ -327,4 +344,77 @@ test('profile check treats unsupported preferences and fixed baselines as negati
   const short = new Session({ profiles: ['explore'], count: 1 }).snapshot();
   assert.equal(profileAudit(short).total.n, 0);
   assert.equal(profileAudit(short).contrast, 'mastery');
+});
+
+test('explicit and learned goal pilots remain distinguishable and can select a voluntary case', () => {
+  const r = new Session({ ...challengePair, controller: 'guided', seconds: 12 })
+    .advance(Infinity)
+    .snapshot();
+  let changed = 0;
+  visitDecisions(r, ({ s, level, a }, e) => {
+    const ref = decide(s, level, { ...a, controller: 'search' });
+    assert.equal(e.data.explicitGoal, true);
+    assert.equal(e.data.seeking, ref.seeking);
+    assert.equal(e.data.horizon, ref.horizon);
+    assert(!('crystalScore' in e.data));
+    changed += Number(e.data.intended !== ref.intended);
+  });
+  assert(changed > 0);
+  for (const role of ['guided', 'varied'])
+    assert.throws(() => settings({ controller: role, job: 'retry' }));
+  const d = probes({ ...plan, panel: 'goals' });
+  assert.deepEqual(
+    d.selected.cases.map((k) => k.controller),
+    ['search', 'varied', 'guided']
+  );
+  assert.deepEqual(
+    selectedCase({ plan: d.plan, mode: 'selected' }, d.selected.seed, plan.builds).example,
+    d.selected
+  );
+  assert.throws(() => probes({ ...plan, panel: 'no-such-panel' }));
+  const rows = ['original', 'goals'].map((panel) =>
+    feedback({
+      ...response(),
+      selection: { mode: 'control', plan: { ...plan, panel } },
+      seed: d.control.seed,
+    })
+  );
+  assert.equal(responseGroups(rows).length, 2);
+  assert.deepEqual(Object.keys(calibration(rows, 'crystals')), [
+    'search',
+    'neural',
+    'adapted',
+    'varied',
+    'guided',
+  ]);
+});
+
+test('goal experiment uses identical training examples and reports the stated decision rule', async () => {
+  const load = async (name) => JSON.parse(await readFile('research/study/' + name + '.json', 'utf8'));
+  const [a, b, d] = await Promise.all(['varied-training', 'guided-training', 'goals'].map(load));
+  for (const key of ['training_rows', 'validation_rows', 'shape', 'seed', 'data_sha256'])
+    assert.deepEqual(a[key], b[key]);
+  assert.notEqual(a.weights_sha256, b.weights_sha256);
+  assert.equal(a.explicit_goal, false);
+  assert.equal(b.explicit_goal, true);
+  const { overall, gains } = d.challenge;
+  assert.equal(
+    d.primaryPassed,
+    Object.values(gains).every((x) => x.lo > 0) &&
+      overall.commands.guided.falsePositive <= overall.commands.adapted.falsePositive
+  );
+  for (const name of ['discovery', 'trained', 'challenge']) {
+    const g = d[name];
+    assert.equal(g.overall.routes.guided.falseAlarms, 0);
+    for (const m of ['commands', 'routes'])
+      for (const [k, row] of Object.entries(g.overall[m])) {
+        assert.equal(
+          row.positions,
+          g.bySkill.reduce((n, cell) => n + cell[m][k].positions, 0)
+        );
+        assert(row.ordered + row.swapped <= row.flagged);
+        assert(row.different + row.falseAlarms <= row.positions);
+        close(row.correctPair, (row.ordered * 100) / row.different);
+      }
+  }
 });

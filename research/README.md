@@ -69,6 +69,10 @@ In the [Platformer Experience Dataset](https://ped.institutedigitalgames.com/dat
 
 **Product decision.** Keep every answer, flag exact repeats, show counts for distinct participant codes and examine sensitivity to how repeats are treated. Separate the question of how challenging the game felt from the question of wanting another round.
 
+## Direct tests in the prototype
+
+[Imitation and transfer](prototype.md) tests whether predicting one input correctly means the controller can forecast the effect of a game change. [When two players both want a challenge](profiles.md) studies which profile differences are lost or invented by a learned controller. The newer explicit-goal pilot matched both reference commands on 52.3% of the cases that distinguished the two planning profiles. That is a concrete improvement against an artificial reference. Human preferences remain a separate question.
+
 ## What the first tool should do
 
 1. **Declare the audience and a decision.** Set a primary group, contrast group, exposure and skill assumptions, proposed change, safety constraints and evidence that could reverse the team's preference.

@@ -27,12 +27,14 @@ Newcomer, practiced and expert settings change input intervals, observation nois
 | Trajectory search | Tries three legal first inputs and simulates bounded futures using a simpler steering rule |
 | Neural · original | Imitates search on the original course from a bounded observation vector |
 | Neural · mixed training | Learns on four variants, including corrections on states visited by the first network |
+| Neural · varied profiles | Learns how to choose the objective and steer from repeated observations with different preferences |
+| Neural · explicit goals | Applies the same goal rule as search, then uses a network to choose the control |
 | Reactive steering | Steers toward the current target without evaluating future paths |
 | Gate chaser | Follows the sensed opening, ignoring preferences |
 | Random controls | Draws deterministic pseudorandom actions |
 | No input | Always coasts |
 
-The two networks support Audience behavior and First encounter. Training covered the three default audiences. Treat a custom setting as extrapolation. Synthetic abilities, the numeric preference scales and their effects on policies have not been validated against people.
+All four networks support Audience behavior and First encounter. The first two trained on the three default audiences. The newer pair trained on varied preferences as well. Treat custom settings cautiously. Synthetic abilities, the numeric preference scales and their effects on policies have not been validated against people.
 
 Use **Individual pilot roles and Grok Bot setup** to give each screen a distinct name, local controller and assignment. **Try a specialist team** fills in an editable roster. Assigning different jobs changes the question. The comparison will keep those roles fixed within each A/B pair and suppress the cross-audience interaction. Use balanced groups and one shared assignment for a cleaner comparison.
 
@@ -56,13 +58,19 @@ Space toggles playback when focus is outside an input or button. Left and right 
 
 **History** contains completed runs and manually saved snapshots. A saved file includes observations, decisions, event IDs, state and settings. On import the app replays the controls and checks regenerated policy evidence as a separate integrity test. This release expects the current simulator and exact event format. Keep the source revision with important recordings. Integrity checks can detect inconsistency but cannot prove authorship. Reopening or seeking preserves the full recording for exports. Download JSON for replay, CSV for analysis or Markdown for a short report.
 
+### Check whether a profile matters
+
+Choose **New test → Load challenge example** to load six pilots with the same high precision preference, three skills and two planning styles. Start the run and choose **Results → Check profiles**. One policy considers two preference vectors at every recorded decision. A profile from outside the run uses its template values. The check includes every path, even those of the other profiles. The intended control precedes simulated input error. Route counts include only the first opportunity on each approach, including a retry if the reward is available. Each result links to its first differing event.
+
+Expand **Change one preference at a time** to isolate individual effects. Single changes can interact, so the counts may not add up to the full contrast. **Save check** includes counts, settings and event IDs. Keep the recording as well. The [paired study](../research/profiles.md) describes what these measurements can show.
+
 ## Compare versions
 
 Use **Compare** to change one course property at a time. Choose A and B and 4 to 256 seed blocks. Set both versions equal for a sham test. Every estimated change should then be zero. The computation runs in a browser worker. Leaving this page cancels work in progress. Export completed results before closing the page.
 
 The plot shows B minus A within each audience. It uses 1,000 paired bootstrap resamples of whole seed blocks, preserving each panel. The interval summarizes resampling uncertainty in the mean effect conditional on these settings. It says nothing about the number of people represented. The skill table keeps the exposure denominator visible. An interaction subtracts the contrast group's change from the primary group's change. A screen is a path, a block is a resampling unit and neither is a person.
 
-**Find a case for a player** replays a short task on separate courses with one declared skill level, one profile and all three planning or learned policies. It reserves one unranked comparison. It then searches 24 other courses for conflicting predictions. These are matched A/B changes in behavior. The task always uses six gates, 25 seconds and audience behavior, even if the original comparison used different settings. No planted faults enter this feature.
+**Find a case for a player** replays a short task on separate courses with one declared skill level, one profile, a planner and a pair of learned pilots. Choose between the original and mixed pair or the newer varied and explicit-goal pair before searching. The search reserves one unranked comparison and tests 24 other courses for conflicting predictions. These are matched A/B changes in behavior. The task always uses six gates, 25 seconds and audience behavior, even if the original comparison used different settings. No planted faults enter this feature.
 
 ![Two cases available for a voluntary comparison](media/cases.png)
 
@@ -91,7 +99,7 @@ node tools/run.mjs --config path/to/settings.json --out path/to/local-results
 node tools/run.mjs --replay path/to/run.json
 ```
 
-Each command writes to a fresh folder under `artifacts/runs` or the chosen output directory. It prints the directory and counts as JSON. The output includes a validated recording, its reusable settings, pilot and event tables, and a report. A paired comparison adds two outputs, and a collision adds a branch trace. The single recording and the comparison share a reference setting. Do not add their counts as independent evidence. Use `--fail-on-finding` for exit code 2 when a rule fails on either side, including the deliberately failing example above. Invalid input returns 1. Replay uses the supplied file and does not accept new controller settings.
+Each command writes to a fresh folder under `artifacts/runs` or the chosen output directory. It prints the directory and counts as JSON. The output includes a validated recording, its reusable settings, pilot and event tables, profile comparisons in `profiles.json` and a report. A paired comparison adds two outputs, and a collision adds a branch trace. The single recording and the comparison share a reference setting. Do not add their counts as independent evidence. Use `--fail-on-finding` for exit code 2 when a rule fails on either side, including the deliberately failing example above. Invalid input returns 1. Replay uses the supplied file and does not accept new controller settings.
 
 The [configuration defaults and validation](../web/engine/session.mjs) define supported settings. Omitted settings receive defaults. A hand-authored settings file can be as small as the following.
 

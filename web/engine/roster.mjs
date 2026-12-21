@@ -1,7 +1,7 @@
-import { JOBS, CONTROLLERS, PROFILES, agents } from './pilots.mjs';
+import { JOBS, CONTROLLERS, PROFILES, agents, LEARNED } from './pilots.mjs';
 
 export function compatible(controller, job) {
-  if (['neural', 'adapted'].includes(controller)) return ['choice', 'opening'].includes(job);
+  if (LEARNED.includes(controller)) return ['choice', 'opening'].includes(job);
   return true;
 }
 
@@ -51,7 +51,7 @@ export function parseRoster(input, count) {
 export function rosterDraft(config) {
   const panel = agents({ ...config, roster: [] });
   const mapped = panel.map((a) => PROFILES[a.key].short + '/' + a.skill).join(',');
-  const draft = `Design a Sky Relay playtest roster. Pilots steer through moving gaps and may collect crystals. Return only a JSON array of ${config.count} objects. Each has exactly {"name":"Kite","controller":"search","job":"choice"}. Use unique names of 1-12 letters or digits. Match this order (audience/control skill 0 new, 1 practiced, 2 expert): ${mapped}. Mix useful specialties. search and reflex can use choice (audience behavior), action (gate timing), route (crystals), input (reversals), edges (boundaries), retry (recovery) or opening (new players). neural and adapted imitate search and allow choice or opening only. direct, random and idle are baselines with choice only. No code or commentary.`;
+  const draft = `Design a Sky Relay playtest roster. Pilots steer through moving gaps and may collect crystals. Return only a JSON array of ${config.count} objects. Each has exactly {"name":"Kite","controller":"search","job":"choice"}. Use unique names of 1-12 letters or digits. Match this order (audience/control skill 0 new, 1 practiced, 2 expert): ${mapped}. Mix useful specialties. search and reflex can use choice (audience behavior), action (gate timing), route (crystals), input (reversals), edges (boundaries), retry (recovery) or opening (new players). neural, adapted, varied and guided imitate search and allow choice or opening only. direct, random and idle are baselines with choice only. No code or commentary.`;
   if (draft.length > 1000) throw Error('Roster draft exceeds the link limit.');
   return { draft };
 }

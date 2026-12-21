@@ -29,9 +29,12 @@ def pass_forward(x, params):
     return activations
 
 
-def train(mixed=False):
-    data = subprocess.check_output(["node", "tools/teacher.mjs"] + (["--mixed"] if mixed else []), cwd=ROOT)
+def train(mixed=False, *, mode=None, data=None):
+    if data is None:
+        data = subprocess.check_output(["node", "tools/teacher.mjs"] + (["--mixed"] if mixed else []), cwd=ROOT)
     array = np.frombuffer(data, dtype="<f4").reshape(-1, SHAPE[0]+3).astype(np.float64)
+    if mode == "varied":
+        array[:, -6:-3] = 0  # Identical training labels, no explicit goal or horizon.
     assert np.isfinite(array).all()
     rows = array[array[:, -1]==0]
     val = array[array[:, -1]==1]
@@ -90,14 +93,32 @@ def train(mixed=False):
     if mixed:
         metadata["drivers"] = ["search","neural"]
         metadata["builds"] = ["standard","precise","swift","rush"]
+    if mode:
+        metadata["mode"] = mode
+        metadata["drivers"] = ["search"]
+        metadata["builds"] = ["standard","rush"]
+        metadata["explicit_goal"] = mode == "guided"
     return source, metadata
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--mixed", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--mixed", action="store_true")
+    group.add_argument("--goals", action="store_true")
     args = parser.parse_args()
+    if args.goals:
+        SHAPE = [30, 48, 32, 5]
+        out = args.out or ROOT/"artifacts"/"goals"
+        out.mkdir(exist_ok=True, parents=True)
+        dataset = subprocess.check_output(["node", "tools/goal-teacher.mjs"], cwd=ROOT)
+        for name in ("varied", "guided"):
+            text, report = train(mode=name, data=dataset)
+            (out/(name+".mjs")).write_text(text, encoding="utf8", newline="\n")
+            (out/(name+"-training.json")).write_text(json.dumps(report,indent=2)+"\n", encoding="utf8", newline="\n")
+            print(name, "selected epoch",report["best_epoch"],report["weights_sha256"], flush=True)
+        raise SystemExit(0)
     args.out = args.out or ROOT/"artifacts"/("mixed" if args.mixed else "training")
     text, report = train(args.mixed)
     args.out.mkdir(exist_ok=True, parents=True)

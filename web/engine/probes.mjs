@@ -11,6 +11,10 @@ export const PROBE_METRICS = {
   idleTicks: 'Waiting time (s)',
 };
 export const PROBE_POLICIES = ['search', 'neural', 'adapted'];
+export const PROBE_PANELS = {
+  original: 'Original and mixed training',
+  goals: 'Varied profiles and explicit goals',
+};
 export const PANEL_SIZE = 24;
 export const STUDY_LENGTH = 6;
 export const STUDY_SECONDS = 25;
@@ -18,7 +22,10 @@ const side = (row, metric) => (metric === 'idleTicks' ? row.idleTicks / HZ : row
 
 export function probePlan(input) {
   const { seed, builds, profile, traits, skill, metric } = input;
+  const panel = input.panel ?? 'original';
   if (
+    typeof panel !== 'string' ||
+    !Object.hasOwn(PROBE_PANELS, panel) ||
     !Object.hasOwn(PROBE_METRICS, metric) ||
     typeof metric !== 'string' ||
     !['0', '1', '2'].includes(skill) ||
@@ -30,7 +37,7 @@ export function probePlan(input) {
   )
     throw Error('Invalid course selection.');
   const c = settings({ seed, count: 1, skill, profiles: [profile], traits: { [profile]: traits } });
-  return { seed, builds: builds.slice(), profile, traits: c.traits[profile], skill, metric };
+  return { seed, builds: builds.slice(), profile, traits: c.traits[profile], skill, metric, panel };
 }
 
 export function probes(input) {
@@ -40,7 +47,8 @@ export function probes(input) {
   for (let i = 0; i <= PANEL_SIZE; i++) {
     // Separate sequence from the comparison panel. Same course for both sides and all controllers.
     const courseSeed = (seed + 17102731 + i * 196613) % 2147483648;
-    const cases = PROBE_POLICIES.map((controller) => {
+    const policies = plan.panel === 'goals' ? ['search', 'varied', 'guided'] : PROBE_POLICIES;
+    const cases = policies.map((controller) => {
       const sides = builds.map((build) => {
         const [r] = new Session(
           {

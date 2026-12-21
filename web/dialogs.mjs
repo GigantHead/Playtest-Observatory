@@ -1,6 +1,6 @@
 import { BUILDS, HZ } from './engine/course.mjs';
 import { settings, DEFAULT } from './engine/session.mjs';
-import { JOBS, PROFILES, CONTROLLERS, SKILLS, TRAITS, MOVE } from './engine/pilots.mjs';
+import { JOBS, PROFILES, CONTROLLERS, SKILLS, TRAITS, MOVE, LEARNED } from './engine/pilots.mjs';
 import { eventsCSV, runCSV, runReport } from './engine/outputs.mjs';
 import { packet, localReview, checkReview, botLink } from './engine/review.mjs';
 import {
@@ -59,7 +59,7 @@ function planner(config) {
       ${textField('What should this test tell you?', 'question', c.question, 180)}
       <details class="block" id="traitDetails"><summary>Adjust the preference profiles</summary>
         <div class="stack" id="traits"></div>
-        <p class="note">These are policy settings from 0 to 100. The first four affect trajectory search, both neural pilots and reactive steering. This game cannot test social play or story. They are recorded for future studies.</p>
+        <p class="note">These are policy settings from 0 to 100. The first four affect trajectory search, the neural pilots and reactive steering. This game cannot test social play or story. They are recorded for future studies.</p>
       </details>
     </div><hr>
     <div class="stack">
@@ -106,11 +106,13 @@ function planner(config) {
       ' ' +
       (ctrl === 'search'
         ? 'Search tests three controls before each input.'
-        : ['neural', 'adapted'].includes(ctrl)
-          ? (ctrl === 'neural'
-              ? 'Learned on the original course.'
-              : 'Learned on four courses with corrections from trajectory search.') +
-            ' Choose Audience behavior or First encounter.'
+        : LEARNED.includes(ctrl)
+          ? {
+              neural: 'Learned on the original course.',
+              adapted: 'Learned on four courses with corrections from trajectory search.',
+              varied: 'Learns the target and steering on many preference combinations.',
+              guided: 'An explicit profile rule chooses the target. A local network steers.',
+            }[ctrl] + ' Choose Audience behavior or First encounter.'
           : ctrl === 'reflex'
             ? 'Reactive steering uses only the current target.'
             : 'This baseline ignores preferences.');

@@ -15,6 +15,10 @@ export function responseGroups(records) {
       r.builds,
       r.selection?.mode ?? 'manual',
       r.selection?.plan?.metric,
+      r.selection ? (r.selection.plan.panel ?? 'original') : null,
+      r.selection?.plan?.profile,
+      r.selection?.plan?.skill,
+      r.selection?.plan?.traits,
     ]);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(r);
@@ -85,7 +89,7 @@ export function calibration(rows, metric) {
   if (!Object.hasOwn(PROBE_METRICS, metric)) throw Error('Invalid behavior measure');
   const result = {};
   const change = (pair) => (pair[1][metric] - pair[0][metric]) / (metric === 'idleTicks' ? HZ : 1);
-  for (const controller of PROBE_POLICIES) {
+  for (const controller of [...PROBE_POLICIES, 'varied', 'guided']) {
     const grouped = new Map();
     for (const r of rows) {
       const played = r.builds.map(

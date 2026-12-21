@@ -1,6 +1,9 @@
 import * as original from './weights.mjs';
 import * as adapted from './adapted.mjs';
-import { vector } from './features.mjs';
+import * as varied from './varied.mjs';
+import * as guided from './guided.mjs';
+import { vector, goalInputs } from './features.mjs';
+const networks = { neural: original, adapted, varied, guided };
 
 const probability = (xs) => {
   const max = Math.max(...xs);
@@ -9,9 +12,14 @@ const probability = (xs) => {
   return exps.map((v) => v / total);
 };
 
-export function predict(o, values, k, controller = 'neural') {
-  const { shape, parameters } = controller === 'adapted' ? adapted : original;
+export function predict(o, values, k, controller = 'neural', seek, horizon) {
+  const { shape, parameters } = networks[controller];
   let x = vector(o, values, k);
+  if (controller === 'varied') x.push(0, 0, 0);
+  if (controller === 'guided') {
+    if (typeof seek !== 'boolean' || !Number.isSafeInteger(horizon)) throw Error('Explicit goal required.');
+    x.push(...goalInputs(o, seek, horizon));
+  }
   if (shape[0] !== x.length) throw Error('Input shape mismatch.');
   for (let n = 1; n < shape.length; n++) {
     const w = parameters[2 * n - 2],

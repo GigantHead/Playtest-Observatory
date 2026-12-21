@@ -52,11 +52,11 @@ const stats = (z) => ({
   falsePositive: percentage(z.falseAlarms, z.positions - z.different),
 });
 
-function aggregate(rows) {
+export function aggregate(rows, modelList = models) {
   const output = {};
   for (const m of metrics) {
     const group = (output[m] = {});
-    for (const k of models) {
+    for (const k of modelList) {
       const result = zero();
       for (const row of rows) for (const field in result) result[field] += row[m][k][field];
       assert(result.different > 0);
@@ -66,7 +66,7 @@ function aggregate(rows) {
   }
   return output;
 }
-function estimate(rows, metric, oldModel, newModel) {
+export function estimate(rows, metric, oldModel, newModel) {
   const panel = rows.map((block) =>
     block
       .map((g) => g[metric])

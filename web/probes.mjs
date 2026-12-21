@@ -1,5 +1,5 @@
 import { $, btn, field, select, mark, num, delta, saveBlob, icon, toast } from './ui.mjs';
-import { PROBE_METRICS, PANEL_SIZE } from './engine/probes.mjs';
+import { PROBE_METRICS, PANEL_SIZE, PROBE_PANELS } from './engine/probes.mjs';
 import { PROFILES, SKILLS, CONTROLLERS } from './engine/pilots.mjs';
 import { BUILDS } from './engine/course.mjs';
 
@@ -52,8 +52,9 @@ export function probePanel(result) {
   const plan = data?.plan;
   return `<section class="panel section stack">
     <div class="panel-title"><h2>${icon('study')} Find a case for a player</h2>${mark('Behavior only')}</div>
-    <p>Compare the planner and two neural pilots for one audience and skill on the short player task. Each course uses six gates, a 25-second limit and audience behavior. Choose a measure before searching.</p>
-    <div class="group three">
+    <p>Compare the planner with a pair of neural pilots. Every course uses six gates, a 25-second limit and audience behavior. Choose a measure before searching.</p>
+    <div class="group four">
+      ${field('Neural pilots', 'probePanel', select('probePanel', PROBE_PANELS, plan?.panel ?? 'original'))}
       ${field('Audience', 'probeProfile', select('probeProfile', profiles, plan?.profile ?? cfg.profiles[0]))}
       ${field('Skill', 'probeSkill', select('probeSkill', SKILLS, plan?.skill ?? (cfg.skill === 'mixed' ? '1' : cfg.skill)))}
       ${field('Measure', 'probeMetric', select('probeMetric', PROBE_METRICS, plan?.metric ?? 'crystals'))}
@@ -65,7 +66,7 @@ export function probePanel(result) {
 }
 export function bindProbes() {
   if (!$('#probeResults')) return;
-  for (const id of ['#probeProfile', '#probeSkill', '#probeMetric'])
+  for (const id of ['#probeProfile', '#probeSkill', '#probeMetric', '#probePanel'])
     $(id).onchange = () => {
       cancelProbes();
       data = null;
@@ -82,6 +83,7 @@ export async function probeAction(cmd, arg, el, app, A, result) {
       skill = $('#probeSkill').value,
       metric = $('#probeMetric').value;
     const probe = {
+      panel: $('#probePanel').value,
       profile,
       skill,
       metric,

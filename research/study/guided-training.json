@@ -1,0 +1,205 @@
+{
+  "seed": 8415,
+  "shape": [
+    30,
+    48,
+    32,
+    5
+  ],
+  "training_rows": 398404,
+  "validation_rows": 100564,
+  "data_sha256": "fe30a749730a4a29baeca2560594d484828a002dfac088bd87347711566b5e11",
+  "best_epoch": 30,
+  "history": [
+    {
+      "epoch": 1,
+      "nll": 0.4105775,
+      "action": 0.8336482,
+      "route": 0.9999602
+    },
+    {
+      "epoch": 2,
+      "nll": 0.3768047,
+      "action": 0.8446959,
+      "route": 1.0
+    },
+    {
+      "epoch": 3,
+      "nll": 0.3603271,
+      "action": 0.8492801,
+      "route": 1.0
+    },
+    {
+      "epoch": 4,
+      "nll": 0.3559924,
+      "action": 0.8508214,
+      "route": 1.0
+    },
+    {
+      "epoch": 5,
+      "nll": 0.3449116,
+      "action": 0.8542421,
+      "route": 1.0
+    },
+    {
+      "epoch": 6,
+      "nll": 0.3528856,
+      "action": 0.8557436,
+      "route": 0.9999602
+    },
+    {
+      "epoch": 7,
+      "nll": 0.3388602,
+      "action": 0.8542421,
+      "route": 0.9999801
+    },
+    {
+      "epoch": 8,
+      "nll": 0.3276626,
+      "action": 0.8614614,
+      "route": 1.0
+    },
+    {
+      "epoch": 9,
+      "nll": 0.3318658,
+      "action": 0.8580009,
+      "route": 1.0
+    },
+    {
+      "epoch": 10,
+      "nll": 0.326739,
+      "action": 0.8646136,
+      "route": 1.0
+    },
+    {
+      "epoch": 11,
+      "nll": 0.3205597,
+      "action": 0.8634104,
+      "route": 1.0
+    },
+    {
+      "epoch": 12,
+      "nll": 0.3188345,
+      "action": 0.8613818,
+      "route": 1.0
+    },
+    {
+      "epoch": 13,
+      "nll": 0.3093523,
+      "action": 0.8707689,
+      "route": 1.0
+    },
+    {
+      "epoch": 14,
+      "nll": 0.308588,
+      "action": 0.8698043,
+      "route": 1.0
+    },
+    {
+      "epoch": 15,
+      "nll": 0.3127152,
+      "action": 0.8700927,
+      "route": 1.0
+    },
+    {
+      "epoch": 16,
+      "nll": 0.3094385,
+      "action": 0.8721013,
+      "route": 1.0
+    },
+    {
+      "epoch": 17,
+      "nll": 0.307976,
+      "action": 0.8720317,
+      "route": 0.9999702
+    },
+    {
+      "epoch": 18,
+      "nll": 0.3046954,
+      "action": 0.873046,
+      "route": 1.0
+    },
+    {
+      "epoch": 19,
+      "nll": 0.3028726,
+      "action": 0.8720815,
+      "route": 1.0
+    },
+    {
+      "epoch": 20,
+      "nll": 0.2965125,
+      "action": 0.8759298,
+      "route": 1.0
+    },
+    {
+      "epoch": 21,
+      "nll": 0.3010951,
+      "action": 0.8754823,
+      "route": 1.0
+    },
+    {
+      "epoch": 22,
+      "nll": 0.2966267,
+      "action": 0.876775,
+      "route": 1.0
+    },
+    {
+      "epoch": 23,
+      "nll": 0.2955834,
+      "action": 0.8772722,
+      "route": 1.0
+    },
+    {
+      "epoch": 24,
+      "nll": 0.2947585,
+      "action": 0.8774015,
+      "route": 1.0
+    },
+    {
+      "epoch": 25,
+      "nll": 0.2932693,
+      "action": 0.8791814,
+      "route": 1.0
+    },
+    {
+      "epoch": 26,
+      "nll": 0.2944277,
+      "action": 0.8780379,
+      "route": 0.9999901
+    },
+    {
+      "epoch": 27,
+      "nll": 0.2920845,
+      "action": 0.8786345,
+      "route": 1.0
+    },
+    {
+      "epoch": 28,
+      "nll": 0.2912013,
+      "action": 0.8793902,
+      "route": 1.0
+    },
+    {
+      "epoch": 29,
+      "nll": 0.2916301,
+      "action": 0.8797681,
+      "route": 1.0
+    },
+    {
+      "epoch": 30,
+      "nll": 0.2911753,
+      "action": 0.8789229,
+      "route": 0.9999901
+    }
+  ],
+  "weights_sha256": "9bffbdd1a32951637743931e946e2c233b551b7623eec59514646b0db8c16076",
+  "mode": "guided",
+  "drivers": [
+    "search"
+  ],
+  "builds": [
+    "standard",
+    "rush"
+  ],
+  "explicit_goal": true
+}

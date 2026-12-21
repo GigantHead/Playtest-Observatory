@@ -60,11 +60,14 @@ export const CONTROLLERS = {
   search: 'Trajectory search',
   neural: 'Neural · original',
   adapted: 'Neural · mixed training',
+  varied: 'Neural · varied profiles',
+  guided: 'Neural · explicit goals',
   reflex: 'Reactive steering',
   direct: 'Gate chaser',
   random: 'Random controls',
   idle: 'No input',
 };
+export const LEARNED = ['neural', 'adapted', 'varied', 'guided'];
 export const JOBS = {
   choice: 'Audience behavior',
   action: 'Timing margins',
@@ -171,10 +174,13 @@ function feedback(distance, velocity) {
 
 // Model-predictive control. Simulate three legal first actions, then use a
 // cheap stabilizing policy through a bounded horizon. No peeking at game outcomes.
+function lookahead(o, a) {
+  return Math.max(1, Math.min(o.dt, Math.round(SKILLS[a.skill].horizon * (0.55 + a.values[1] * 0.006))));
+}
 function search(o, a, seek) {
   const k = SKILLS[a.skill];
-  const [precision, planning, , tolerance] = a.values;
-  const horizon = Math.max(1, Math.min(o.dt, Math.round(k.horizon * (0.55 + planning * 0.006))));
+  const [precision, , , tolerance] = a.values;
+  const horizon = lookahead(o, a);
   const options = [];
   for (const first of [0, -1, 1]) {
     let y = o.y,
@@ -211,13 +217,13 @@ export function decide(s, level, a) {
   const k = SKILLS[a.skill],
     o = observe(s, level, a);
   let goal = 'center on gate ' + o.gate;
-  const net = ['neural', 'adapted'].includes(a.controller) ? predict(o, a.values, k, a.controller) : null;
-  let seek = net
-    ? o.possible && net.route >= 0.5
-    : ['search', 'reflex'].includes(a.controller) && objective(o, a);
+  const guided = a.controller === 'guided';
+  let horizon = guided ? lookahead(o, a) : 0;
+  let seek = (guided || ['search', 'reflex'].includes(a.controller)) && objective(o, a);
+  const net = LEARNED.includes(a.controller) ? predict(o, a.values, k, a.controller, seek, horizon) : null;
+  if (net && !guided) seek = o.possible && net.route >= 0.5;
   let move = 0,
-    options,
-    horizon = 0;
+    options;
   let focus = seek ? o.gemY : o.target;
   if (a.controller === 'idle') goal = 'no-input baseline';
   else if (a.controller === 'random') {
@@ -265,17 +271,29 @@ export function decide(s, level, a) {
     shipY: round(o.y),
     crystalVisible: o.possible,
     seeking: seek,
-    rationale: net
-      ? 'Local network selected ' +
+    rationale: guided
+      ? 'The profile rule chose ' +
+        (seek ? 'a crystal detour' : 'the gate') +
+        '. The network used this goal and a ' +
+        horizon +
+        '-tick planning horizon to choose ' +
         MOVE[intended + 1].toLowerCase() +
-        ' from three inputs. Trained on search decisions, with a separate route prediction.'
-      : a.controller === 'search' && options
-        ? 'Lowest projected route cost across three controls over ' +
-          horizon +
-          ' ticks. ' +
-          (seek ? 'Crystal detour accepted.' : 'Prefer the gate line.')
-        : CONTROLLERS[a.controller] + ' · ' + JOBS[a.job] + '.',
-    ...(net ? { modelScores: net.scores.map(round), crystalScore: round(net.route) } : {}),
+        '.'
+      : net
+        ? 'Local network selected ' +
+          MOVE[intended + 1].toLowerCase() +
+          ' from three inputs. Trained on search decisions, with a separate route prediction.'
+        : a.controller === 'search' && options
+          ? 'Lowest projected route cost across three controls over ' +
+            horizon +
+            ' ticks. ' +
+            (seek ? 'Crystal detour accepted.' : 'Prefer the gate line.')
+          : CONTROLLERS[a.controller] + ' · ' + JOBS[a.job] + '.',
+    ...(guided
+      ? { modelScores: net.scores.map(round), explicitGoal: true }
+      : net
+        ? { modelScores: net.scores.map(round), crystalScore: round(net.route) }
+        : {}),
     ...(options ? { alternatives: options } : {}),
   };
 }

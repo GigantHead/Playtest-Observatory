@@ -38,3 +38,9 @@ export function vector(o, values, k) {
     tolerance / 100,
   ].map(clip);
 }
+
+// Observable goal and planning assumptions shared with the reference policy.
+// These describe the task before any steering command or future outcome is known.
+export function goalInputs(o, seek, horizon) {
+  return [Number(seek), horizon / 80, Number(o.dt <= horizon)];
+}
