@@ -117,6 +117,42 @@ await sandbox(async (folder, b) => {
     assert.equal(await p.textContent('#browserState'), 'Recorded');
     const initial = await get('live?at=0');
     assert.equal(initial.frame.index, 0);
+    await hit('game-review');
+    await visible('#captureOptions');
+    assert(await p.isHidden('#captureShare'));
+    await p.selectOption('#metric0', '0');
+    await visible('#captureDraft');
+    const message = await p.inputValue('#captureDraft');
+    assert.doesNotMatch(message, /Garden|Courier|flowers|http|browser-v1/i);
+    assert.match(message, /E1 P1 0s Points/);
+    await p.fill('#captureReply', '{}');
+    await p.click('#captureValidate');
+    assert.match(await p.innerText('#replyMessage'), /Expected/);
+    const reply = {
+      run: message.match(/"run":"([^"]+)"/)[1],
+      verdict: 'watch',
+      evidence: ['E1'],
+      observation: 'E1 <b>example</b>',
+      next: 'Verify',
+    };
+    await p.fill('#captureReply', JSON.stringify(reply));
+    await p.click('#captureValidate');
+    await visible('#downloadOpinion');
+    assert.match(await p.innerText('#validatedReview'), /<b>example/);
+    const downloaded = p.waitForEvent('download');
+    await p.click('#downloadOpinion');
+    const opinion = JSON.parse(await readFile(await (await downloaded).path(), 'utf8'));
+    assert.deepEqual(opinion.review, reply);
+    assert.equal(opinion.recording, id);
+    await p.selectOption('#packetOther', '3');
+    assert.equal(await p.inputValue('#captureReply'), '');
+    assert.match(await p.inputValue('#captureDraft'), /Same seed/);
+    await p.setViewportSize({ width: 360, height: 780 });
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await p.setViewportSize({ width: 1366, height: 768 });
+    await p.locator('#captureLinks button').last().click();
+    await visible('[data-do="game-back"]');
+    await hit('game-back');
     await hit('game-next');
     await p.waitForFunction(() => document.querySelector('#gameSeek').value === '1');
     await hit('game-focus:0');

@@ -19,6 +19,8 @@ Click **Start live test**. Three navigation policies inspect the same three maps
 
 Open **Game log** for the decisions, status and events. **Results** reports totals and per-group means of numeric metrics. A terminal state may be a win or loss. Read the terminal reason. A pilot that finished early holds its last screenshot and contributes no further active samples. The CSV and run JSON omit image payloads. The full recording stays under the chosen local directory. **Recordings** lists previous sessions with the exact same game file hash, including replays. Opening an older recording leaves any ongoing run alone.
 
+**Review** prepares a manually shareable excerpt of a chosen interval. Pick the fields and read the preview first. Opening an evidence link selects the actual active capture even for pilots that finished early. [Review details and privacy](reviewers.md#review-a-connected-browser-game).
+
 ## What the game supplies
 
 Build a separate local HTML file with scripts, fonts and artwork embedded. Relative network resources and external services are unsupported. The driver appends `?test=1&seed=N`. In test mode disable wall-clock updates, initialize from the seed and expose these functions.

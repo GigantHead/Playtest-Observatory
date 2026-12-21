@@ -46,6 +46,14 @@ A valid response has exactly five fields. Copy the actual `run` and supplied eve
 
 The server rejects mismatched references, unknown IDs, duplicate citations, extra fields and oversized text. It also checks event references in the prose. Successful validation establishes a structural match. Review interpretations against the original event and repeat the test before acting.
 
+### Review a connected browser game
+
+On the [browser game wall](adapter.md), choose a capture or a specific pilot, then **Review**. No metric starts selected. Choose one or two pilots, a start step, a review question and one or two numeric fields. Select a public label for each field. For Garden Courier you can compare `steps` as **Actions** with `flowers` as **Rewards**. The start and end are observations, so other events between them remain unknown.
+
+Review the exact draft. It uses a fresh reference and neutral pilot numbers. It includes the selected values rounded to six significant digits, simulated times, terminal flags, any alert counts at the selected steps, and whether the seeds match when comparing two pilots. It leaves out game and pilot names, the original metric names, seed values, action text, images, raw state, alert messages and file locations. A number can itself be sensitive. Check that the label describes the actual metric and that sharing each item is permitted.
+
+The browser game workflow uses **Copy draft** or **Open Grok draft**. No automated provider request is available for these recordings. Keep the dialog open while reviewing. Paste the reply and choose **Check reply**. It must cite the excerpt’s own E-numbers, with an alert required for `investigate`. **Download review** saves the excerpt and opinion separately, with local step references and the full recording ID. Keep exports private. The application does not store the reply in game History. Changing the selection, opening an event or closing the dialog clears the current draft and reply.
+
 ## Enable one optional reviewer
 
 Use a separate launch option. Restart the server without `--review` to turn it off. The following are alternatives. Replace example model IDs with a supported model you have access to.

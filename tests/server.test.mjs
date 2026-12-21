@@ -8,6 +8,7 @@ import { Session } from '../web/engine/session.mjs';
 import { packet, checkReview, botLink, localReview } from '../web/engine/review.mjs';
 import { setupProvider, publicProvider, askProvider } from '../lib/providers.mjs';
 import { Library } from '../lib/library.mjs';
+import { browserPacket } from '../web/engine/browser-review.mjs';
 
 const example = (build = 'standard') =>
   new Session({ seconds: 16, build, question: 'internal question', audience: 'private notes' })
@@ -257,5 +258,72 @@ test('only the previewed recording may be reviewed, and concurrent requests are 
   } finally {
     release?.();
     await app.close();
+  }
+});
+
+test('browser drafts exclusively contain the approved numeric excerpt and fixed descriptions', () => {
+  const manifest = {
+    count: 2,
+    title: 'Hidden title',
+    id: crypto.randomUUID(),
+    question: 'Hidden briefing',
+  };
+  const history = [0, 1, 2, 3].map((t) => ({
+    lanes: [0, 1].map((i) => ({
+      step: i ? Math.min(t, 2) : t,
+      name: 'Hidden pilot',
+      id: i,
+      seed: 103,
+      ms: t * 100,
+      terminal: i && t >= 2,
+      metrics: { HiddenA: t + 10, HiddenB: 7, other: 987654 },
+      state: { phrase: 'Hidden state' },
+      alerts: t === 2 ? ['Hidden alert'] : [],
+      heldFrame: Boolean(i && t > 2),
+    })),
+  }));
+  const report = { manifest, history };
+  const opts = {
+    at: 3,
+    start: 0,
+    ids: [0, 1],
+    metrics: [
+      { key: 'HiddenA', label: 'score' },
+      { key: 'HiddenB', label: 'progress' },
+    ],
+    question: 'progress',
+  };
+  const p = browserPacket(report, opts);
+  assert.equal(p.ids.length, 4);
+  assert.equal(p.facts.at(-1).step, 2);
+  assert.deepEqual(p.findingIDs, ['E4']);
+  assert.match(p.draft, /P2 0.2s Points 12, Progress 7 ended alerts 1/);
+  assert.doesNotMatch(JSON.stringify(p), /Hidden|987654|103s/);
+  assert(!p.draft.includes(manifest.id));
+  assert.equal(new URL(botLink(p)).searchParams.get('text'), p.draft);
+  assert(p.draft.length <= 1000);
+  const reply = {
+    run: p.runID,
+    evidence: ['E4'],
+    verdict: 'investigate',
+    observation: 'Check E4',
+    next: 'Reproduce',
+  };
+  assert.deepEqual(checkReview(reply, p), reply);
+  assert.throws(() => checkReview(reply, browserPacket(report, opts)));
+  assert.throws(() => checkReview({ ...reply, evidence: ['E2'], observation: 'E2' }, p));
+  const one = browserPacket(report, { ...opts, ids: [0], start: 3 });
+  assert.equal(one.ids.length, 1);
+  for (const patch of [
+    { question: 'secret' },
+    { ids: [] },
+    { ids: [0, 0] },
+    { start: 3 },
+    { at: 4 },
+    { metrics: [] },
+    { metrics: [{ key: 'HiddenA', label: 'private' }] },
+    { metrics: [{ key: 'typo', label: 'score' }] },
+  ]) {
+    assert.throws(() => browserPacket(report, { ...opts, ...patch }));
   }
 });

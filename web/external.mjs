@@ -18,6 +18,7 @@ import {
 } from './ui.mjs';
 import { csv } from './engine/outputs.mjs';
 import { mean } from './engine/analysis.mjs';
+import { reviewBrowser } from './browser-review.mjs';
 
 let model = null,
   active = false,
@@ -117,7 +118,9 @@ function paint() {
       (recording ? btn('game-live', 'Return to live', 'back') : '') +
       controls(phase) +
       (model.frame
-        ? btn('game-results', 'Results', 'bars') + ib('game-export', 'Download run log', 'download')
+        ? btn('game-results', 'Results', 'bars') +
+          btn('game-review', 'Review', 'review') +
+          ib('game-export', 'Download run log', 'download')
         : '');
     $('#browserControls').dataset.key = controlKey;
   }
@@ -399,6 +402,16 @@ export async function act(cmd, arg, el, app, A) {
     return true;
   }
   if (!cmd.startsWith('game-')) return false;
+  if (cmd === 'game-review' && model?.frame) {
+    const run = model.manifest.id,
+      at = model.frame.index,
+      pilot = focus;
+    const report = await api(endpoint('live/report'));
+    if (!active || report.manifest?.id !== run || model?.manifest?.id !== run)
+      throw Error('The displayed game changed. Reopen the recording.');
+    reviewBrowser(report, at, pilot);
+    return true;
+  }
   if (['game-report', 'game-export', 'game-csv', 'game-results'].includes(cmd)) {
     const report = await api(endpoint('live/report'));
     if (cmd === 'game-report') openReport(report);
