@@ -1,18 +1,58 @@
 # Playtest Observatory
 
-An open-source lab for watching game-playing agents, replaying their decisions and testing design changes for a specific audience.
+Watch a team of bots play, rewind a failure and compare a design change for the players you want to reach. The local dashboard starts with nine pilots. Each row has a different goal. Each column shares a course and level of control skill.
 
-**Research edition · 21 December 2026.** Start with the [research brief](research/README.md) and [the six reproducible studies](research/study/README.md). The first implementation is in development.
+[Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
 
-![Two equally challenge-oriented groups have very different multiplayer preferences](research/study/audiences.svg)
+![Nine live flights with a shared timeline, activity log and measurements](docs/media/monitor.png)
 
-- [Design an audience-specific playtest](research/audience.md)
-- [Review current AI capabilities and limitations](research/frontier.md)
-- [Compare Grok Bot, model APIs and local policies](research/connections.md)
-- [Inspect methods, sensitivity checks and known limitations](research/study/README.md)
+## Run it
 
-The project treats mechanical outcomes, observations about behavior, model predictions and people's stated preferences as different kinds of evidence.
+Install a current [Node.js LTS](https://nodejs.org/) release, version 20 or later. Download and extract the [source ZIP](https://github.com/GigantHead/Playtest-Observatory/archive/refs/heads/main.zip) or clone the repository. On Windows, double-click **Launch.cmd**. On any supported system, run this in the project directory.
 
-## License
+```sh
+node server.mjs --open
+```
 
-Original software and documentation are available under [Apache 2.0](LICENSE). See [provenance](PROVENANCE.md) for research inputs and exclusions. Game builds and participant records stay outside this repository.
+The server prints a loopback address, normally [127.0.0.1:4173](http://127.0.0.1:4173). Press Ctrl+C in the terminal to stop it. Sky Relay, the included flight game, works with no package installation, login, network service or API key. Reduced-motion settings start the monitor paused.
+
+## Three things to try
+
+1. **Could that collision have been avoided?** Let the default run reach 20 seconds. Open **Full log**, search for `E1007` and choose **Try alternatives**. Replay the recorded flight and a legal correction side by side. The search reports the latest decision that could still change the outcome within a bounded window.
+2. **Who benefits from a faster game?** In **Compare**, choose the original course and Faster flight. Look at crystals, offers and skill levels. Search for disagreements for a practiced explorer. Send a selected course or an unranked comparison to **Player study**. A volunteer can play both versions with their names hidden. The answers stay local.
+3. **Can a specialist catch something a strong player misses?** In **New test**, choose the stuck retry fault and the Recovery assignment. Inspect the evidence for each violation. Use individual roles for a mixed team or ask an existing bot for a roster. Only the supported local control policies run in the game.
+
+![A missed gate beside a successful alternative with the same timing and seed](docs/media/controls.png)
+
+## Bring a second game
+
+The optional adapter drives independent browser contexts using the keyboard, pointer, an observation hook and a deterministic game clock. The repository includes a second original game with three route policies. Install the development dependencies and use an installed Chrome or Edge browser. If needed, `npx playwright install chromium` installs a separate browser.
+
+```sh
+npm ci
+npm run garden
+```
+
+Select **Start live test**. Check the [integration guide](docs/adapter.md) before connecting your own trusted standalone HTML game. Browser captures, controls and observations can be replayed from disk. The richer simulation experiments, alternative control search and volunteer study currently use Sky Relay. Native executables, arbitrary commercial games, networked games and general-purpose vision control are outside this prototype.
+
+![Nine independent browser sessions playing Garden Courier](docs/media/garden.png)
+
+## What the evidence means
+
+- [Six studies with published human data](research/study/README.md) explore preference differences, rating bias, difficulty, engagement, repeated answers and limitations of simulation.
+- [Our controller experiments](research/prototype.md) found that a network matching about 85% of intended controls could still predict the opposite effect of speeding up a game. Changing the stopping rule changed the conclusion again.
+- [Audience design](research/audience.md) separates what people want, what they can do, their experience with the task and what the test asks them to do. The software keeps performance, model opinions and volunteered answers separate. No bot produces a validated human fun score.
+- [The frontier review](research/frontier.md) compares available methods and research gaps. [Provider options](research/connections.md) cover subscription limits, developer APIs and local models.
+
+## Verify and extend
+
+```sh
+npm test
+npm run test:ui
+npm run test:bridge
+npm run replicate
+```
+
+The UI and browser tests require `npm ci` and a compatible browser. Core tests and simulation replication use only Node. For headless runs, exports and regression checks see [the command-line guide](docs/guide.md#headless-runs).
+
+Original software, demo games, synthetic weights and documentation are open under [Apache 2.0](LICENSE). See [provenance](PROVENANCE.md) for third-party sources. Recordings can contain unreleased work. Keep them outside version control and read the [privacy and security notes](SECURITY.md) before sharing any evidence.

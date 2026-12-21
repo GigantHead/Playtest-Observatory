@@ -1,0 +1,298 @@
+{
+  "blocks": 32,
+  "base": 52000,
+  "step": 100003,
+  "flights": 1152,
+  "collisions": 799,
+  "sequences": 1048179,
+  "byBuild": {
+    "standard": {
+      "0": {
+        "eligible": 96,
+        "solved": 96,
+        "kept": 92,
+        "single": 78,
+        "withinTenTicks": 13,
+        "p10": 0.317,
+        "median": 0.517,
+        "p90": 1.033
+      },
+      "1": {
+        "eligible": 40,
+        "solved": 40,
+        "kept": 38,
+        "single": 40,
+        "withinTenTicks": 10,
+        "p10": 0.3,
+        "median": 0.45,
+        "p90": 0.77
+      },
+      "2": {
+        "eligible": 2,
+        "solved": 1,
+        "kept": 1,
+        "single": 1,
+        "withinTenTicks": 0,
+        "p10": 0.867,
+        "median": 0.867,
+        "p90": 0.867
+      },
+      "all": {
+        "eligible": 138,
+        "solved": 137,
+        "kept": 131,
+        "single": 119,
+        "withinTenTicks": 23,
+        "p10": 0.3,
+        "median": 0.5,
+        "p90": 0.98
+      },
+      "mastery": {
+        "eligible": 43,
+        "solved": 43,
+        "kept": 43,
+        "single": 42,
+        "withinTenTicks": 11,
+        "p10": 0.3,
+        "median": 0.4,
+        "p90": 0.66
+      },
+      "explore": {
+        "eligible": 49,
+        "solved": 48,
+        "kept": 44,
+        "single": 40,
+        "withinTenTicks": 8,
+        "p10": 0.333,
+        "median": 0.6,
+        "p90": 1.167
+      },
+      "strategy": {
+        "eligible": 46,
+        "solved": 46,
+        "kept": 44,
+        "single": 37,
+        "withinTenTicks": 4,
+        "p10": 0.367,
+        "median": 0.6,
+        "p90": 1.017
+      }
+    },
+    "precise": {
+      "0": {
+        "eligible": 96,
+        "solved": 96,
+        "kept": 87,
+        "single": 51,
+        "withinTenTicks": 22,
+        "p10": 0.233,
+        "median": 0.517,
+        "p90": 1.167
+      },
+      "1": {
+        "eligible": 79,
+        "solved": 79,
+        "kept": 76,
+        "single": 47,
+        "withinTenTicks": 35,
+        "p10": 0.167,
+        "median": 0.367,
+        "p90": 0.973
+      },
+      "2": {
+        "eligible": 21,
+        "solved": 18,
+        "kept": 18,
+        "single": 18,
+        "withinTenTicks": 9,
+        "p10": 0.267,
+        "median": 0.367,
+        "p90": 0.933
+      },
+      "all": {
+        "eligible": 196,
+        "solved": 193,
+        "kept": 181,
+        "single": 116,
+        "withinTenTicks": 66,
+        "p10": 0.233,
+        "median": 0.433,
+        "p90": 1.1
+      },
+      "mastery": {
+        "eligible": 61,
+        "solved": 61,
+        "kept": 61,
+        "single": 40,
+        "withinTenTicks": 28,
+        "p10": 0.2,
+        "median": 0.367,
+        "p90": 0.7
+      },
+      "explore": {
+        "eligible": 71,
+        "solved": 69,
+        "kept": 61,
+        "single": 41,
+        "withinTenTicks": 18,
+        "p10": 0.233,
+        "median": 0.6,
+        "p90": 1.14
+      },
+      "strategy": {
+        "eligible": 64,
+        "solved": 63,
+        "kept": 59,
+        "single": 35,
+        "withinTenTicks": 20,
+        "p10": 0.233,
+        "median": 0.467,
+        "p90": 1.127
+      }
+    },
+    "rush": {
+      "0": {
+        "eligible": 95,
+        "solved": 95,
+        "kept": 78,
+        "single": 79,
+        "withinTenTicks": 16,
+        "p10": 0.333,
+        "median": 0.667,
+        "p90": 1.007
+      },
+      "1": {
+        "eligible": 54,
+        "solved": 54,
+        "kept": 43,
+        "single": 53,
+        "withinTenTicks": 6,
+        "p10": 0.343,
+        "median": 0.633,
+        "p90": 0.99
+      },
+      "2": {
+        "eligible": 28,
+        "solved": 26,
+        "kept": 20,
+        "single": 26,
+        "withinTenTicks": 1,
+        "p10": 0.7,
+        "median": 0.8,
+        "p90": 0.9
+      },
+      "all": {
+        "eligible": 177,
+        "solved": 175,
+        "kept": 141,
+        "single": 158,
+        "withinTenTicks": 23,
+        "p10": 0.333,
+        "median": 0.7,
+        "p90": 0.967
+      },
+      "mastery": {
+        "eligible": 38,
+        "solved": 38,
+        "kept": 38,
+        "single": 33,
+        "withinTenTicks": 9,
+        "p10": 0.323,
+        "median": 0.483,
+        "p90": 0.667
+      },
+      "explore": {
+        "eligible": 88,
+        "solved": 86,
+        "kept": 57,
+        "single": 79,
+        "withinTenTicks": 5,
+        "p10": 0.483,
+        "median": 0.833,
+        "p90": 1.033
+      },
+      "strategy": {
+        "eligible": 51,
+        "solved": 51,
+        "kept": 46,
+        "single": 46,
+        "withinTenTicks": 9,
+        "p10": 0.3,
+        "median": 0.567,
+        "p90": 0.9
+      }
+    },
+    "wall": {
+      "0": {
+        "eligible": 96,
+        "solved": 0,
+        "kept": 0,
+        "single": 0,
+        "withinTenTicks": 0,
+        "p10": null,
+        "median": null,
+        "p90": null
+      },
+      "1": {
+        "eligible": 96,
+        "solved": 0,
+        "kept": 0,
+        "single": 0,
+        "withinTenTicks": 0,
+        "p10": null,
+        "median": null,
+        "p90": null
+      },
+      "2": {
+        "eligible": 96,
+        "solved": 0,
+        "kept": 0,
+        "single": 0,
+        "withinTenTicks": 0,
+        "p10": null,
+        "median": null,
+        "p90": null
+      },
+      "all": {
+        "eligible": 288,
+        "solved": 0,
+        "kept": 0,
+        "single": 0,
+        "withinTenTicks": 0,
+        "p10": null,
+        "median": null,
+        "p90": null
+      },
+      "mastery": {
+        "eligible": 96,
+        "solved": 0,
+        "kept": 0,
+        "single": 0,
+        "withinTenTicks": 0,
+        "p10": null,
+        "median": null,
+        "p90": null
+      },
+      "explore": {
+        "eligible": 96,
+        "solved": 0,
+        "kept": 0,
+        "single": 0,
+        "withinTenTicks": 0,
+        "p10": null,
+        "median": null,
+        "p90": null
+      },
+      "strategy": {
+        "eligible": 96,
+        "solved": 0,
+        "kept": 0,
+        "single": 0,
+        "withinTenTicks": 0,
+        "p10": null,
+        "median": null,
+        "p90": null
+      }
+    }
+  }
+}

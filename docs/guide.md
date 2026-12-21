@@ -1,0 +1,111 @@
+# A first playtest
+
+[Home](../README.md) · [Connect a game](adapter.md) · [Bot handoff](reviewers.md) · [Study design](../research/audience.md)
+
+## Start with an audience
+
+Open **New test**. Name the people whose experience should guide this decision. A useful question is, “For players who enjoy practicing a difficult maneuver, does shortening the retry delay make the route worth trying again?” Identify a contrasting group that may react differently. Avoid using familiarity with a franchise as an eligibility test.
+
+The default is three groups of three on Sky Relay. A column shares a course seed and simulated ability across audiences. The presentation can differ without changing game physics. Select matching landscapes under **Route and presentation** for identical backgrounds. Mixed skill repeats newcomer, practiced, expert. The starting seed is 127, and the next two columns add 3,959 and 7,918. Each additional seed block adds 100,003. A template is a hypothesis you can edit.
+
+| Setting | Behavior represented | What it leaves open |
+| --- | --- | --- |
+| Precision challenge | Higher cost for gate error, reduced willingness to detour | How much pressure a person enjoys |
+| Planning depth | Longer planning lookahead within skill limits and more caution around exit risk | General intelligence or strategic expertise |
+| Discovery | Incentive to seek optional crystals | Curiosity about story or hidden worlds |
+| Retry tolerance | Willingness to seek a reward again after an error | Whether a person would quit |
+| Story and social play | Recorded design preferences only | All narrative and social experience |
+
+Newcomer, practiced and expert settings change input intervals, observation noise, motor slip probability and planning limits. They are artificial settings. These pilots have no physical input device and no demographic identity. A pilot labeled experienced can prefer a relaxing game.
+
+**Assignment** specifies what to test. Audience behavior allows the policy to weigh its normal goals. Timing margins targets gates. Optional routes favors detours. First encounter forces newcomer control settings, without simulating understanding of a tutorial. Boundary, reversal and recovery probes deliberately stress game states. The recovery specialist steers into danger on the first approach to every third gate starting with the first. Do not interpret specialist results as predictions of normal customer play.
+
+### Choose the kind of pilot
+
+| Controller | Action selection |
+| --- | --- |
+| Trajectory search | Tries three legal first inputs and simulates bounded futures using a simpler steering rule |
+| Neural · original | Imitates search on the original course from a bounded observation vector |
+| Neural · mixed training | Learns on four variants, including corrections on states visited by the first network |
+| Reactive steering | Steers toward the current target without evaluating future paths |
+| Gate chaser | Follows the sensed opening, ignoring preferences |
+| Random controls | Draws deterministic pseudorandom actions |
+| No input | Always coasts |
+
+The two networks support Audience behavior and First encounter. Training covered the three default audiences. Treat a custom setting as extrapolation. Synthetic abilities, the numeric preference scales and their effects on policies have not been validated against people.
+
+Use **Individual pilot roles and Grok Bot setup** to give each screen a distinct name, local controller and assignment. **Try a specialist team** fills in an editable roster. Assigning different jobs changes the question. The comparison will keep those roles fixed within each A/B pair and suppress the cross-audience interaction. Use balanced groups and one shared assignment for a cleaner comparison.
+
+## Watch, inspect and replay
+
+1. Choose **Start test**. Sky Relay advances at 30 simulated ticks per second, independent of playback speed. Each gate is worth 100 points, each optional crystal 35. A normal retry costs 36 ticks. A missed crystal can be collected on a later approach, at most once per gate.
+2. Open any screen. The latest decision shows a chosen action, estimated target and a short policy explanation. **Inspect input** shows projected costs where available, the intended input and the applied command. A slip can change the command. A neural score is a distribution over learned controls.
+3. Choose **Full log** to filter by pilot, event type or text. The compact activity feed shows a moving selection. The full log starts with the newest 100 matches, with more available. **At event** and **2s before** reconstruct an earlier state from the recorded inputs. Use **Return to run** to resume the original session. Leaving Monitor pauses Sky Relay. A separate connected browser run continues until it ends or you stop it.
+4. For a collision, **Try alternatives** checks the last decision, then the last two and so on through seven. Its two views show the last pre-contact states, with signed clearances calculated at contact. Use the slider, slow playback and **Save trace**. A trace references the run, so retain its replay JSON too. See [assumptions and verification](../research/prototype.md#could-a-different-input-have-saved-this-flight).
+5. **Results** shows the outcomes for each audience, a gate map, per-pilot values, rule checks and supporting event IDs. Click a gate or a pilot to inspect it. The seeded fault variants demonstrate score, geometry and recovery checks. An ordinary crash is a game event. A finding represents a contradiction with one of the implemented rules.
+
+Space toggles playback when focus is outside an input or button. Left and right seek by one second. L opens the log. Escape closes the dialog or exits a focused pilot. Keyboard commands apply to the simulation monitor.
+
+### Read the numbers
+
+- **Gate success** counts clears divided by all contacts, including repeated attempts. **Completion** counts pilots who cleared the full course. The denominator includes pilots whose simulations timed out.
+- **Crystals** count distinct rewards taken. **Offers** count distinct reward positions crossed. A first-approach pickup occurs before a collision on that gate. A retry can add a pickup without adding another offer.
+- **Closest** is the minimum margin on successful clears. The crash log includes negative margins. A recovered gate is a distinct gate cleared after at least one crash. Lost time counts elapsed ticks with controls locked.
+- First clear and finish times are conditional on reaching those events. Counts expose who failed to reach them. Means across unlike pilots describe the current team. Do not read them as an estimate of a human population.
+- Rule findings are deduplicated per pilot and rule. Discovery depends on reaching the trigger. A successful run cannot rule out other bugs.
+
+**History** contains completed runs and manually saved snapshots. A saved file includes observations, decisions, event IDs, state and settings. On import the app replays the controls and checks regenerated policy evidence as a separate integrity test. This release expects the current simulator and exact event format. Keep the source revision with important recordings. Integrity checks can detect inconsistency but cannot prove authorship. Reopening or seeking preserves the full recording for exports. Download JSON for replay, CSV for analysis or Markdown for a short report.
+
+## Compare versions
+
+Use **Compare** to change one course property at a time. Choose A and B and 4 to 256 seed blocks. Set both versions equal for a sham test. Every estimated change should then be zero. The computation runs in a browser worker. Leaving this page cancels work in progress. Export completed results before closing the page.
+
+The plot shows B minus A within each audience. It uses 1,000 paired bootstrap resamples of whole seed blocks, preserving each panel. The interval summarizes resampling uncertainty in the mean effect conditional on these settings. It says nothing about the number of people represented. The skill table keeps the exposure denominator visible. An interaction subtracts the contrast group's change from the primary group's change. A screen is a path, a block is a resampling unit and neither is a person.
+
+**Find a case for a player** replays a short task on separate courses with one declared skill level, one profile and all three planning or learned policies. It reserves one unranked comparison. It then searches 24 other courses for conflicting predictions. These are matched A/B changes in behavior. The task always uses six gates, 25 seconds and audience behavior, even if the original comparison used different settings. No planted faults enter this feature.
+
+![Two cases available for a voluntary comparison](media/cases.png)
+
+## Ask a person only what they can tell you
+
+Choose **Player study** or transfer one of the cases from Compare. This is a local, in-person study tool for Sky Relay. It does not run a remote survey.
+
+1. Fix the intended audience, a version pair and, optionally, a forecast. Hand over the controls after clicking **Hand to player**. During play the version labels and prediction are hidden. Distinct mechanics can reveal which version is which.
+2. The participant chooses a play style and familiarity, may adjust the six preferences and can decline collection. The order starts randomly and balances within version pair, play style, skill and selection method. Playing the same route twice can teach it. The order is recorded.
+3. The participant uses W/S, up/down or touch controls. The two flights each last at most 25 seconds of simulated time or six gates. After each, enjoyment and challenge are optional. At the end, choose the first or second flight, both equally appealing, neither, unsure or skip. The saved A/B assignment accounts for the actual order.
+4. Only **Save response** stores this answer. **Leave** discards it before saving. A returning person can reuse their previous random code in the same tab. A code is a linkage aid, with no identity verification. A code and time identify a response for removal. Keep exports private.
+5. Compare responses only within the same play preferences, ability, version pair and selection conditions. **Check pilots** replays matching simulated pilots and compares their predicted change in behavior with the observed change. Absolute errors are averaged within code and then across codes. **Check repeats and uncertainty** exposes repeated patterns, first decisive answers and the assumptions behind the displayed [Wilson interval](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm).
+
+These are short original questions, without psychometric validation. The response table shows directions of paired enjoyment differences separately from replay choices, challenge fit and forecast accuracy. Forecasts count only for the designated play style, any targeted skill and decisive choices. They refer to the named style, so sliders may differ from the starting template. Treat the first volunteer's results as evidence for that person. Repeated flights cannot establish how a community will react. The [audience research](../research/audience.md) describes how to test transfer to new people and new content.
+
+## Headless runs
+
+From the repository root, use any of the following.
+
+```sh
+node tools/run.mjs --help
+node tools/run.mjs --seed 127 --collision E1007
+node tools/run.mjs --profiles explore,mastery --count 6 --controller adapted --compare rush --blocks 64
+node tools/run.mjs --job retry --build stall --fail-on-finding
+node tools/run.mjs --config path/to/settings.json --out path/to/local-results
+node tools/run.mjs --replay path/to/run.json
+```
+
+Each command writes to a fresh folder under `artifacts/runs` or the chosen output directory. It prints the directory and counts as JSON. The output includes a validated recording, its reusable settings, pilot and event tables, and a report. A paired comparison adds two outputs, and a collision adds a branch trace. The single recording and the comparison share a reference setting. Do not add their counts as independent evidence. Use `--fail-on-finding` for exit code 2 when a rule fails on either side, including the deliberately failing example above. Invalid input returns 1. Replay uses the supplied file and does not accept new controller settings.
+
+The [configuration defaults and validation](../web/engine/session.mjs) define supported settings. Omitted settings receive defaults. A hand-authored settings file can be as small as the following.
+
+```json
+{
+  "question": "Will practiced explorers reach more crystals with shorter recovery?",
+  "audience": "People who seek optional routes and have played a flight game before.",
+  "profiles": ["explore", "mastery"],
+  "skill": "1",
+  "count": 6,
+  "controller": "search",
+  "seed": 127,
+  "build": "standard"
+}
+```
+
+For original human data read the [data handling notes](../SECURITY.md). For other games follow the [adapter guide](adapter.md).

@@ -1,0 +1,225 @@
+import { createServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { join, resolve, extname } from 'node:path';
+import { homedir } from 'node:os';
+import { parseArgs } from 'node:util';
+import { spawn } from 'node:child_process';
+import { askProvider, publicProvider, setupProvider } from './lib/providers.mjs';
+import { Library } from './lib/library.mjs';
+import { packet } from './web/engine/review.mjs';
+
+const root = fileURLToPath(new URL('./web/', import.meta.url));
+const types = {
+  '.html': 'text/html',
+  '.css': 'text/css',
+  '.mjs': 'text/javascript',
+  '.svg': 'image/svg+xml',
+};
+const local = '127.0.0.1';
+const limit = 24 * 1024 * 1024;
+
+async function payload(req) {
+  if (req.headers['content-type'] !== 'application/json') throw Error('Expected JSON.');
+  let length = 0;
+  const data = [];
+  for await (const chunk of req) {
+    length += chunk.length;
+    if (length > limit) throw Error('Request too large.');
+    data.push(chunk);
+  }
+  return JSON.parse(Buffer.concat(data).toString('utf8'));
+}
+
+export async function serve({
+  port = 0,
+  dir = join(homedir(), '.playtest-observatory', 'records'),
+  provider = null,
+  bridge = null,
+  transport,
+} = {}) {
+  const library = await new Library(dir).init();
+  const token = randomUUID();
+  let origin,
+    busy = false;
+  const server = createServer(async (req, res) => {
+    const send = (code, mime, data) => {
+      res.writeHead(code, { 'content-type': mime + '; charset=utf-8' });
+      res.end(data);
+    };
+    const json = (x, code = 200) => send(code, 'application/json', JSON.stringify(x));
+    const fail = (code, error) => json({ error }, code);
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+    );
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+    if (
+      'http://' + req.headers.host !== origin ||
+      (req.headers.origin && req.headers.origin !== origin) ||
+      (req.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(req.headers['sec-fetch-site']))
+    )
+      return fail(403, 'Local requests only.');
+    try {
+      const path = new URL(req.url, origin).pathname;
+      if (req.method === 'GET') {
+        if (path === '/api/info')
+          return json({ token, provider: publicProvider(provider), game: bridge?.info() ?? null });
+        if (['/api/play', '/api/rating', '/api/review'].includes(path))
+          return json(await library.list(path.slice(5)));
+        if (path.startsWith('/api/play/')) return json(await library.get(path.slice(10)));
+        if (bridge?.recordings && path === '/api/live/history') return json(await bridge.recordings());
+        if (bridge && (path === '/api/live' || path === '/api/live/report')) {
+          const q = new URL(req.url, origin).searchParams;
+          if (q.has('recording') && !bridge.recording) return fail(404, 'Unavailable recording.');
+          const source = q.has('recording') ? await bridge.recording(q.get('recording')) : bridge;
+          if (path === '/api/live/report') return json(source.report());
+          const index = q.has('at') ? Number(q.get('at')) : null;
+          if (index == null && q.has('since')) {
+            const last = await source.view();
+            if (last.latest === Number(q.get('since')) && last.manifest?.id === q.get('run'))
+              return json({ ...last, frame: undefined });
+            return json(last);
+          }
+          return json(await source.view(index));
+        }
+        const file = path === '/' ? 'index.html' : path.slice(1);
+        if (!/^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:html|css|mjs|svg)$/.test(file))
+          return fail(404, 'File unavailable.');
+        return send(200, types[extname(file)], await readFile(join(root, file)));
+      }
+      if (req.method !== 'POST') return fail(405, 'Method unavailable.');
+      if (req.headers.origin !== origin || req.headers['x-observatory'] !== token)
+        return fail(403, 'This tab is out of date. Reload.');
+      const body = await payload(req);
+      if (['/api/play', '/api/rating', '/api/review'].includes(path))
+        return json(await library.put(path.slice(5), body), 201);
+      if (path === '/api/remove') {
+        await library.remove(body.kind, body.file);
+        return json({ removed: true });
+      }
+      if (bridge && path === '/api/live') return json(await bridge.control(body));
+      if (path === '/api/ask') {
+        if (!provider) return fail(403, 'Provider disabled at launch.');
+        if (busy) return fail(429, 'A review is in progress.');
+        busy = true;
+        try {
+          const p = packet(await library.get(body.file));
+          if (p.draft !== body.approved || p.ids.length === 0)
+            return fail(400, 'Preview the exact packet first.');
+          const reply = await askProvider(provider, p, transport);
+          return json(reply);
+        } finally {
+          busy = false;
+        }
+      }
+      return fail(404, 'Unknown action.');
+    } catch (e) {
+      if (e.code === 'ENOENT') return fail(404, 'No such local item.');
+      if (e.code === 'ENOSPC') return fail(507, 'Local storage is full. Export the run instead.');
+      const safe =
+        /^(Expected |Invalid |Missing |Provider |Review |Choose |This |Use |Incomplete |Statement |Request )/.test(
+          e.message
+        );
+      return fail(400, safe ? e.message.slice(0, 160) : 'Could not process this request.');
+    }
+  });
+  server.requestTimeout = 90000;
+  await new Promise((done, reject) => {
+    server.once('error', reject);
+    server.listen(port, local, () => {
+      server.off('error', reject);
+      done();
+    });
+  });
+  origin = 'http://' + local + ':' + server.address().port;
+  return {
+    server,
+    origin,
+    close: async () => {
+      await bridge?.close();
+      server.closeIdleConnections();
+      return new Promise((done) => server.close(done));
+    },
+  };
+}
+
+function launch(url) {
+  const [cmd, args] =
+    process.platform === 'win32'
+      ? ['rundll32.exe', ['url.dll,FileProtocolHandler', url]]
+      : process.platform === 'darwin'
+        ? ['open', [url]]
+        : ['xdg-open', [url]];
+  const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: true });
+  child.on('error', () => console.log('Open the printed address to connect.'));
+  child.unref();
+}
+
+async function main() {
+  const { values: v } = parseArgs({
+    options: {
+      port: { type: 'string' },
+      dir: { type: 'string' },
+      open: { type: 'boolean' },
+      review: { type: 'string' },
+      model: { type: 'string' },
+      game: { type: 'string' },
+      pilot: { type: 'string' },
+      count: { type: 'string' },
+      seed: { type: 'string' },
+      runs: { type: 'string' },
+      archive: { type: 'string' },
+      help: { type: 'boolean' },
+    },
+  });
+  if (v.help) {
+    console.log(
+      'node server.mjs [--open] [--port 4173] [--dir path] [--review ollama|grok|openai --model id]\n' +
+        'Optional browser test: --game path-to-html --pilot path-to-module [--count 9] [--seed 127]'
+    );
+    return;
+  }
+  const provider = setupProvider(v.review, v.model);
+  const port = Number(v.port ?? 4173);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw Error('Invalid port.');
+  if (Boolean(v.game) !== Boolean(v.pilot)) throw Error('Provide both --game and --pilot.');
+  if (v.game && v.archive) throw Error('Choose either a new run or a saved archive.');
+  const bridge = v.game
+    ? await (await import('./lib/bridge.mjs')).openGame(v)
+    : v.archive
+      ? await (await import('./lib/bridge.mjs')).archivedGame(v.archive)
+      : null;
+  const options = { provider, bridge, dir: v.dir ? resolve(v.dir) : undefined, port };
+  let app;
+  try {
+    app = await serve(options);
+  } catch (e) {
+    if (e.code !== 'EADDRINUSE' || v.port) throw e;
+    app = await serve({ ...options, port: 0 });
+  }
+  console.log('Playtest Observatory  ' + app.origin);
+  console.log(
+    provider
+      ? 'Optional ' + provider.provider + ' reviews enabled.'
+      : 'Local only. External reviews are off.'
+  );
+  console.log('Press Ctrl+C to stop.');
+  if (v.open) launch(app.origin);
+  for (const sig of ['SIGINT', 'SIGTERM'])
+    process.once(sig, async () => {
+      await app.close();
+      process.exit(0);
+    });
+}
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  main().catch((e) => {
+    console.error(e.message);
+    process.exit(1);
+  });
+}

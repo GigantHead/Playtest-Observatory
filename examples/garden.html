@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Garden Courier</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0c1e23;
+      color: #daf8c2;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      font: 16px system-ui;
+    }
+    canvas {
+      width: min(100vw, 177.7778vh);
+      height: auto;
+      display: block;
+      image-rendering: pixelated;
+    }
+  </style>
+  <canvas
+    width="768"
+    height="432"
+    tabindex="0"
+    aria-label="Garden Courier. Collect three flowers, then go to the red mailbox. Use arrows to move and R to restart."
+  ></canvas>
+  <script>
+    const params = new URLSearchParams(location.search),
+      test = params.get('test') === '1';
+    const seed = test ? Number(params.get('seed')) || 1 : 1;
+    const canvas = document.querySelector('canvas'),
+      c = canvas.getContext('2d');
+    const width = 15,
+      height = 7,
+      size = 46,
+      start = width * 3 + 1,
+      exit = width * 3 + 13;
+    const terrain = [
+      '...............',
+      '..###...###....',
+      '....#...#...##.',
+      '..#...#...#....',
+      '..#...###...##.',
+      '..###.....#....',
+      '...............',
+    ].join('');
+    let state;
+    window.__PLAYTEST_EVENTS__ = [];
+    function announce(type) {
+      window.__PLAYTEST_EVENTS__.push({ type, turn: state.turn, cell: state.cell });
+    }
+    function reset() {
+      const plants = [0, 14, 30, 44, 60, 74, 90, 104, 49, 7, 97, 56];
+      const flowers = [0, 1, 2].map((_, i) => plants[(seed * 5 + i * 5) % plants.length]);
+      state = {
+        terrain,
+        width,
+        height,
+        seed,
+        cell: start,
+        exit,
+        flowers,
+        phase: 'play',
+        turn: 0,
+        elapsed: 0,
+        bumps: 0,
+      };
+      announce('ready');
+    }
+    function draw() {
+      const fill = (x, y, w, h, k) => {
+        c.fillStyle = k;
+        c.fillRect(x, y, w, h);
+      };
+      const circle = (x, y, r, k) => {
+        c.fillStyle = k;
+        c.beginPath();
+        c.arc(x, y, r, 0, 2 * Math.PI);
+        c.fill();
+      };
+      const text = (s, x, y, k, sz = 15) => {
+        c.fillStyle = k;
+        c.font = 'bold ' + sz + 'px monospace';
+        c.fillText(s, x, y);
+      };
+      const palette = [
+        ['#3a8057', '#347951', '#164d42'],
+        ['#306579', '#296075', '#203956'],
+        ['#6b5f86', '#645983', '#403254'],
+      ][seed % 3];
+      fill(0, 0, 768, 432, '#112932');
+      text('GARDEN COURIER', 40, 35, '#fcf3c7', 23);
+      text('FLOWERS ' + (3 - state.flowers.length) + '/3   STEPS ' + state.turn, 502, 34, '#a5efbc', 16);
+      for (let i = 0; i < width * height; i++) {
+        const x = 39 + (i % width) * size,
+          y = 55 + Math.floor(i / width) * size;
+        fill(x, y, size, size, palette[i % 2]);
+        if (terrain[i] === '#') {
+          fill(x + 2, y + 2, 42, 42, palette[2]);
+          for (const [dx, dy] of [
+            [14, 19],
+            [32, 18],
+            [23, 10],
+            [22, 28],
+          ]) {
+            circle(x + dx, y + dy, 11, '#1a4940');
+            circle(x + dx, y + dy - 4, 9, '#438f65');
+            circle(x + dx + 1, y + dy - 7, 6, '#71b46b');
+          }
+        } else {
+          for (let j = 1; j <= 4; j++)
+            fill(x + 6 + ((i * 17 + j * 23) % 35), y + 6 + ((i * 23 + j * 17) % 32), 3, 2, '#d8efa546');
+        }
+        if (state.flowers.includes(i)) {
+          fill(x + 21, y + 20, 4, 18, '#28513e');
+          for (const [dx, dy] of [
+            [0, 7],
+            [0, -7],
+            [-7, 0],
+            [7, 0],
+          ])
+            circle(x + 23 + dx, y + 20 + dy, 7, '#ffb6b8');
+          circle(x + 23, y + 20, 6, '#ffcc5c');
+        }
+        if (i === exit) {
+          fill(x + 20, y + 21, 6, 19, '#69334a');
+          fill(x + 10, y + 12, 27, 18, '#f36758');
+          fill(x + 32, y + 5, 4, 17, '#ffd486');
+          fill(x + 26, y + 4, 10, 6, '#fff2b0');
+          fill(x + 13, y + 18, 12, 3, '#612b3d');
+        }
+        if (i === state.cell) {
+          circle(x + 23, y + 31, 13, '#163545');
+          circle(x + 23, y + 24, 13, '#ffffdf');
+          fill(x + 11, y + 7, 24, 10, '#ed9b43');
+          fill(x + 7, y + 13, 32, 5, '#ffe17e');
+          fill(x + 17, y + 23, 3, 5, '#172539');
+          fill(x + 26, y + 23, 3, 5, '#172539');
+          fill(x + 12, y + 33, 22, 5, '#f67c6e');
+        }
+      }
+      text(
+        state.phase === 'won'
+          ? 'DELIVERY COMPLETE  ·  R to start again'
+          : 'Arrow keys to move  ·  Collect flowers, then reach the mailbox  ·  R to reset',
+        39,
+        410,
+        '#c6e2d6',
+        15
+      );
+    }
+    const moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -width, ArrowDown: width };
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'KeyR') {
+        reset();
+        draw();
+        return;
+      }
+      if (!(e.key in moves) || state.phase !== 'play') return;
+      e.preventDefault();
+      state.turn++;
+      const next = state.cell + moves[e.key];
+      const d = Math.abs((next % width) - (state.cell % width));
+      if (terrain[next] !== '.' || d > 1) {
+        state.bumps++;
+        announce('blocked');
+      } else {
+        state.cell = next;
+        if (state.flowers.includes(next)) {
+          state.flowers = state.flowers.filter((x) => x !== next);
+          announce('picked');
+        }
+        if (!state.flowers.length && next === exit) {
+          state.phase = 'won';
+          announce('delivery');
+        }
+      }
+      draw();
+    });
+    if (test) {
+      window.render_game_to_text = () => JSON.stringify(state);
+      window.advanceTime = (ms) => {
+        state.elapsed += ms;
+        draw();
+      };
+    }
+    reset();
+    draw();
+    canvas.focus();
+  </script>
+</html>

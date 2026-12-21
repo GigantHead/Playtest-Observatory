@@ -1,0 +1,5 @@
+artifacts/
+node_modules/
+web/engine/weights.mjs
+web/engine/adapted.mjs
+web/favicon.svg

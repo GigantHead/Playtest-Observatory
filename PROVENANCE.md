@@ -11,3 +11,11 @@ The [study notes](research/study/README.md#attribution-and-integrity) credit the
 ## Project boundary
 
 A user's games, profiles, recordings, chat history, access tokens, trained models and feedback files remain separate. Connecting an external service or a local model does not transfer its license or grant permission to redistribute its inputs. Only share material you have the right to publish.
+
+## Runtime and demonstrations
+
+The application, Sky Relay, Garden Courier, pixel landscapes, icons, local control policies and screenshots of these included games were created for this project with AI assistance. The source uses Canvas drawing, SVG and system fonts. No third-party game artwork, font files or branded character assets are bundled. The two included parameter modules are original outputs of the [synthetic training recipe](research/prototype.md). They are distributed under the project license. No external language-model weights, credentials, user recordings or personal bot instructions are included.
+
+The dashboard and simulation use the host's Node.js runtime and a browser. The optional development environment uses [Playwright](https://github.com/microsoft/playwright/blob/main/LICENSE) under Apache 2.0 and [Prettier](https://github.com/prettier/prettier/blob/main/LICENSE) under MIT, with exact package versions and integrity fields in the lockfile. They are installed separately. Browsers, Node.js, provider accounts and their respective terms remain separate from this project.
+
+The additional study of direct platformer comparisons uses the public preference tables accompanying [Karpouzis, Yannakakis, Shaker and Asteriadis (2015)](https://yannakakis.net/wp-content/uploads/2015/11/ACII2015final.pdf), available from the [Platformer Experience Dataset](https://ped.institutedigitalgames.com/download/). The project contributes new aggregate consistency checks and held-out calculations. No source records, questionnaires, videos or participant codes are redistributed.

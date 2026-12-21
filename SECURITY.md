@@ -1,0 +1,28 @@
+# Local operation and data handling
+
+Playtest Observatory is a prototype for a single operator on a trusted computer. The server binds to IPv4 loopback, checks the Host and Origin, and requires a per-process request token for writes. It does not authenticate individual users or encrypt stored files. Other local users, programs, extensions or tabs with access to the service or files may see records or cause a configured review request. Do not expose it through a public tunnel, reverse proxy, shared host or untrusted network. Shut it down with Ctrl+C when finished.
+
+## Know what runs
+
+- Sky Relay uses the local browser and Node server. The dashboard loads no third-party scripts or analytics. Provider review is off by default. The external app handoff only runs if you open a draft. **Reading a review, starting a simulation and saving a game do not trigger a provider request.**
+- A browser pilot module is trusted local code. It can access the process environment, disk and network. Inspect any imported code before launch. Keep credentials out of that process. Offline browser contexts and request filters are useful for testing. They are insufficient for executing untrusted games or modules.
+- Local model software can forward requests elsewhere. Verify its configuration and model source before use. Follow the [reviewer guide](docs/reviewers.md) for provider boundaries. A URL passed to a desktop app can appear in OS logs. Do not put private notes, paths, tokens or participant data in a draft.
+- Treat saved archives and reviews as data from their authors. Input replay and event checks cannot establish authorship, intent or truth. Never run code or commands suggested in a review automatically.
+
+## Know what is stored
+
+| Material | Default location | How to remove |
+| --- | --- | --- |
+| Sky Relay automated recordings, metadata and reviewer opinions | `~/.playtest-observatory/records` or `--dir` | Remove the recording in History. This also removes its associated opinions. |
+| Voluntary responses | Same root, separate `rating-*.json` files | Use Player study, then **Inspect or erase individual responses**. Check code and time. |
+| Browser sessions | `~/.playtest-observatory/game-runs` or `--runs` | With the server stopped, remove only the specific run directories you intend to discard. |
+| CLI runs and replication outputs | `artifacts/` or the specified output root | Manage these separately from dashboard History. |
+| Exported copies | Browser downloads or your selected destination | Remove each separately, including backups and shared copies. |
+
+The tilde means the operator's home directory. Keep evidence on an access-controlled local disk that does not synchronize to shared storage. Set `--dir` and `--runs` explicitly if necessary. Data remains until removed. Recording files can include proprietary art, user-authored labels, full reported game state, inputs, images and any data a game emits. Limit hook output to the test's needs. A terminal state or exception may still expose sensitive information.
+
+The built-in volunteer flow stores a random code, timestamp, preferences, familiarity, play order, course settings, forecast, outcomes and optional responses after Save. A transferred case includes the selection and its simulated outcomes. No participant video, audio, typed names or per-key tape are required. A linkage code can become identifying when combined with other records. Ask for informed participation, allow withdrawal and define a retention plan. The sample form is for voluntary local testing. Check requirements for your participants and jurisdiction before conducting a study.
+
+## Report a problem
+
+For a security issue use [GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) if the repository offers it. Otherwise request a private contact in an issue without disclosing sensitive details. Never attach account secrets or raw player records to a public issue. For ordinary correctness bugs, a seed and minimal example with the included games is preferable.

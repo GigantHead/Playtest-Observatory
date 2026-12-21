@@ -1,0 +1,206 @@
+// Simulated browser inputs only. Every check uses an isolated temporary data directory.
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { sandbox, withPage } from './browser.mjs';
+import { localReview } from '../web/engine/review.mjs';
+import { playback } from '../web/engine/session.mjs';
+
+await sandbox(async (dir, b) => {
+  await withPage(join(dir, 'runs'), b, {}, async ({ p, hit, visible, fit, get }) => {
+    await visible('#runState');
+    const status = () => p.textContent('#runState');
+    assert.equal(await status(), 'Paused');
+    assert.equal(await p.locator('.wall canvas').count(), 9);
+    await fit();
+    await hit('toggle');
+    await p.waitForFunction(() => Number(document.querySelector('#seek').value) > 5);
+    await hit('toggle');
+    assert.equal(await status(), 'Paused');
+    await hit('focus:3');
+    await visible('#rationale');
+    await hit('next');
+    await hit('latest');
+    await visible('[data-do="back-log"]');
+    await hit('back-log');
+    await p.selectOption('#logKind', 'decision');
+    await p.fill('#logSearch', 'E');
+    await visible('#events button');
+    await p.locator('#events button').first().click();
+    await p.locator('[data-do^="before:"]').click();
+    await visible('[data-do="return"]');
+    assert.equal(await status(), 'Replay');
+    await hit('return');
+    assert.equal(await status(), 'Paused');
+    await hit('unfocus');
+    await hit('design');
+    await p.selectOption('#build', 'double');
+    await p.fill('#seconds', '12');
+    await p.fill('#question', 'Unpublished draft');
+    await p.fill('#audience', 'My internal goal');
+    await p.locator('#rosterDetails summary').first().click();
+    await p.check('#assign');
+    await p.click('#specialists');
+    await p.locator('#rosterEditor summary').click();
+    await p.click('#copyTeam');
+    const team = JSON.parse(await p.inputValue('#suggestion'));
+    assert.equal(team.length, 9);
+    assert.equal(team[0].job, 'retry');
+    assert.doesNotMatch(await p.inputValue('#teamDraft'), /Unpublished|internal/);
+    team[1].name = 'Seeker';
+    await p.fill('#suggestion', JSON.stringify(team));
+    await p.click('#acceptTeam');
+    await hit('start-design');
+    await visible('[data-do="focus:1"]');
+    await p.selectOption('#speed', '8');
+    await p.waitForFunction(() => document.querySelector('#runState')?.textContent === 'Complete');
+    await hit('export');
+    const download = p.waitForEvent('download');
+    await hit('save-json');
+    const dest = await download;
+    const bytes = await readFile(await dest.path());
+    const run = JSON.parse(bytes);
+    assert(playback(run).verify(true));
+    assert.equal(run.pilots[1].name, 'Seeker');
+    assert.equal(run.pilots[2].controller, 'adapted');
+    assert(run.events.some((e) => e.type === 'finding'));
+    if (await p.locator('#popup').isVisible()) await hit('cancel');
+    await hit('log');
+    await p.selectOption('#logKind', 'crash');
+    await p.selectOption('#logPilot', 'any');
+    await p.fill('#logSearch', '');
+    await p.locator('#events button').first().click();
+    await p.locator('[data-do^="rescue:"]').click();
+    await visible('#branchTime');
+    await p.click('#branchPlay');
+    await visible('#beforeGame');
+    await hit('cancel');
+    await hit('view:results');
+    await visible('.finding-card');
+    await fit();
+    await hit('review');
+    const draft = await p.inputValue('#draft');
+    assert(draft.length <= 1000);
+    assert.doesNotMatch(draft, /Unpublished|internal|Seeker|Fault/);
+    await p.locator('#pasteBox summary').click();
+    await p.fill('#reviewText', JSON.stringify(localReview(run)));
+    await hit('import-review');
+    await hit('keep-review');
+    await p.waitForSelector('#popup', { state: 'hidden' });
+    assert.equal((await get('review')).length, 1);
+    await hit('view:library');
+    await visible('#runList article');
+    await p.locator('[data-do^="replay:"]').first().click();
+    await visible('#runState');
+    assert.equal(await status(), 'Replay');
+    await hit('view:library');
+    await p.setInputFiles('#import', { name: 'run.json', mimeType: 'application/json', buffer: bytes });
+    await visible('#runState');
+    assert.equal(await status(), 'Replay');
+    await hit('view:library');
+    await p.locator('[data-do^="forget:"]').first().click();
+    await p.locator('[data-do^="remove:"]').first().click();
+    await p.waitForSelector('#popup', { state: 'hidden' });
+    assert.equal((await get('review')).length, 0);
+    await hit('view:room');
+    await hit('design');
+    await hit('reset-design');
+    await p.fill('#count', '12');
+    await hit('start-design');
+    await visible('[data-do="focus:11"]');
+    for (const [width, height] of [
+      [1280, 720],
+      [820, 920],
+      [390, 844],
+      [320, 640],
+    ]) {
+      await p.setViewportSize({ width, height });
+      await fit();
+      await hit('focus:0');
+      await visible('#rationale');
+      await fit();
+      await hit('unfocus');
+    }
+    console.log(
+      'Monitor, roster, seek, report, import, opinion, deletion, 12 lanes and mobile views passed.'
+    );
+  });
+
+  await withPage(join(dir, 'responses'), b, {}, async ({ p, hit, visible, fit, get }) => {
+    await visible('#runState');
+    await hit('view:experiments');
+    await p.selectOption('#blocks', '4');
+    await p.selectOption('#buildB', 'standard');
+    await hit('compare');
+    await visible('#endpoint');
+    assert.equal(await p.locator('.effect-plot .effect b').first().textContent(), '0 pp');
+    await p.selectOption('#buildB', 'rush');
+    await hit('compare');
+    await visible('#endpoint');
+    await p.selectOption('#endpoint', 'crystals');
+    await p.selectOption('#probeProfile', 'explore');
+    await hit('scan');
+    await visible('[data-do="use-probe:selected"]');
+    assert.match(await p.innerText('#probeResults'), /19855440/);
+    await fit();
+    await p.setViewportSize({ width: 390, height: 844 });
+    await fit();
+    await hit('use-probe:selected');
+    await p.selectOption('#forecast', 'A');
+    assert.equal(await p.inputValue('#humanSeed'), '19855440');
+    assert(await p.isDisabled('#studyB'));
+    await hit('hand-off');
+    await fit();
+    assert(await p.isHidden('#bar'));
+    assert.doesNotMatch(await p.innerText('#main'), /Faster flight|Prefer A|19855440/);
+    await p.selectOption('#preference', 'explore');
+    await p.selectOption('#familiarity', '1');
+    await p.check('#agree');
+    await hit('instructions');
+    await p.clock.install({ time: new Date('2025-01-01T00:00:00Z') });
+    for (let i = 0; i < 2; i++) {
+      await hit('fly');
+      await visible('#remaining');
+      await fit();
+      await hit('rest');
+      const before = await p.textContent('#remaining');
+      await p.clock.runFor(1200);
+      assert.equal(before, await p.textContent('#remaining'));
+      await hit('rest');
+      await p.keyboard.down('w');
+      await p.clock.runFor(400);
+      await p.keyboard.up('w');
+      await p.clock.runFor(25300);
+      await visible('#enjoyment');
+      await p.selectOption('#enjoyment', i ? '7' : '2');
+      await p.selectOption('#challenge', i ? 'fit' : 'high');
+      await hit('rate');
+    }
+    await p.selectOption('#humanPick', 'second');
+    await p.selectOption('#reason', 'control');
+    assert.equal((await get('rating')).length, 0);
+    await hit('submit');
+    await p.getByText('Response saved locally').waitFor();
+    const [r] = await get('rating');
+    assert.equal(r.choice, r.order[1]);
+    assert.equal(r.outcomes[r.choice === 'A' ? 0 : 1].enjoyment, 7);
+    assert.equal(r.selection.mode, 'selected');
+    assert.equal(r.selection.example.seed, r.seed);
+    assert.equal(r.prediction, 'A');
+    await hit('leave');
+    await hit('calibrate:0');
+    await visible('#calibration table');
+    await fit();
+    await p.locator('details summary').last().click();
+    await hit('erase-rating:' + r.file);
+    await hit('delete-response:' + r.file);
+    await p.getByText('No player responses collected').waitFor();
+    await hit('hand-off');
+    await hit('leave');
+    await visible('#studyA');
+    assert.equal((await get('rating')).length, 0);
+    console.log(
+      'Sham and real pairs, selected course, masked play, pause, choice mapping, calibration and withdrawal passed.'
+    );
+  });
+});

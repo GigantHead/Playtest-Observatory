@@ -1,0 +1,276 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { settings, Session } from '../web/engine/session.mjs';
+import { agents, PROFILES } from '../web/engine/pilots.mjs';
+import { summarize, quantile, trial, wilson, ENDPOINTS, mean } from '../web/engine/analysis.mjs';
+import { responseGroups, calibration } from '../web/engine/responses.mjs';
+import { probes, selectedCase, PANEL_SIZE } from '../web/engine/probes.mjs';
+import { trialCSV, csv } from '../web/engine/outputs.mjs';
+import { feedback } from '../lib/library.mjs';
+import { seeds, challenges } from '../tools/benchmark.mjs';
+
+const plan = {
+  seed: 127,
+  builds: ['standard', 'rush'],
+  profile: 'explore',
+  skill: '1',
+  metric: 'crystals',
+  traits: PROFILES.explore.values,
+};
+const close = (actual, expected, tolerance = 0.001) =>
+  assert.ok(Math.abs(actual - expected) < tolerance, actual + ' vs ' + expected);
+function response(participant = randomUUID()) {
+  const outcomes = plan.builds.map((build, i) => {
+    const [r] = new Session(
+      {
+        seed: plan.seed,
+        count: 1,
+        profiles: [plan.profile],
+        skill: plan.skill,
+        build,
+        seconds: 25,
+        length: 6,
+      },
+      false
+    )
+      .advance(Infinity)
+      .rows();
+    return { ...r, enjoyment: i ? 3 : 5, challenge: i ? 'high' : 'fit' };
+  });
+  return {
+    participant,
+    traits: { [plan.profile]: plan.traits },
+    skill: plan.skill,
+    seed: plan.seed,
+    builds: plan.builds,
+    order: 'BA',
+    choice: 'A',
+    prediction: 'A',
+    intended: 'explore',
+    audience: 'explore',
+    reason: 'discovery',
+    outcomes,
+  };
+}
+
+test('empty or censored denominators stay missing', () => {
+  const s = summarize(new Session().rows());
+  for (const k of ['first', 'median', 'p90', 'margin', 'clearRate', 'pickupRate', 'reversalRate'])
+    assert.equal(s[k], null, k);
+  assert.equal(s.completion, 0);
+  assert.equal(mean([]), null);
+  assert.equal(quantile([], 0), null);
+  assert.equal(quantile([8, 2, 4, 1], 0.5), 3);
+  assert.equal(wilson(0, 0), null);
+  close(wilson(0, 10)[1], 0.2775);
+});
+
+test('same build produces exact zero changes at all levels including interactions', () => {
+  const progress = [];
+  const t = trial({ seed: 2147483647 }, 'standard', 4, (i, n) => progress.push(i / n));
+  assert.deepEqual(progress, [0.25, 0.5, 0.75, 1]);
+  for (const record of t.pairRecords) assert.deepEqual(record.left, record.right);
+  assert.equal(new Set(t.pairRecords.flatMap((b) => b.left.map((row) => row.seed))).size, 12);
+  for (const group of [
+    ...Object.values(t.stats),
+    ...Object.values(t.interactions),
+    ...Object.values(t.strata).flatMap(Object.values),
+  ]) {
+    for (const m of Object.keys(ENDPOINTS)) {
+      const x = group[m];
+      assert.deepEqual([x.delta, x.lo, x.hi, x.up, x.same, x.down], [0, 0, 0, 0, 4, 0]);
+    }
+  }
+  assert.equal(trialCSV(t).trim().split('\r\n').length, 73);
+  assert.throws(() => trial({}, 'standard', 1));
+  assert.throws(() => trial({}, 'standard', 257));
+});
+
+test('A/B effects are paired by course and skill and keep first pickups distinct', () => {
+  const t = trial({}, 'rush', 5);
+  const get = (side, key, skill) =>
+    t.pairRecords.flatMap((p) =>
+      p[side].filter((x) => x.audience === key && (skill === undefined || x.skill === skill))
+    );
+  for (const profile of t.config.profiles) {
+    for (const level of [0, 1, 2, undefined]) {
+      const out = level === undefined ? t.stats[profile] : t.strata[profile][level];
+      const a = get('left', profile, level),
+        b = get('right', profile, level);
+      assert.deepEqual(
+        a.map((x) => x.seed),
+        b.map((x) => x.seed)
+      );
+      close(out.crystals.delta, mean(b.map((row, i) => row.crystals - a[i].crystals)));
+      close(out.firstRate.after, 100 * mean(b.map((row) => row.firstCrystals / row.offers)));
+      for (const x of b) assert(x.firstCrystals <= x.crystals && x.crystals <= x.offers && x.offers <= 18);
+    }
+  }
+  assert.equal(t.strata.explore[0].n, 5);
+  close(
+    t.interactions.explore.crystals.delta,
+    t.stats.mastery.crystals.delta - t.stats.explore.crystals.delta,
+    0.002
+  );
+  const c = trial({ count: 2, profiles: ['relax'], skill: '0', seconds: 5 }, 'wall', 2);
+  assert.deepEqual(Object.keys(c.strata.relax), ['0']);
+  assert.equal(c.strata.relax[0].n, 4);
+  assert.ok(Number.isFinite(c.stats.relax.firstRate.delta));
+});
+
+test('held aside case never competes in the search and the selected case can be reproduced', () => {
+  const d = probes(plan);
+  assert.equal(d.rows.length, PANEL_SIZE + 1);
+  assert.equal(new Set(d.rows.map((row) => row.seed)).size, d.rows.length);
+  assert.equal(d.control.index, 0);
+  assert.notEqual(d.selected.index, 0);
+  assert.equal(d.selected.seed, 19855440);
+  assert.equal(d.opposite, 2);
+  assert.deepEqual(
+    d.selected.cases.map((x) => x.delta),
+    [2, -1, 0]
+  );
+  assert(
+    d.rows
+      .slice(1)
+      .filter((x) => x.split)
+      .every((x) => x.spread <= d.selected.spread)
+  );
+  assert.deepEqual(
+    selectedCase({ plan, mode: 'selected' }, d.selected.seed, plan.builds).example,
+    d.selected
+  );
+  assert.throws(() => selectedCase({ plan, mode: 'selected' }, d.control.seed, plan.builds));
+  const same = probes({ ...plan, builds: ['wide', 'wide'] });
+  assert.equal(same.opposite, 0);
+  assert.equal(same.selected.spread, 0);
+  for (const bad of [
+    { metric: 'mood' },
+    { profile: 'other' },
+    { skill: 'mixed' },
+    { builds: ['standard', 'double'] },
+    { traits: [3] },
+  ]) {
+    assert.throws(() => probes({ ...plan, ...bad }));
+  }
+});
+
+test('study scores use anonymous codes and separate ability, trait values and selection', () => {
+  const r = feedback(response()),
+    repeat = structuredClone(r),
+    uncertain = feedback(response());
+  repeat.choice = 'both';
+  repeat.outcomes[1].enjoyment = null;
+  uncertain.choice = 'neither';
+  uncertain.prediction = 'none';
+  const skill = feedback({ ...response(), skill: '2' }),
+    trait = feedback({ ...response(), traits: { explore: [60, 60, 60, 60, 60, 60] } });
+  const selection = { mode: 'control', plan };
+  const sent = feedback({ ...response(), selection, seed: probes(plan).control.seed });
+  const groups = responseGroups([r, repeat, uncertain, skill, trait, sent]);
+  assert.equal(groups.length, 4);
+  const [group] = groups;
+  assert.equal(group.participants, 2);
+  assert.equal(group.rows.length, 3);
+  assert.equal(group.eligible, 1);
+  assert.equal(group.correct, 1);
+  assert.deepEqual(group.prefer, { A: 2, tied: 0, B: 0 });
+  assert.equal(group.rated, 2);
+  assert.equal(calibration(group.rows, 'crystals').search, 0);
+  const extra = structuredClone(uncertain);
+  extra.outcomes[0].crystals -= 1;
+  assert.equal(calibration([r, repeat, extra], 'crystals').search, 0.5);
+  assert.throws(() => calibration([r], 'enjoyment'));
+  assert.equal('score' in r.outcomes[0], false);
+  for (const bad of [
+    { participant: 'invalid' },
+    { skill: 'mixed' },
+    { intended: 'relax' },
+    { outcomes: [{}, {}] },
+    { traits: {} },
+    { builds: ['wall', 'standard'] },
+    { selection: { mode: 'custom' } },
+    { seed: -1 },
+    { choice: 'yes' },
+  ]) {
+    assert.throws(() => feedback({ ...response(), ...bad }));
+  }
+});
+
+test('spreadsheet cells quote and neutralize operator-prefixed string labels', () => {
+  const result = csv([
+    { name: '  =1+1', label: 'x"y', margin: -4 },
+    { name: '@name', label: 'a,b', margin: 3 },
+  ]);
+  assert.ok(result.includes('"\u0027  =1+1","x""y","-4"'));
+  assert.ok(result.includes('"\u0027@name"'));
+});
+
+test('published parameters and disjoint evaluation splits match the recorded recipe', async () => {
+  for (const [code, record] of [
+    ['weights', 'training'],
+    ['adapted', 'mixed-training'],
+  ]) {
+    const bytes = await readFile('web/engine/' + code + '.mjs');
+    const meta = JSON.parse(await readFile('research/study/' + record + '.json', 'utf8'));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), meta.weights_sha256);
+    assert.equal(
+      meta.history.find((h) => h.epoch === meta.best_epoch).nll,
+      Math.min(...meta.history.map((h) => h.nll))
+    );
+  }
+  assert.equal(seeds().length, 64);
+  const seen = new Set();
+  for (const [base, n] of [
+    [10000, 64],
+    [30000, 8],
+    [70000, 64],
+    [93000, 256],
+    [14000, 24],
+    [34000, 6],
+    [86000, 128],
+  ]) {
+    for (let i = 0; i < n; i++) {
+      const ids = new Set(agents(settings({ seed: base + i * 100003 })).map((a) => a.seed));
+      assert.equal(ids.size, 3);
+      for (const id of ids) {
+        assert(!seen.has(id));
+        seen.add(id);
+      }
+    }
+  }
+});
+
+test('known fault exposure is reported separately from the alerts', () => {
+  const t = challenges([70000]);
+  for (const row of Object.values(t)) {
+    assert.equal(row.falseAlerts, 0);
+    assert.equal(row.flagged, row.exposed);
+    assert.equal(row.verified, 1);
+    assert.equal(row.reproduced, 1);
+  }
+  assert.equal(t['targeted-retry/stall'].flagged, 9);
+  assert(t['search/stall'].exposed < 9);
+});
+
+test('repeated answer patterns do not masquerade as independent votes', () => {
+  const a = feedback(response()),
+    b = { ...a, seed: 9001 },
+    c = feedback(response()),
+    d = feedback(response());
+  c.choice = 'B';
+  d.choice = 'unsure';
+  const [group] = responseGroups([a, b, a, c, d]);
+  assert.equal(group.participants, 3);
+  const { all, unique, one, interval, repeatedAnswers, repeatedCourses } = group.sensitivity;
+  assert.deepEqual(all, { b: 1, n: 4 });
+  assert.deepEqual(unique, { b: 1, n: 2 });
+  assert.deepEqual(one, unique);
+  assert.equal(repeatedCourses, 1);
+  assert.equal(repeatedAnswers, 2);
+  close(interval[0], 0.09453);
+  close(interval[1], 0.90547);
+  assert.equal(responseGroups([d])[0].sensitivity.interval, null);
+});

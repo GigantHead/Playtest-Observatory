@@ -6,7 +6,7 @@ Start a playtest with a decision. *For people who actively practice precise move
 
 **Recommendation.** Automate reproducible checks, thousands of controlled attempts, and searches for interesting failures. Use the resulting evidence to identify **which people to ask, which two versions to compare and which ten seconds to watch**. Until a model beats much simpler alternatives on unseen players and unseen content from the intended audience, keep its claims about enjoyment provisional.
 
-[What agents can do today](frontier.md) · [Audience design and validation](audience.md) · [Grok, OpenAI and local options](connections.md) · [Reproduce the studies](study/README.md)
+[What agents can do today](frontier.md) · [Audience design and validation](audience.md) · [Grok, OpenAI and local options](connections.md) · [Reproduce the studies](study/README.md) · [Prototype experiments](prototype.md)
 
 ## What we found by reanalyzing human data
 
