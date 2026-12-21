@@ -12,6 +12,13 @@ import { feedback } from '../lib/library.mjs';
 import { seeds, challenges } from '../tools/benchmark.mjs';
 import { challengePair, profileAudit, visitDecisions } from '../web/engine/profiles.mjs';
 import { decide } from '../web/engine/pilots.mjs';
+import {
+  TARGETS,
+  protocol,
+  contrastInterval,
+  classify,
+  audienceResults,
+} from '../web/engine/audiences.mjs';
 
 const plan = {
   seed: 127,
@@ -417,4 +424,110 @@ test('goal experiment uses identical training examples and reports the stated de
         close(row.correctPair, (row.ordered * 100) / row.different);
       }
   }
+});
+
+function targeted(choice, planning, t) {
+  const x = feedback({
+    ...response(),
+    audience: 'custom',
+    intended: 'custom',
+    prediction: 'none',
+    choice,
+    traits: { custom: [75, planning, 25, 50] },
+    target: TARGETS.planning,
+  });
+  x.created = new Date(1735689600000 + t).toISOString();
+  return x;
+}
+test('ranges are fixed independently from answers, with explicit overlap and misses', () => {
+  const spec = protocol(TARGETS.planning);
+  assert.equal(classify(spec, [75, 25, 0, 0]), 'primary');
+  assert.equal(classify(spec, [100, 75, 50, 0]), 'contrast');
+  assert.equal(classify(spec, [75, 50, 100, 100]), 'outside');
+  spec.primary[1] = [0, 75];
+  assert.equal(classify(spec, [100, 75, 50, 0]), 'overlap');
+  assert.throws(() => protocol({ primary: spec.primary, contrast: spec.primary }));
+  assert.throws(() =>
+    protocol({
+      ...spec,
+      contrast: [
+        [0, 26],
+        [0, 25],
+        [0, 50],
+        [0, 25],
+      ],
+    })
+  );
+  assert.throws(() => classify(spec, [100, null, 0, 25]));
+  const first = targeted('A', 25, 1);
+  assert.equal(first.traits.custom.length, 4);
+  assert.throws(() => feedback({ ...first, prediction: 'A' }));
+  assert.throws(() => feedback({ ...first, selection: {} }));
+  assert.throws(() => feedback({ ...first, audience: 'mastery' }));
+  assert.throws(() => feedback({ ...first, traits: { custom: [50, 60, 70, 80] } }));
+  assert.equal(
+    audienceResults([
+      first,
+      { ...first, skill: '2' },
+      { ...first, seed: 32 },
+      { ...first, target: spec },
+      response(),
+    ]).length,
+    4
+  );
+  assert.equal(responseGroups([first, { ...first, target: spec }]).length, 2);
+  assert(Number.isFinite(calibration([first], 'crystals').guided));
+});
+test('audience predictions use earlier decisive answers only and preserve abstention', () => {
+  const a = targeted('B', 25, 1),
+    b = targeted('A', 75, 2),
+    c = targeted('B', 0, 3),
+    d = targeted('A', 100, 3),
+    skip = targeted('skip', 100, 4),
+    later = { ...targeted('A', 0, 5), participant: skip.participant },
+    other = targeted('neither', 50, 2);
+  const [report] = audienceResults([other, later, c, a, skip, d, b]);
+  const { primary, contrast, outside } = report.groups;
+  assert.equal(report.first, 6);
+  assert.equal(report.extra, 1);
+  assert.equal(primary.n, 2);
+  assert.equal(contrast.n, 2);
+  assert.equal(contrast.choices.skip, 1);
+  assert.equal(contrast.moreA, 3);
+  assert.equal(outside.choices.neither, 1);
+  assert.equal(report.interval.delta, 1);
+  assert.equal(primary.forecast, 0.75);
+  assert.equal(contrast.forecast, 0.25);
+  for (const arm of [primary, contrast]) {
+    assert.equal(arm.scored, 1);
+    close(arm.brier.group, 1 / 9);
+    close(arm.brier.other, 4 / 9);
+    close(arm.brier.pooled, 0.25);
+    assert.equal(arm.brier.even, 0.25);
+  }
+  const [empty] = audienceResults([skip, a]);
+  assert.equal(empty.interval, null);
+  assert.equal(empty.groups.primary.brier.group, null);
+  assert.equal(empty.groups.contrast.forecast, null);
+  const [wrong] = audienceResults([a, b, { ...c, choice: 'A' }, { ...d, choice: 'B' }]);
+  assert(wrong.groups.primary.brier.group > wrong.groups.primary.brier.other);
+  assert.deepEqual(audienceResults([a, b, c, d, skip, later, other]), [report]);
+});
+
+test('difference intervals reduce to zero contrast with equal arms and reflect under arm swap', () => {
+  assert.equal(contrastInterval({ n: 0 }, { n: 2, b: 1 }), null);
+  const same = contrastInterval({ n: 32, b: 16 }, { n: 32, b: 16 });
+  close(same.delta, 0);
+  close(same.limits[0], -same.limits[1]);
+  for (let n = 1; n <= 20; n++)
+    for (let b = 0; b <= n; b++) {
+      const x = { n, b },
+        y = { n: 7, b: 6 };
+      const f = contrastInterval(x, y),
+        g = contrastInterval(y, x);
+      assert(f.limits[0] >= -1 - 1e-10 && f.limits[1] <= 1 + 1e-10);
+      assert(f.limits[0] <= f.delta + 1e-10 && f.limits[1] >= f.delta - 1e-10);
+      close(f.limits[0], -g.limits[1], 1e-9);
+      close(f.limits[1], -g.limits[0], 1e-9);
+    }
 });

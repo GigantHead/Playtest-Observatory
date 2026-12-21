@@ -16,12 +16,13 @@ node server.mjs --open
 
 The server prints a loopback address, normally [127.0.0.1:4173](http://127.0.0.1:4173). Press Ctrl+C in the terminal to stop it. Sky Relay, the included flight game, works with no package installation, login, network service or API key. Reduced-motion settings start the monitor paused.
 
-## Four things to try
+## Five things to try
 
 1. **Could that collision have been avoided?** Let the default run reach 20 seconds. Open **Full log**, search for `E1007` and choose **Try alternatives**. Replay the recorded flight and a legal correction side by side. The search reports the latest decision that could still change the outcome within a bounded window.
 2. **Who benefits from a faster game?** In **Compare**, choose the original course and Faster flight. Look at crystals, offers and skill levels. Search for disagreements for a practiced explorer. Send a selected course or an unranked comparison to **Player study**. A volunteer can play both versions with their names hidden. The answers stay local.
 3. **Can a specialist catch something a strong player misses?** In **New test**, choose the stuck retry fault and the Recovery assignment. Inspect the evidence for each violation. Use individual roles for a mixed team or ask an existing bot for a roster. Only the supported local control policies run in the game.
 4. **Do two challenge-seeking groups really play differently?** Choose **New test → Load challenge example → Start test**. After the run, open **Results → Check profiles**. Compare the same decisions with different planning preferences. Follow an event back to the game or change one preference at a time. [See the data and experiment](research/profiles.md).
+5. **Will different people want to play again?** In **Player study**, select **Compare two target audiences**. Declare ranges for interest in precise execution, planning, discovery and retries. The volunteer answers before play, with no preset answers. [Check whether the profile improves forecasts](docs/guide.md#compare-two-target-audiences) over a simpler baseline.
 
 ![A missed gate beside a successful alternative with the same timing and seed](docs/media/controls.png)
 

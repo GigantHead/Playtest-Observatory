@@ -86,6 +86,24 @@ Choose **Player study** or transfer one of the cases from Compare. This is a loc
 
 These are short original questions, without psychometric validation. The response table shows directions of paired enjoyment differences separately from replay choices, challenge fit and forecast accuracy. Forecasts count only for the designated play style, any targeted skill and decisive choices. They refer to the named style, so sliders may differ from the starting template. Treat the first volunteer's results as evidence for that person. Repeated flights cannot establish how a community will react. The [audience research](../research/audience.md) describes how to test transfer to new people and new content.
 
+### Compare two target audiences
+
+On **Player study** with manual setup, enable **Compare two target audiences**. A transferred disagreement case has its own selection rule, so choose **Use manual setup** first if necessary. Set the two versions, course and inclusive ranges before handing over the controls. The same settings remain selected for the next volunteer in the tab. A saved comparison offers **Use these ranges and course**.
+
+![Two high-precision audiences with different planning preferences](media/target.png)
+
+The example selects people high in interest in practicing precise timing, then compares low interest in planning with high interest in planning. The alternative examples contrast interest in optional rewards or willingness to retry. Edit the four ranges independently. These are proposed recruitment criteria. A cutoff is a design choice, without a claim about natural boundaries between people.
+
+The participant chooses familiarity and answers four activity questions before playing. There are no preselected answers, group names or cutoffs on that screen. None, a little, moderate, high and very high encode 0, 25, 50, 75 and 100. Declining the intake means leaving the study. Ratings after play and the final preference remain optional. The four answers stay in `traits.custom`. The two unused social and narrative dimensions never enter the questionnaire. When checking pilot behavior the engine pads them with inert values.
+
+The report separates each version pair, course seed, familiarity and set of ranges. Count the first saved response per code in each such comparison, even if it is a skip. Later responses remain in the detailed tables. Report overlapping membership and people outside the groups separately. Neither contributes to the primary comparison. A participant can start a new code, so code-level independence is an assumption. Check the two play orders and how many people chose neither before interpreting the result.
+
+The main estimate is the difference in the share wanting to play B again, primary only minus contrast only, among decisive A/B choices. The approximate 95% range uses the [Newcombe difference of independent proportions](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.confint_proportions_2indep.html) with [Wilson limits](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm). A blank comparison indicates a missing denominator. The enjoyment counts separately compare ratings when a person rated both versions.
+
+**Did the profile improve predictions?** reconstructs forecasts in save order. It uses an elementary [progressive evaluation](https://riverml.xyz/latest/api/evaluate/progressive-val-score/). Each earlier decisive B choice adds one to the numerator. With one prior count per option the estimate is `(B + 1) / (A + B + 2)`. The table shows the next estimate when a group has evidence. This is conditional on a decisive answer. It does not estimate the probability a person will enjoy the game.
+
+To score a choice, both exclusive groups must have at least one earlier decisive code. Responses saved at the same timestamp cannot inform one another. The [Brier score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html) averages the squared difference between the predicted probability and the actual B indicator. Compare the group, its counterpart, the two pooled groups and a 50% prediction on the same scored answers. A lower score is better. Examine coverage and both groups. One or two people cannot validate a population model. Erasing a response recomputes the sequence. A new person, route or version calls for independent validation.
+
 ## Headless runs
 
 From the repository root, use any of the following.

@@ -974,3 +974,19 @@ select:disabled {
 #auditButton {
   align-self: end;
 }
+
+#targetFields,
+#ranges,
+#regularStudy,
+.target-result,
+.target-result details,
+.target-result .table-wrap {
+  min-width: 0;
+}
+.target-result,
+.target-result .stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ranges select {
+  min-width: 72px;
+}

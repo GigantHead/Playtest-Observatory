@@ -12,6 +12,8 @@ export function responseGroups(records) {
       r.audience,
       r.skill,
       r.traits[r.audience],
+      r.target,
+      r.target ? r.seed : null,
       r.builds,
       r.selection?.mode ?? 'manual',
       r.selection?.plan?.metric,
@@ -98,7 +100,8 @@ export function calibration(rows, metric) {
             {
               count: 1,
               profiles: [r.audience],
-              traits: r.traits,
+              // The four-question version omits two inputs that Sky Relay never uses.
+              traits: r.target ? { custom: [...r.traits.custom, 50, 50] } : r.traits,
               skill: r.skill,
               controller,
               build,

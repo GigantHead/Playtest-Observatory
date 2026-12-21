@@ -86,9 +86,11 @@ export function showRescue(run, id) {
       pause();
       return;
     }
-    let now = performance.now();
+    let now;
     const render = (t) => {
       if (!slider.isConnected || !$('#popup').open) return;
+      // A frame timestamp can precede the click. Use one clock for the whole animation.
+      now ??= t;
       const i = Math.floor(((t - now) * HZ) / 4000);
       if (i >= observed.frames.length) {
         pause();

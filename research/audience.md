@@ -4,6 +4,8 @@
 
 A game can be the favorite of one group and uninteresting to another. A population mean hides the proportions and sometimes the direction of that difference. The statistical issue here is **mixing groups with different preferences**. Regression to the mean is a separate phenomenon involving noisy repeated measurements. Neither guarantees that any individual will prefer the midpoint.
 
+**Try this in the prototype.** [Compare two target audiences](../docs/guide.md#compare-two-target-audiences) uses a four-question intake, explicit ranges, overlapping membership and code-level choice forecasts. [Check profiles](profiles.md) tests the simulator's sensitivity to the corresponding preferences. The former needs voluntary human responses. The latter runs locally with simulated behavior alone.
+
 ## The test starts with a promise to a player
 
 Write one sentence the team could prove wrong. For example, “Players who enjoy learning precise patterns will want another attempt after a readable defeat, even when their initial success rate is low.” Describe who would count as a participant **before** showing results. A franchise name can suggest interview questions. It is insufficient as a classifier. Research on [Soulslike games](https://link.springer.com/article/10.1007/s11042-024-19628-4) discusses challenge alongside other attractions. Our [survey reanalysis](study/README.md#e--can-a-title-or-one-trait-stand-in-for-an-audience) illustrates both a group difference and disagreement within it.

@@ -72,7 +72,22 @@ await sandbox(async (dir, b) => {
     await p.locator('#events button').first().click();
     await p.locator('[data-do^="rescue:"]').click();
     await visible('#branchTime');
-    await p.click('#branchPlay');
+    // Simulate a click just after this frame's timestamp was established.
+    await p.evaluate(() => {
+      const original = window.requestAnimationFrame;
+      const timestamp = performance.now() - 1;
+      window.requestAnimationFrame = (callback) => original.call(window, () => callback(timestamp));
+      try {
+        document.querySelector('#branchPlay').click();
+      } finally {
+        window.requestAnimationFrame = original;
+      }
+    });
+    await p.waitForFunction(
+      () =>
+        Number(document.querySelector('#branchTime').value) <
+        Number(document.querySelector('#branchTime').max)
+    );
     await visible('#beforeGame');
     await hit('cancel');
     await hit('view:results');
@@ -230,6 +245,54 @@ await sandbox(async (dir, b) => {
     await hit('leave');
     await visible('#studyA');
     assert.equal((await get('rating')).length, 0);
+    await p.check('#targetMode');
+    await visible('#ranges');
+    assert(await p.isHidden('#regularStudy'));
+    await fit();
+    await p.selectOption('#studyB', 'rush');
+    await p.fill('#humanSeed', '3399');
+    await hit('hand-off');
+    await visible('#interest0');
+    assert.equal(await p.inputValue('#interest0'), 'none');
+    assert.doesNotMatch(
+      await p.innerText('#main'),
+      /3399|Faster flight|Primary min|Contrast min|target audiences/
+    );
+    await p.selectOption('#familiarity', '1');
+    for (const [j, n] of [75, 25, 50, 100].entries()) await p.selectOption('#interest' + j, String(n));
+    await p.check('#agree');
+    await hit('instructions');
+    for (let i = 0; i < 2; i++) {
+      await hit('fly');
+      await visible('#remaining');
+      await p.clock.runFor(25300);
+      await visible('#enjoyment');
+      await hit('rate');
+    }
+    await p.selectOption('#humanPick', 'neither');
+    await hit('submit');
+    await p.getByText('Response saved locally').waitFor();
+    const [answered] = await get('rating');
+    assert.deepEqual(answered.traits.custom, [75, 25, 50, 100]);
+    assert.deepEqual(answered.target.primary[1], [0, 25]);
+    assert.equal(answered.choice, 'neither');
+    await hit('leave');
+    await visible('#audienceReport');
+    await p.locator('.target-result summary').click();
+    await fit();
+    assert.equal(await p.inputValue('#humanSeed'), '3399');
+    assert.match(await p.innerText('#audienceReport'), /needs at least one decisive/);
+    await p.selectOption('#targetPreset', 'retry');
+    await p.fill('#humanSeed', '88');
+    await p.click('.reuse-plan');
+    await p.waitForFunction(() => document.querySelector('#humanSeed').value === '3399');
+    assert.equal(await p.inputValue('#primary11'), '25');
+    await p.locator('details summary').last().click();
+    await hit('erase-rating:' + answered.file);
+    await hit('delete-response:' + answered.file);
+    await p.getByText('No player responses collected').waitFor();
+    assert.equal((await get('rating')).length, 0);
+    console.log('Predeclared audience criteria, blind preferences, condition reuse and erasure passed.');
     console.log(
       'Sham and real pairs, selected course, masked play, pause, choice mapping, calibration and withdrawal passed.'
     );

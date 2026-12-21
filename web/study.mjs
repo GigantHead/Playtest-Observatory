@@ -2,6 +2,8 @@ import { course, startState, tick, BUILDS, HZ, clamp } from './engine/course.mjs
 import { PROFILES, SKILLS, TRAITS, CONTROLLERS } from './engine/pilots.mjs';
 import { PROBE_METRICS, STUDY_LENGTH, STUDY_SECONDS, PROBE_PANELS } from './engine/probes.mjs';
 import { calibration, responseGroups } from './engine/responses.mjs';
+import { classify, stratum, audienceResults } from './engine/audiences.mjs';
+import { editor, bindTarget, readTarget, preferenceQuestions, audienceReport } from './audiences.mjs';
 import { draw } from './art/sky.mjs';
 import {
   $,
@@ -44,6 +46,7 @@ const whys = {
 };
 const available = Object.fromEntries(Object.entries(BUILDS).filter(([, b]) => !b.fault));
 const skills = Object.fromEntries(SKILLS.map((v, i) => [i, v.title]));
+let savedTarget = null;
 let records = [],
   previous = null,
   test = null,
@@ -73,7 +76,7 @@ function report() {
     ${groups
       .map(({ rows: list, eligible, correct, prefer, rated, participants, challenge }, i) => {
         const r = list[0];
-        return `<tr><td>${PROFILES[r.audience].title} · ${SKILLS[r.skill].title}<br><small>${r.traits[r.audience].join(' / ')}</small></td>
+        return `<tr><td>${r.target ? 'Four preferences · ' + classify(r.target, r.traits.custom) + ' · Seed ' + r.seed : PROFILES[r.audience].title} · ${SKILLS[r.skill].title}<br><small>${r.traits[r.audience].join(' / ')}</small></td>
         <td>${BUILDS[r.builds[0]].title} · ${BUILDS[r.builds[1]].title}<br><small>${r.selection ? r.selection.mode + ' · ' + PROBE_METRICS[r.selection.plan.metric] + ' · ' + PROBE_PANELS[r.selection.plan.panel ?? 'original'] : 'Manual'}</small></td>
         <td>${participants}</td>
         ${Object.keys(choices)
@@ -123,10 +126,11 @@ export async function render(app, A) {
   selection = app.probe ?? null;
   app.probe = null;
   const plan = selection?.plan;
+  const active = plan ? null : savedTarget;
   const c = app.s.config,
     primary = plan?.profile ?? c.profiles[0];
-  const a = plan?.builds[0] ?? (available[c.build] ? c.build : 'standard'),
-    b = plan?.builds[1] ?? (a === 'precise' ? 'standard' : 'precise');
+  const a = plan?.builds[0] ?? active?.builds[0] ?? (available[c.build] ? c.build : 'standard'),
+    b = plan?.builds[1] ?? active?.builds[1] ?? (a === 'precise' ? 'standard' : 'precise');
   $('#main').innerHTML = `<header class="page-head"><div><h1>Player study</h1>
       <p>Collect a person's preference after playing two versions. Version names stay hidden during play.</p></div>
       ${mark('Human input · local only', 'ok')}</header>
@@ -134,18 +138,19 @@ export async function render(app, A) {
       <section class="section panel stack">
         <h2>${icon('study')} Researcher setup</h2>
         ${plan ? `<div class="panel-title block"><p><b>${selection.mode === 'selected' ? 'Selected disagreement test' : 'Unranked comparison'}</b> · ${PROFILES[plan.profile].title} · ${skills[plan.skill]} · ${PROBE_METRICS[plan.metric]}. The pair is locked. No preference forecast is assumed.</p>${btn('clear-probe', 'Use manual setup', '', 'small')}</div>` : ''}
-        <p>Set a prediction before handing the controls to the player. Both flights use the same course for up to 25 seconds or six gates each. The next player can choose their own audience. Do not show them your prediction.</p>
+        <p>Define the intended audience before handing over the controls. Both flights use the same course for up to 25 seconds or six gates each. Keep the setup hidden from the player.</p>
         <div class="group three">
           ${field('A · First option', 'studyA', select('studyA', available, a))}
           ${field('B · Second option', 'studyB', select('studyB', available, b))}
-          ${field('Base seed', 'humanSeed', `<input id="humanSeed" type="number" min="0" max="2147483647" value="${selection?.seed ?? c.seed}">`)}
+          ${field('Base seed', 'humanSeed', `<input id="humanSeed" type="number" min="0" max="2147483647" value="${selection?.seed ?? active?.seed ?? c.seed}">`)}
         </div>
-        <div class="group two">
+        ${plan ? '' : editor(active)}
+        <div id="regularStudy"><div class="group two">
           ${field('Intended audience', 'intended', select('intended', PROFILES, primary))}
           ${field('Prediction for that audience', 'forecast', select('forecast', { none: 'No prediction', A: 'Prefer A', B: 'Prefer B' }, 'none'))}
-        </div>
+        </div></div>
         <div class="block stack">
-          <p>Starting order is randomized, then balanced by version pair, play style, skill and selection method. Repetition can teach a route. Forecasts count only when the player picks the intended profile and any targeted skill level.</p>
+          <p>Starting order is randomized, then balanced within comparable groups. Repetition can teach a route. <span id="regularHint">Forecasts count only when the player picks the intended profile and any targeted skill level.</span></p>
           ${previous ? `<label class="control-row"><input id="reuse" type="checkbox"> Same participant as the previous response · ${previous.slice(0, 8)}</label>` : ''}
           <div class="panel-title"><small>For an informal, voluntary test. No names, recordings or cloud requests.</small>
             ${btn('hand-off', 'Hand to player', 'right', 'primary')}</div>
@@ -154,22 +159,35 @@ export async function render(app, A) {
       <section class="panel section stack">
        <div class="panel-title"><h2>${icon('archive')} Local responses · ${records.length}</h2>
        ${records.length ? btn('export-ratings', 'Export responses', 'download', 'small') : ''}</div>
+       ${audienceReport(records)}
        ${report()}
       </section>
     </div>`;
   if (plan) for (const id of ['#studyA', '#studyB', '#intended', '#humanSeed']) $(id).disabled = true;
+  else bindTarget(active?.target);
+  for (const b of $$('.reuse-plan'))
+    b.onclick = () => {
+      const { target, builds, seed } = audienceResults(records)[Number(b.dataset.plan)];
+      savedTarget = { target, builds, seed };
+      render(app, A)
+        .then(() => window.scrollTo(0, 0))
+        .catch(A.showError);
+    };
 }
 
 function intake(app) {
   const seed = Number($('#humanSeed').value);
   if (!$('#humanSeed').value || !$('#humanSeed').checkValidity()) throw Error('Choose a valid seed.');
   const builds = [$('#studyA').value, $('#studyB').value];
+  const target = readTarget();
+  if (!selection) savedTarget = target ? { target, builds, seed } : null;
   test = {
     seed,
     builds,
     selection,
-    intended: $('#intended').value,
-    prediction: $('#forecast').value,
+    target,
+    intended: target ? 'custom' : $('#intended').value,
+    prediction: target ? 'none' : $('#forecast').value,
     participant: $('#reuse')?.checked && previous ? previous : crypto.randomUUID(),
     outcomes: [null, null],
     round: 0,
@@ -182,13 +200,14 @@ function intake(app) {
      <p>If you prefer not to share this, choose Leave. Use the same code when repeating a test with this operator.</p>
     </div>
     <div class="group two">
-    ${field('What would you enjoy today?', 'preference', select('preference', { none: 'Choose a play style', ...PROFILES }, 'none'))}
+    ${target ? '' : field('What would you enjoy today?', 'preference', select('preference', { none: 'Choose a play style', ...PROFILES }, 'none'))}
     ${field('Familiarity with flying controls', 'familiarity', select('familiarity', { none: 'Choose familiarity', ...skills }, 'none'))}
     </div>
-    <div id="preferences"></div>
+    <div id="preferences">${target ? preferenceQuestions() : ''}</div>
     <label class="control-row"><input id="agree" type="checkbox"> I agree to play and to this local collection if I choose Save.</label>
     <div class="panel-title">${btn('leave', 'Leave', 'back', 'ghost')}${btn('instructions', 'Continue', 'right', 'primary')}</div>
   </div>`);
+  if (target) return;
   $('#preference').onchange = (e) => {
     const key = e.target.value;
     if (key === 'none') {
@@ -215,19 +234,31 @@ function intake(app) {
   };
 }
 function confirmParticipation() {
-  const audience = $('#preference').value,
+  const target = test.target;
+  const audience = target ? 'custom' : $('#preference').value,
     skill = $('#familiarity').value;
   if (audience === 'none' || skill === 'none' || !$('#agree').checked)
     throw Error('Choose preferences and consent before playing, or select Leave.');
-  const traits = TRAITS.map((_, i) => Number($('#hv' + i).value));
-  const same = records.filter(
-    (x) =>
-      x.audience === audience &&
-      x.skill === skill &&
-      x.selection?.mode === selection?.mode &&
-      (x.selection?.plan?.panel ?? 'original') === (selection?.plan?.panel ?? 'original') &&
-      x.builds.join('/') === test.builds.join('/')
-  );
+  const traits = target
+    ? [0, 1, 2, 3].map((i) => Number($('#interest' + i).value))
+    : TRAITS.map((_, i) => Number($('#hv' + i).value));
+  const arm = target ? classify(target, traits) : null;
+  const same = target
+    ? records.filter(
+        (x) =>
+          x.target &&
+          stratum(x) === stratum({ ...test, skill }) &&
+          classify(x.target, x.traits.custom) === arm
+      )
+    : records.filter(
+        (x) =>
+          !x.target &&
+          x.audience === audience &&
+          x.skill === skill &&
+          x.selection?.mode === selection?.mode &&
+          (x.selection?.plan?.panel ?? 'original') === (selection?.plan?.panel ?? 'original') &&
+          x.builds.join('/') === test.builds.join('/')
+      );
   const balance = same.reduce((t, x) => t + (x.order === 'AB' ? 1 : -1), 0);
   const order =
     balance > 0
@@ -450,6 +481,7 @@ export async function act(cmd, arg, el, app, A) {
     } = test;
     try {
       await api('rating', {
+        target: test.target,
         participant,
         builds,
         order,
