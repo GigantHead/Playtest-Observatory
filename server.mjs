@@ -74,12 +74,19 @@ export async function serve({
           return json(await library.list(path.slice(5)));
         if (path.startsWith('/api/play/')) return json(await library.get(path.slice(10)));
         if (bridge?.recordings && path === '/api/live/history') return json(await bridge.recordings());
+        if (bridge?.trace && path === '/api/live/trace') {
+          const lane = new URL(req.url, origin).searchParams.get('lane');
+          if (!lane || !/^\d{1,2}$/.test(lane)) return fail(400, 'Invalid pilot.');
+          return json(bridge.trace(Number(lane)));
+        }
         if (bridge && (path === '/api/live' || path === '/api/live/report')) {
           const q = new URL(req.url, origin).searchParams;
           if (q.has('recording') && !bridge.recording) return fail(404, 'Unavailable recording.');
           const source = q.has('recording') ? await bridge.recording(q.get('recording')) : bridge;
           if (path === '/api/live/report') return json(source.report());
           const index = q.has('at') ? Number(q.get('at')) : null;
+          if (source.comparison)
+            return json(await source.comparison(index, Number(q.get('lane') ?? 0), q.get('wall') === '1'));
           if (index == null && q.has('since')) {
             const last = await source.view();
             if (last.latest === Number(q.get('since')) && last.manifest?.id === q.get('run'))
@@ -175,13 +182,15 @@ async function main() {
       seed: { type: 'string' },
       runs: { type: 'string' },
       archive: { type: 'string' },
+      against: { type: 'string' },
       help: { type: 'boolean' },
     },
   });
   if (v.help) {
     console.log(
       'node server.mjs [--open] [--port 4173] [--dir path] [--review ollama|grok|openai --model id]\n' +
-        'Optional browser test: --game path-to-html --pilot path-to-module [--count 9] [--seed 127]'
+        'Optional browser test: --game path-to-html --pilot path-to-module [--count 9] [--seed 127] [--against second-html]\n' +
+        'Recorded game test: --archive run-directory [--against second-run-directory]'
     );
     return;
   }
@@ -190,11 +199,15 @@ async function main() {
   if (!Number.isInteger(port) || port < 0 || port > 65535) throw Error('Invalid port.');
   if (Boolean(v.game) !== Boolean(v.pilot)) throw Error('Provide both --game and --pilot.');
   if (v.game && v.archive) throw Error('Choose either a new run or a saved archive.');
-  const bridge = v.game
-    ? await (await import('./lib/bridge.mjs')).openGame(v)
-    : v.archive
-      ? await (await import('./lib/bridge.mjs')).archivedGame(v.archive)
-      : null;
+  if (v.against !== undefined && (!v.against || (!v.game && !v.archive)))
+    throw Error('Use --against with a game or an archive.');
+  const bridge = v.against
+    ? await (await import('./lib/paired-games.mjs')).pairedGames(v)
+    : v.game
+      ? await (await import('./lib/bridge.mjs')).openGame(v)
+      : v.archive
+        ? await (await import('./lib/bridge.mjs')).archivedGame(v.archive)
+        : null;
   const options = { provider, bridge, dir: v.dir ? resolve(v.dir) : undefined, port };
   let app;
   try {

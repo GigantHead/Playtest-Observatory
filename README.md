@@ -42,6 +42,14 @@ Select **Start live test**. Check the [integration guide](docs/adapter.md) befor
 
 ![Nine independent browser sessions playing Garden Courier](docs/media/garden.png)
 
+## Compare two builds live
+
+Run `npm run garden:compare` after `npm ci`. Choose **Start paired test**. Nine pilots each play two versions of Garden Courier. Build B opens three passages. Watch each pair, select **Basil** and jump to the first change in **Metrics**. At step 19 the two versions of Basil stand in the same spot. One has all three flowers. The other has none.
+
+![Basil in both garden builds at step 19 with the decisions and first differences](docs/media/pair-proof.png)
+
+Open **Decision log** to search events or inspect the control history. The final tables show **who was affected**. On these three maps, the mailbox-first policy saved 16.7 steps on average. The closest-first policy saved 1.3. These numbers describe the routes of specific bots. [Try your own builds, reopen both recordings or check an unchanged game](docs/adapter.md#compare-two-browser-builds).
+
 ## What the evidence means
 
 - [Eight analyses of published human data](research/study/README.md) explore preference differences, rating bias, difficulty, engagement, repeated answers and limitations of simulation.
@@ -57,6 +65,7 @@ Select **Start live test**. Check the [integration guide](docs/adapter.md) befor
 npm test
 npm run test:ui
 npm run test:bridge
+npm run test:pairs
 npm run replicate
 ```
 

@@ -1352,3 +1352,358 @@ select:disabled {
     min-height: 36px;
   }
 }
+
+#pairPage,
+#pairPage .stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+#pairPage {
+  padding-top: 20px;
+}
+#pairScreens {
+  scroll-margin-top: 12px;
+}
+.pair-head p {
+  margin-top: 6px;
+}
+.pair-head h1,
+#pairPage p,
+.paired-game,
+.pair-inspect section {
+  overflow-wrap: anywhere;
+}
+.pair-toolbar select,
+#pairMetric {
+  max-width: 100%;
+}
+.pair-sides,
+.pair-inspect {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.paired-game {
+  padding: 10px 13px 12px;
+  border-top: 3px solid #93c4ff;
+}
+#gameB {
+  border-top-color: var(--teal);
+}
+.paired-game .mono {
+  font-size: 12px;
+  color: var(--dim);
+}
+.paired-game img {
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  display: block;
+  margin: 9px 0;
+  background: #111925;
+}
+.paired-game .side-reason {
+  display: block;
+  margin: 4px 0 9px;
+  line-height: 1.4;
+}
+.paired-game .side-metrics {
+  gap: 5px;
+}
+.paired-game .tag {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  max-width: 100%;
+}
+.pair-nav {
+  padding: 12px 15px;
+  gap: 9px;
+}
+#pairSeek {
+  flex: 1 1 150px;
+  accent-color: var(--mint);
+  min-width: 100px;
+}
+#pairPosition {
+  font-size: 12px;
+  min-width: 65px;
+}
+.pair-jumps {
+  gap: 7px;
+  font-size: 12px;
+}
+.pair-jumps button {
+  font-weight: 500;
+  padding-inline: 9px;
+}
+.pair-jumps button.here {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.pair-results,
+.pair-results .table-wrap {
+  min-width: 0;
+}
+.pair-results .compared {
+  background: #153333;
+}
+.pair-results .compared button {
+  color: var(--mint);
+}
+.pair-inspect pre {
+  max-height: 57vh;
+}
+@media (max-width: 950px) {
+  .pair-toolbar .spacer {
+    display: none;
+  }
+  .pair-nav {
+    padding: 10px;
+  }
+  .pair-jumps b {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 740px) {
+  .pair-sides,
+  .pair-inspect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #pairSeek {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .pair-toolbar #pairRole {
+    flex-basis: 100%;
+    order: 5;
+  }
+  .pair-toolbar select#pairPilot {
+    flex-basis: 100%;
+  }
+  .pair-toolbar button {
+    min-height: 33px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  #pairRate {
+    width: 70px;
+    padding-inline: 5px;
+  }
+  #pairControls,
+  .pair-toolbar {
+    gap: 6px;
+  }
+  .paired-game .panel-title {
+    gap: 6px;
+  }
+  .pair-results {
+    padding: 11px;
+  }
+  .pair-results .control-row {
+    width: 100%;
+  }
+  #pairMetric {
+    max-width: 140px;
+  }
+}
+
+.pair-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.pair-wall.few {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pair-tile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 9px;
+  align-content: start;
+  min-width: 0;
+  gap: 7px;
+  background: var(--panel);
+  border-radius: 10px;
+}
+.pair-tile .panel-title {
+  width: 100%;
+  text-align: left;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.pair-tile small {
+  font-weight: 450;
+}
+.pair-tile:hover {
+  border-color: var(--teal);
+}
+.pair-tile .tile-status {
+  font-size: 12px;
+  color: #c8d8ea;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  text-align: left;
+}
+.paired-film {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.paired-film > span {
+  position: relative;
+  display: block;
+  border-radius: 5px;
+  text-align: left;
+  background: #0f1724;
+  overflow: hidden;
+}
+.paired-film img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.paired-film b {
+  display: inline-block;
+  color: #93c4ff;
+  font-size: 11px;
+  margin: 3px 8px;
+}
+.paired-film > span + span b {
+  color: var(--teal);
+}
+.paired-film small {
+  font-size: 11px;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.paired-game .side-input:not(:empty) {
+  display: block;
+  padding-bottom: 8px;
+  color: var(--teal);
+}
+@media (max-width: 1050px) {
+  .pair-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .pair-wall,
+  .pair-wall.few {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pair-scroll {
+  display: none;
+}
+@media (max-width: 1230px) {
+  .pair-scroll {
+    display: block;
+  }
+}
+.pair-trace,
+#traceItems {
+  grid-template-columns: minmax(0, 1fr);
+}
+.pair-trace select,
+.pair-trace input {
+  max-width: 100%;
+  min-width: 0;
+}
+#traceSearch {
+  flex: 1 1 180px;
+}
+.trace-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+  white-space: normal;
+  font-weight: 450;
+  padding: 12px;
+  gap: 9px;
+  background: #111923;
+  overflow-wrap: anywhere;
+}
+.trace-item:hover {
+  border-color: var(--teal);
+}
+.trace-head {
+  font-size: 12px;
+  color: var(--dim);
+}
+.trace-head b {
+  color: var(--text);
+}
+.trace-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.trace-cell {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+.trace-cell small,
+.trace-cell .mono {
+  font-size: 12px;
+}
+.trace-events {
+  color: var(--mint);
+}
+.pair-chart {
+  background: #101823;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 12px;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.pair-chart svg {
+  display: block;
+  width: 100%;
+}
+.curve-A {
+  color: #93c4ff;
+}
+.curve-B {
+  color: var(--teal);
+}
+.pair-chart polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pair-chart .curve-B polyline {
+  stroke-dasharray: 6 6;
+}
+.pair-chart circle {
+  fill: currentColor;
+}
+@media (max-width: 530px) {
+  .trace-sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pair-trace select {
+    flex: 1 1 130px;
+  }
+  .trace-cell {
+    gap: 3px;
+  }
+}
+
+#wallMeasure {
+  font-size: 12px;
+  max-width: 100%;
+  color: var(--dim);
+}
+#pairTrack {
+  max-width: min(160px, 58vw);
+}
+@media (max-width: 1100px) {
+  .pair-toolbar #pairRole {
+    order: 5;
+    flex-basis: 100%;
+  }
+}

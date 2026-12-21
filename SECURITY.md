@@ -25,6 +25,8 @@ The built-in volunteer flow stores a random code, timestamp, preferences, famili
 
 An audience plan contains simulated game settings, two ranges of interests and an optional pilot rule. Loading a plan replaces the current setup. It never adds participant answers. Profile sensitivity and matched-group files contain synthetic results. In contrast, **Export comparison** in the cross-course report includes counts by seed from participant responses. Individual choices may be inferable when counts are small, even with the codes omitted. **Export responses** includes the codes and raw answers. Keep both forms of participant export private. Erasure changes later reconstructed estimates and leaves exported copies untouched.
 
+Each browser build comparison writes two local recordings. Save enough disk space for both. The paired JSON and CSV exports include file hashes, recording IDs, pilot and audience labels, status and measurements. JSON can include the test question and any error that ended the comparison. The decision log and full recordings can reveal much more, including the strategies, event data and screen contents of unreleased builds. Pairing is a consistency check on local files, without an authenticity guarantee.
+
 ## Report a problem
 
 For a security issue use [GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) if the repository offers it. Otherwise request a private contact in an issue without disclosing sensitive details. Never attach account secrets or raw player records to a public issue. For ordinary correctness bugs, a seed and minimal example with the included games is preferable.

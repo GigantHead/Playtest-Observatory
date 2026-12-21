@@ -1,6 +1,6 @@
 {
   "name": "playtest-observatory",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Watch playtesting agents, replay inputs and compare game changes for declared audiences.",
   "private": true,
   "type": "module",
@@ -11,8 +11,9 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/methods.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/methods.test.mjs tests/pairs.test.mjs",
     "garden": "node server.mjs --game examples/garden.html --pilot examples/garden.mjs --open",
+    "garden:compare": "node tools/garden-pair.mjs && node server.mjs --game examples/garden.html --against artifacts/examples/garden-crossing.html --pilot examples/garden.mjs --open",
     "reproduce": "node tools/reproduce.mjs",
     "bench": "node tools/benchmark.mjs",
     "run": "node tools/run.mjs",
@@ -20,7 +21,8 @@
     "format": "prettier --write server.mjs web lib tools tests examples",
     "format:check": "prettier --check server.mjs web lib tools tests examples",
     "test:ui": "node tests/ui.mjs",
-    "test:bridge": "node tests/bridge.mjs"
+    "test:bridge": "node tests/bridge.mjs",
+    "test:pairs": "node tests/pairs.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1",

@@ -30,13 +30,16 @@ const pages = {
 };
 function bar() {
   if (info.game) {
-    pages.external = [info.game.archive ? 'Recording' : 'Live game', 'pulse'];
+    pages.external = [
+      info.game.paired ? 'Build comparison' : info.game.archive ? 'Recording' : 'Live game',
+      'pulse',
+    ];
     pages.room = ['Sky Relay', 'wall'];
   }
   const nav =
     app.view === 'external'
       ? btn('view:external', pages.external[0], pages.external[1], '', 'aria-current="page"') +
-        (info.game.archive ? '' : btn('game-history', 'Recordings', 'archive')) +
+        (info.game.archive || info.game.paired ? '' : btn('game-history', 'Recordings', 'archive')) +
         btn('view:room', 'Sky Relay demo', 'wall')
       : Object.entries(pages)
           .map(([id, [title, sym]]) =>
@@ -49,7 +52,7 @@ function bar() {
     ${nav}
     </nav><div class="actions"><span class="online">${info.provider ? 'Reviewer ready' : 'Local mode'}</span>
       ${ib('help', 'Guide and shortcuts', 'info', 'ghost small')}
-      ${app.view === 'external' ? btn('game-report', 'Game log', 'log', 'primary') : btn('design', 'New test', 'plus', 'primary')}</div>`;
+      ${app.view === 'external' ? (info.game.paired ? btn('pair-export', 'Export', 'download', 'primary') : btn('game-report', 'Game log', 'log', 'primary')) : btn('design', 'New test', 'plus', 'primary')}</div>`;
 }
 
 function showError(e) {
@@ -195,6 +198,17 @@ function pop() {
   }
 }
 function showHelp() {
+  if (app.view === 'external' && info.game.paired)
+    return dialog(
+      'Comparing browser builds',
+      `<div class="stack">
+      <p>A is the first file and B is the second. The same pilot plans independently in each game. Both versions get the same assignment, starting seed and step budget. Open a pilot to compare the two screens.</p>
+      <p>Jump to the first change in reported state, control input, metric or another observation. The first state can include unchanging layout data. Capture steps can represent different simulated times. The clock indicator tracks timing differences.</p>
+      <p>After a pilot finishes, its last image stays visible. Comparisons of active steps exclude these holds. The results table uses each pilot’s own last active measurements, including unfinished attempts.</p>
+      <p>Replays use saved samples. Exports include pilot labels, hashes and measurements. Keep unreleased game details private.</p>
+    </div>`,
+      btn('cancel', 'Got it', 'check', 'primary')
+    );
   if (app.view === 'external')
     return dialog(
       'Browser game tests',

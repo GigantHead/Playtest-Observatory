@@ -21,6 +21,53 @@ Open **Game log** for the decisions, status and events. **Results** reports tota
 
 **Review** prepares a manually shareable excerpt of a chosen interval. Pick the fields and read the preview first. Opening an evidence link selects the actual active capture even for pilots that finished early. [Review details and privacy](reviewers.md#review-a-connected-browser-game).
 
+## Compare two browser builds
+
+First define the audience and task. For example, do people who check the exit first encounter more backtracking than people who collect nearby items? To test the mechanical part of the question, try two route policies on the same maps. Measure steps, completion and collisions. A shorter trip could remove a frustrating obstacle or an enjoyable puzzle. A preference claim requires evidence from players.
+
+After `npm ci`, run `npm run garden:compare`. Choose **Start paired test**. The [demo builder](../tools/garden-pair.mjs) removes three bushes in the middle row. Scoring, flower positions, inputs and seeds stay fixed. A is the original garden. B has the new crossing. The separate browser sessions run up to 12 pairs at a time. Each pilot chooses actions independently in response to the game it sees. At each step the comparison waits for both sides.
+
+![Nine pairs of Garden Courier screens after 19 moves. Basil on the right of the center row has zero flowers on A and three on B.](media/pair-overview.png)
+
+### Follow one change through a run
+
+1. Track **flowers** and select **Basil**, the third mailbox-first pilot. Choosing a tile freezes the view at the step you clicked. A live test continues in the background. Choose **Back to live** to follow it again. Pause the test itself for single steps.
+2. The first **State** difference at step 0 comes from the map. The first **Controls** difference is at step 1. The first **Metrics** and **Events** differences at step 3 show one flower picked on B. **Inspect data** shows the observations and the pilot's stated reason. Screen images are available for visual inspection. No pixel comparison is performed.
+3. Open **Decision log** and choose **With events**. Search for `picked` or an arrow key. The chart uses the selected measure and all active steps in this snapshot. The filter changes the list. A gap or an early finish ends a line. Select a row to go to its captures. Reopen the log to refresh it during play.
+4. At step 19 the two pilots stand on the same cell with zero and three flowers, respectively. B wins at step 20. Its held image stays visible as A continues to step 48. This pair has 21 shared observations including step zero. The comparison reports differences only when both sides took an active sample. Each log entry after the first finish includes only the side still active.
+
+![Decision log with the two flower counts, a chart, controls and event links](media/pair-log.png)
+
+At the end, set **Measure** to **steps**. The results use each pilot’s last active sample, independent of the step you are viewing. Only pairs with a numeric value on both sides enter the mean for a measure. A positive change means B had more. Check status and terminal counts before treating shorter time or fewer steps as a benefit. A loss can take less time than a win.
+
+| Route policy | A mean steps | B mean steps | Mean change B − A | Fewer / same / more steps |
+| --- | ---: | ---: | ---: | ---: |
+| Closest first | 22.67 | 21.33 | −1.33 | 2 / 1 / 0 |
+| Mailbox first | 46.67 | 30.00 | −16.67 | 3 / 0 / 0 |
+| Longest route | 44.67 | 37.33 | −7.33 | 3 / 0 / 0 |
+
+Means above are rounded separately. All 18 sessions won without collisions. The [browser test](../tests/pairs.mjs) checks the nine paired outcomes on seeds 1–3, including 351 active samples on A and 275 on B. Each policy saw just three maps. Repeat on previously unseen seeds before drawing conclusions about a wider set of levels.
+
+### Use your own builds
+
+```sh
+node server.mjs --game builds/a.html --against builds/b.html --pilot pilots.mjs --seed 17 --runs artifacts/pairs --open
+```
+
+Use identical files on both sides for a repeatability check before changing the game. Start small with `--count 1`. Two builds require up to twice the browser contexts, capture work and disk space. Keep per-pilot state inside `memory`. The module entry is loaded separately for each side, but imported helpers can share state in the same Node process. Use seeded choices. Control for unintended changes to map generation, hook names, units, timing, task definitions and end conditions.
+
+**Recorded steps and game time are different.** The comparison aligns step numbers. A timing difference flags unequal requested durations or accumulated time. Check both clocks. Once controls or their timing change, a later difference can reflect both the game change and the pilot's response. To isolate how one fixed input sequence behaves, write a pilot whose decisions depend only on step and seed.
+
+Expand **Recording IDs and file hashes** at the bottom. Each side has a separate folder. In the JSON export the IDs are `sources[0].id` and `sources[1].id`. Replace the example folder names with those IDs to open both recordings together.
+
+```sh
+node server.mjs --archive artifacts/pairs/RUN_A --against artifacts/pairs/RUN_B --open
+```
+
+Both folders must be complete, either at budget or with all pilots finished. Pairing checks the pilot entry hash, browser version, mode, viewport, seed, count, step duration and budget, then checks the assignments and per-pilot seeds. It reads the frames and checks the matching log entries before serving. A stopped test is still reviewable one side at a time. Separate recordings can also be compared if they meet these conditions. Matching settings cannot prove the same semantic meaning or verify the authenticity of a recording.
+
+**Export** provides a summary JSON and a CSV with a row per pilot and reported final metric. Review IDs, labels, status, question and numbers before sharing. Exports omit image payloads, raw state and individual control histories. Keep both recording folders to recover the full comparison. The [unit tests](../tests/pairs.test.mjs) cover holds, missing values, bad data and mismatched settings.
+
 ## What the game supplies
 
 Build a separate local HTML file with scripts, fonts and artwork embedded. Relative network resources and external services are unsupported. The driver appends `?test=1&seed=N`. In test mode disable wall-clock updates, initialize from the seed and expose these functions.

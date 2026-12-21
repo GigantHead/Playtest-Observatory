@@ -245,6 +245,11 @@ async function sync(A, at = frozen) {
 
 export async function render(app, A) {
   const meta = info.game;
+  if (meta.paired) {
+    const paired = await import('./game-pair.mjs');
+    if (app.view === 'external') return paired.render(app, A);
+    return;
+  }
   active = true;
   recording = null;
   model = null;
@@ -342,6 +347,7 @@ function openReport(report) {
   refresh();
 }
 export async function act(cmd, arg, el, app, A) {
+  if (info.game.paired) return (await import('./game-pair.mjs')).act(cmd, arg, el, app, A);
   if (cmd === 'game-history') {
     const items = await api('live/history');
     if (!active) return true;
