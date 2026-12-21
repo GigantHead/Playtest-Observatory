@@ -91,6 +91,23 @@ await sandbox(async (folder, b) => {
   });
 
   const archive = join(opts.runs, id);
+  const idle = await openGame({ ...opts, count: 1 });
+  await withPage(dir, b, { bridge: idle }, async ({ p, hit, visible }) => {
+    await visible('[data-do="bridge:start"]');
+    await hit('game-history');
+    await hit('game-open:' + id);
+    await visible('[data-do="game-live"]');
+    await hit('game-last');
+    await p.waitForFunction(() => Number(document.querySelector('#gameSeek').value) > 0);
+    assert.equal(await p.locator('.wall img').count(), 9);
+    await hit('game-live');
+    await visible('[data-do="bridge:start"]');
+    assert.equal(await p.textContent('#browserState'), 'Ready');
+    assert.equal(await p.textContent('#browserPosition'), '0 / 0');
+    assert.equal(await p.locator('#browserActivity .event').count(), 0);
+    assert(await p.locator('#gameSeek').isDisabled());
+    assert.match(await p.textContent('#browserStage'), /Ready for 1 browser/);
+  });
   const a = await archivedGame(archive);
   assert.equal(a.info().archive, true);
   await assert.rejects(a.view(-1));

@@ -105,12 +105,13 @@ function full(row) {
 function paint() {
   if (!active || !model) return;
   const { phase, frame, latest, manifest, problem } = model;
-  const meta = info.game;
+  const meta = manifest || info.game;
+  $('#gameTitle').textContent = meta.title;
   const rows = frame?.lanes ?? [],
     n = rows.length;
   const status = frozen != null && phase !== 'recorded' ? 'Reviewing' : (words[phase] ?? phase);
   $('#browserState').innerHTML = mark(status, status === 'Live' ? 'live' : phase === 'error' ? 'bad' : '');
-  const controlKey = phase + moving;
+  const controlKey = phase + moving + Boolean(frame);
   if ($('#browserControls').dataset.key !== controlKey) {
     $('#browserControls').innerHTML =
       (recording ? btn('game-live', 'Return to live', 'back') : '') +
@@ -121,6 +122,12 @@ function paint() {
     $('#browserControls').dataset.key = controlKey;
   }
   if (!frame) {
+    $('#browserActivity').replaceChildren();
+    $('#browserPosition').textContent = '0 / 0';
+    $('#gameSeek').max = 1;
+    $('#gameSeek').value = 0;
+    $('#gameSeek').disabled = true;
+    $('#browserID').textContent = meta.mode + ' · SHA-256 ' + meta.gameHash.slice(0, 12);
     $('#browserStage').innerHTML = empty(
       problem
         ? 'The live test stopped'
@@ -248,7 +255,7 @@ export async function render(app, A) {
   };
   $('#main').className = 'room external-room';
   $('#main').innerHTML = `<div class="room-tools">
-      <div class="title-block"><div class="hstack"><h1>${esc(meta.title)}</h1><span id="browserState"></span></div>
+      <div class="title-block"><div class="hstack"><h1 id="gameTitle">${esc(meta.title)}</h1><span id="browserState"></span></div>
         <span id="browserID" class="note">${esc(meta.mode)} · SHA-256 ${esc(meta.gameHash.slice(0, 12))}</span></div>
       <div class="actions" id="browserControls"></div>
     </div><p class="inline-error" id="browserError"></p>
@@ -441,7 +448,14 @@ export async function act(cmd, arg, el, app, A) {
   }
   if (cmd === 'game-play') {
     moving = !moving;
-    if (moving && model.frame.index >= model.latest) frozen = 0;
+    if (!moving) {
+      serial++;
+      clearTimeout(timer);
+      frozen = model.frame.index;
+      paint();
+      return true;
+    }
+    frozen = model.frame.index >= model.latest ? 0 : model.frame.index + 1;
   } else moving = false;
   if (cmd === 'game-prev') frozen = Math.max(0, model.frame.index - 1);
   if (cmd === 'game-next') frozen = Math.min(model.latest, model.frame.index + 1);
@@ -489,8 +503,8 @@ function showResults(report) {
   dialog(
     'Browser results',
     `<div class="stack">
-   <h3>${esc(info.game.title)} · ${esc(report.status)}</h3>
-   <p>${esc(info.game.question)}</p>
+   <h3>${esc(report.manifest.title)} · ${esc(report.status)}</h3>
+   <p>${esc(report.manifest.question)}</p>
    <div class="group three">
      ${[
        ['Active samples', num(observations.length, 0)],
