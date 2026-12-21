@@ -1,6 +1,6 @@
 # What an imitation test missed
 
-[Research brief](README.md) · [Audience design](audience.md) · [Six studies with published data](study/README.md) · [Run the app](../README.md)
+[Research brief](README.md) · [Audience design](audience.md) · [Studies with published data](study/README.md) · [Run the app](../README.md)
 
 **An agent can imitate controls, match the original completion rate, and still disagree about which change improves performance.** We found this in Sky Relay, the small original game in this repository. We then reproduced the disagreement on fresh courses, tested an alternative explanation and trained a second controller. The reference is a simulated planner. These experiments measure agreement with that planner. They do not establish human likeness or predict enjoyment.
 

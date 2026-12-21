@@ -1,0 +1,1958 @@
+{
+  "source": {
+    "enjoyment_prompts": 154152,
+    "career": 139730,
+    "eligible": 135270,
+    "at_zero": 0,
+    "at_one": 98,
+    "at_ceiling": 24170,
+    "no_answer": 4460,
+    "players_prompted": 8522,
+    "career_with_answers": 8331
+  },
+  "primary": {
+    "cuts": [
+      0.4,
+      0.6
+    ],
+    "threshold": 50,
+    "minimum": 0,
+    "at_least_pairs": [
+      8331,
+      5550,
+      3600,
+      2476
+    ],
+    "groups": {
+      "early": {
+        "previous": 249,
+        "third": 161,
+        "decisive": 156,
+        "later_higher": 76,
+        "later_share": 0.48717948717948717,
+        "ties": 5,
+        "within_50": 75,
+        "mean_change": -1.7391304347826086,
+        "median_change": 0.0,
+        "mean_pair": [
+          769.6335403726708,
+          767.8944099378882
+        ],
+        "ceiling_pair": [
+          4,
+          3
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 21,
+        "earlier_job_pairs": 46
+      },
+      "late": {
+        "previous": 207,
+        "third": 139,
+        "decisive": 135,
+        "later_higher": 66,
+        "later_share": 0.4888888888888889,
+        "ties": 4,
+        "within_50": 63,
+        "mean_change": -5.76978417266187,
+        "median_change": 0.0,
+        "mean_pair": [
+          787.2158273381295,
+          781.4460431654676
+        ],
+        "ceiling_pair": [
+          5,
+          7
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 24,
+        "earlier_job_pairs": 47
+      },
+      "mixed": {
+        "previous": 3144,
+        "third": 2176,
+        "decisive": 1861,
+        "later_higher": 930,
+        "later_share": 0.4997313272434175,
+        "ties": 315,
+        "within_50": 1345,
+        "mean_change": -3.322610294117647,
+        "median_change": 0.0,
+        "mean_pair": [
+          845.3901654411765,
+          842.0675551470588
+        ],
+        "ceiling_pair": [
+          424,
+          406
+        ],
+        "at_most_one_pair": [
+          2,
+          1
+        ],
+        "jobs": 33,
+        "earlier_job_pairs": 164
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 291
+        },
+        "early": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 156
+        },
+        "late": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 135
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.25164306695133953,
+          "accuracy": 0.4742268041237113,
+          "mean_prediction": 0.48749295586717545,
+          "n": 291
+        },
+        "early": {
+          "brier": 0.25204055957655097,
+          "accuracy": 0.4551282051282051,
+          "mean_prediction": 0.48817462192092453,
+          "n": 156
+        },
+        "late": {
+          "brier": 0.2511837421399841,
+          "accuracy": 0.4962962962962963,
+          "mean_prediction": 0.48670525287173183,
+          "n": 135
+        },
+        "balanced": {
+          "brier": 0.25161215085826755,
+          "accuracy": 0.4757122507122507
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.25263050892150174,
+          "accuracy": 0.46735395189003437,
+          "mean_prediction": 0.48825727703121036,
+          "n": 291
+        },
+        "early": {
+          "brier": 0.2533680385917498,
+          "accuracy": 0.4551282051282051,
+          "mean_prediction": 0.488023406065914,
+          "n": 156
+        },
+        "late": {
+          "brier": 0.2517782524136595,
+          "accuracy": 0.48148148148148145,
+          "mean_prediction": 0.4885275279244416,
+          "n": 135
+        },
+        "balanced": {
+          "brier": 0.2525731455027046,
+          "accuracy": 0.4683048433048433
+        }
+      },
+      "content": {
+        "all": {
+          "brier": 0.25133677445782254,
+          "accuracy": 0.5532646048109966,
+          "mean_prediction": 0.48554753330252964,
+          "n": 291
+        },
+        "early": {
+          "brier": 0.24828727854162808,
+          "accuracy": 0.5705128205128205,
+          "mean_prediction": 0.490775830641424,
+          "n": 156
+        },
+        "late": {
+          "brier": 0.25486063640542506,
+          "accuracy": 0.5333333333333333,
+          "mean_prediction": 0.4795059452664736,
+          "n": 135
+        },
+        "balanced": {
+          "brier": 0.25157395747352657,
+          "accuracy": 0.551923076923077
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.25028455938351496,
+          "accuracy": 0.563573883161512,
+          "mean_prediction": 0.4859528986174356,
+          "n": 291
+        },
+        "early": {
+          "brier": 0.24542401153094717,
+          "accuracy": 0.6153846153846154,
+          "mean_prediction": 0.482869510824312,
+          "n": 156
+        },
+        "late": {
+          "brier": 0.2559011924575932,
+          "accuracy": 0.5037037037037037,
+          "mean_prediction": 0.48951592451171166,
+          "n": 135
+        },
+        "balanced": {
+          "brier": 0.25066260199427015,
+          "accuracy": 0.5595441595441595
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.26039972969228736,
+          "accuracy": 0.5051546391752577,
+          "mean_prediction": 0.48236323708453704,
+          "n": 291
+        },
+        "early": {
+          "brier": 0.2587511165719644,
+          "accuracy": 0.46153846153846156,
+          "mean_prediction": 0.4963020003299944,
+          "n": 156
+        },
+        "late": {
+          "brier": 0.26230479374243837,
+          "accuracy": 0.5555555555555556,
+          "mean_prediction": 0.46625622177867526,
+          "n": 135
+        },
+        "balanced": {
+          "brier": 0.2605279551572014,
+          "accuracy": 0.5085470085470085
+        }
+      },
+      "new_job_pooled": {
+        "all": {
+          "brier": 0.25233368833191827,
+          "accuracy": 0.4742268041237113,
+          "mean_prediction": 0.4866344332199958,
+          "n": 291
+        },
+        "early": {
+          "brier": 0.2538801139020058,
+          "accuracy": 0.46153846153846156,
+          "mean_prediction": 0.4862800456092192,
+          "n": 156
+        },
+        "late": {
+          "brier": 0.25054670767315046,
+          "accuracy": 0.4888888888888889,
+          "mean_prediction": 0.4870439477924486,
+          "n": 135
+        },
+        "balanced": {
+          "brier": 0.25221341078757814,
+          "accuracy": 0.4752136752136752
+        }
+      },
+      "new_job_group": {
+        "all": {
+          "brier": 0.2546416349442666,
+          "accuracy": 0.4484536082474227,
+          "mean_prediction": 0.48619866694348807,
+          "n": 291
+        },
+        "early": {
+          "brier": 0.25781726761825957,
+          "accuracy": 0.42628205128205127,
+          "mean_prediction": 0.4848660359995104,
+          "n": 156
+        },
+        "late": {
+          "brier": 0.25097201496543026,
+          "accuracy": 0.4740740740740741,
+          "mean_prediction": 0.4877385960343068,
+          "n": 135
+        },
+        "balanced": {
+          "brier": 0.2543946412918449,
+          "accuracy": 0.4501780626780627
+        }
+      }
+    },
+    "gains": {
+      "content": 0.0010522150743075764,
+      "swapped": 0.010115170308772407,
+      "new_job": -0.0023079466123482944
+    },
+    "composition": {
+      "history": {
+        "identities": 68,
+        "shared": 24,
+        "shared_mass": 0.6911680911680912,
+        "represented": [
+          131,
+          112
+        ]
+      },
+      "target": {
+        "identities": 24,
+        "shared": 21,
+        "shared_mass": 0.8150997150997151,
+        "represented": [
+          156,
+          130
+        ]
+      }
+    },
+    "folds": [
+      60,
+      52,
+      61,
+      61,
+      57
+    ],
+    "uncertainty": {
+      "fixed_5000": [
+        {
+          "content": -0.005297587845394078,
+          "swapped": -0.001735535874352432,
+          "new_job": -0.004292480739326974
+        },
+        {
+          "content": 0.007036422940153269,
+          "swapped": 0.02147036053984258,
+          "new_job": -0.00029321168157060603
+        }
+      ],
+      "refit_2000": [
+        {
+          "content": -0.0148275129427658,
+          "swapped": -0.014127944961024111,
+          "new_job": -0.010136573417748793
+        },
+        {
+          "content": 0.009363827635661981,
+          "swapped": 0.03856803251131732,
+          "new_job": 0.0022046047595851654
+        }
+      ],
+      "raw_gap": 0.0017094017094017033,
+      "raw_gap_fixed": [
+        -0.1127882026588923,
+        0.11907012131158244
+      ],
+      "shuffle_tail": 358,
+      "shuffle_draws": 5000,
+      "shuffle_fraction": 0.07178564287142572
+    },
+    "criteria": {
+      "group_size": true,
+      "practical_gain": false,
+      "above_zero": false,
+      "beats_swap": true,
+      "both_groups": false,
+      "conditional_shuffle": false
+    },
+    "passes": false
+  },
+  "quarters": {
+    "cuts": [
+      0.25,
+      0.75
+    ],
+    "threshold": 50,
+    "minimum": 0,
+    "at_least_pairs": [
+      8331,
+      4259,
+      2359,
+      1401
+    ],
+    "groups": {
+      "early": {
+        "previous": 168,
+        "third": 83,
+        "decisive": 78,
+        "later_higher": 40,
+        "later_share": 0.5128205128205128,
+        "ties": 5,
+        "within_50": 38,
+        "mean_change": 6.228915662650603,
+        "median_change": 0.0,
+        "mean_pair": [
+          755.5903614457832,
+          761.8192771084338
+        ],
+        "ceiling_pair": [
+          4,
+          4
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 21,
+        "earlier_job_pairs": 34
+      },
+      "late": {
+        "previous": 155,
+        "third": 90,
+        "decisive": 85,
+        "later_higher": 46,
+        "later_share": 0.5411764705882353,
+        "ties": 5,
+        "within_50": 49,
+        "mean_change": 19.022222222222222,
+        "median_change": 4.0,
+        "mean_pair": [
+          802.8777777777777,
+          821.9
+        ],
+        "ceiling_pair": [
+          6,
+          8
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 19,
+        "earlier_job_pairs": 42
+      },
+      "mixed": {
+        "previous": 2036,
+        "third": 1228,
+        "decisive": 1050,
+        "later_higher": 518,
+        "later_share": 0.49333333333333335,
+        "ties": 178,
+        "within_50": 749,
+        "mean_change": 1.1685667752442996,
+        "median_change": 0.0,
+        "mean_pair": [
+          840.207654723127,
+          841.3762214983714
+        ],
+        "ceiling_pair": [
+          236,
+          221
+        ],
+        "at_most_one_pair": [
+          0,
+          1
+        ],
+        "jobs": 31,
+        "earlier_job_pairs": 165
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 163
+        },
+        "early": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 78
+        },
+        "late": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 85
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.2558419701344307,
+          "accuracy": 0.44785276073619634,
+          "mean_prediction": 0.5298116713992668,
+          "n": 163
+        },
+        "early": {
+          "brier": 0.25600087923028975,
+          "accuracy": 0.47435897435897434,
+          "mean_prediction": 0.53268090376256,
+          "n": 78
+        },
+        "late": {
+          "brier": 0.2556961476699954,
+          "accuracy": 0.4235294117647059,
+          "mean_prediction": 0.5271787287600095,
+          "n": 85
+        },
+        "balanced": {
+          "brier": 0.2558485134501426,
+          "accuracy": 0.4489441930618401
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.25725764554923297,
+          "accuracy": 0.4294478527607362,
+          "mean_prediction": 0.5284289601353113,
+          "n": 163
+        },
+        "early": {
+          "brier": 0.25669848138122386,
+          "accuracy": 0.4358974358974359,
+          "mean_prediction": 0.517315873253576,
+          "n": 78
+        },
+        "late": {
+          "brier": 0.25777076090340595,
+          "accuracy": 0.4235294117647059,
+          "mean_prediction": 0.5386268516267859,
+          "n": 85
+        },
+        "balanced": {
+          "brier": 0.2572346211423149,
+          "accuracy": 0.4297134238310709
+        }
+      },
+      "content": {
+        "all": {
+          "brier": 0.2560273345099414,
+          "accuracy": 0.48466257668711654,
+          "mean_prediction": 0.527923710128589,
+          "n": 163
+        },
+        "early": {
+          "brier": 0.2533984592763176,
+          "accuracy": 0.44871794871794873,
+          "mean_prediction": 0.5299921087548629,
+          "n": 78
+        },
+        "late": {
+          "brier": 0.25843971413609035,
+          "accuracy": 0.5176470588235295,
+          "mean_prediction": 0.526025650212714,
+          "n": 85
+        },
+        "balanced": {
+          "brier": 0.255919086706204,
+          "accuracy": 0.4831825037707391
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.2631156839985348,
+          "accuracy": 0.4785276073619632,
+          "mean_prediction": 0.5296518387783324,
+          "n": 163
+        },
+        "early": {
+          "brier": 0.2594368779779954,
+          "accuracy": 0.47435897435897434,
+          "mean_prediction": 0.5200605105497466,
+          "n": 78
+        },
+        "late": {
+          "brier": 0.26649152952326505,
+          "accuracy": 0.4823529411764706,
+          "mean_prediction": 0.5384532929175052,
+          "n": 85
+        },
+        "balanced": {
+          "brier": 0.26296420375063023,
+          "accuracy": 0.47835595776772244
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.25675422126613007,
+          "accuracy": 0.5276073619631901,
+          "mean_prediction": 0.5272883948337551,
+          "n": 163
+        },
+        "early": {
+          "brier": 0.2519468824804421,
+          "accuracy": 0.5128205128205128,
+          "mean_prediction": 0.5392795680525174,
+          "n": 78
+        },
+        "late": {
+          "brier": 0.261165661563585,
+          "accuracy": 0.5411764705882353,
+          "mean_prediction": 0.5162847299977142,
+          "n": 85
+        },
+        "balanced": {
+          "brier": 0.2565562720220136,
+          "accuracy": 0.526998491704374
+        }
+      },
+      "new_job_pooled": {
+        "all": {
+          "brier": 0.2564270887552092,
+          "accuracy": 0.4601226993865031,
+          "mean_prediction": 0.5310721420830627,
+          "n": 163
+        },
+        "early": {
+          "brier": 0.25667935434252154,
+          "accuracy": 0.46153846153846156,
+          "mean_prediction": 0.5337654353956952,
+          "n": 78
+        },
+        "late": {
+          "brier": 0.2561955979809697,
+          "accuracy": 0.4588235294117647,
+          "mean_prediction": 0.5286006493961766,
+          "n": 85
+        },
+        "balanced": {
+          "brier": 0.2564374761617456,
+          "accuracy": 0.46018099547511315
+        }
+      },
+      "new_job_group": {
+        "all": {
+          "brier": 0.25704031374734954,
+          "accuracy": 0.44785276073619634,
+          "mean_prediction": 0.5294008575069353,
+          "n": 163
+        },
+        "early": {
+          "brier": 0.2570006690747144,
+          "accuracy": 0.44871794871794873,
+          "mean_prediction": 0.5208361011524992,
+          "n": 78
+        },
+        "late": {
+          "brier": 0.25707669356459123,
+          "accuracy": 0.4470588235294118,
+          "mean_prediction": 0.5372602809851239,
+          "n": 85
+        },
+        "balanced": {
+          "brier": 0.2570386813196528,
+          "accuracy": 0.44788838612368026
+        }
+      }
+    },
+    "gains": {
+      "content": -0.007088349488593337,
+      "swapped": -0.006361462732404713,
+      "new_job": -0.0006132249921403487
+    },
+    "composition": {
+      "history": {
+        "identities": 57,
+        "shared": 19,
+        "shared_mass": 0.5238310708898944,
+        "represented": [
+          59,
+          57
+        ]
+      },
+      "target": {
+        "identities": 22,
+        "shared": 17,
+        "shared_mass": 0.8135746606334842,
+        "represented": [
+          74,
+          83
+        ]
+      }
+    },
+    "folds": [
+      29,
+      37,
+      33,
+      32,
+      32
+    ]
+  },
+  "halves": {
+    "cuts": [
+      0.5,
+      0.5
+    ],
+    "threshold": 50,
+    "minimum": 0,
+    "at_least_pairs": [
+      8331,
+      6082,
+      4221,
+      3068
+    ],
+    "groups": {
+      "early": {
+        "previous": 275,
+        "third": 186,
+        "decisive": 182,
+        "later_higher": 91,
+        "later_share": 0.5,
+        "ties": 4,
+        "within_50": 77,
+        "mean_change": -8.24731182795699,
+        "median_change": 0.0,
+        "mean_pair": [
+          769.5215053763441,
+          761.2741935483871
+        ],
+        "ceiling_pair": [
+          5,
+          3
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 21,
+        "earlier_job_pairs": 43
+      },
+      "late": {
+        "previous": 260,
+        "third": 187,
+        "decisive": 180,
+        "later_higher": 88,
+        "later_share": 0.4888888888888889,
+        "ties": 7,
+        "within_50": 73,
+        "mean_change": -2.5454545454545454,
+        "median_change": 0.0,
+        "mean_pair": [
+          769.9197860962566,
+          767.3743315508021
+        ],
+        "ceiling_pair": [
+          9,
+          11
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 21,
+        "earlier_job_pairs": 37
+      },
+      "mixed": {
+        "previous": 3686,
+        "third": 2695,
+        "decisive": 2325,
+        "later_higher": 1137,
+        "later_share": 0.4890322580645161,
+        "ties": 370,
+        "within_50": 1627,
+        "mean_change": -2.4423005565862708,
+        "median_change": 0.0,
+        "mean_pair": [
+          847.1276437847866,
+          844.6853432282004
+        ],
+        "ceiling_pair": [
+          510,
+          510
+        ],
+        "at_most_one_pair": [
+          5,
+          1
+        ],
+        "jobs": 32,
+        "earlier_job_pairs": 146
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 362
+        },
+        "early": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 182
+        },
+        "late": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 180
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.2503713343479493,
+          "accuracy": 0.4889502762430939,
+          "mean_prediction": 0.4942736438691601,
+          "n": 362
+        },
+        "early": {
+          "brier": 0.25159398396462046,
+          "accuracy": 0.4340659340659341,
+          "mean_prediction": 0.4945286380432044,
+          "n": 182
+        },
+        "late": {
+          "brier": 0.24913509973553735,
+          "accuracy": 0.5444444444444444,
+          "mean_prediction": 0.49401581642651515,
+          "n": 180
+        },
+        "balanced": {
+          "brier": 0.2503645418500789,
+          "accuracy": 0.48925518925518924
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.25600667711338493,
+          "accuracy": 0.4116022099447514,
+          "mean_prediction": 0.495727250826501,
+          "n": 362
+        },
+        "early": {
+          "brier": 0.2586818111441791,
+          "accuracy": 0.38461538461538464,
+          "mean_prediction": 0.5015265718995487,
+          "n": 182
+        },
+        "late": {
+          "brier": 0.2533018193711375,
+          "accuracy": 0.4388888888888889,
+          "mean_prediction": 0.48986349285264164,
+          "n": 180
+        },
+        "balanced": {
+          "brier": 0.2559918152576583,
+          "accuracy": 0.41175213675213673
+        }
+      },
+      "content": {
+        "all": {
+          "brier": 0.25303036194522543,
+          "accuracy": 0.494475138121547,
+          "mean_prediction": 0.5039108718476519,
+          "n": 362
+        },
+        "early": {
+          "brier": 0.25547768421211137,
+          "accuracy": 0.42857142857142855,
+          "mean_prediction": 0.5064626007797204,
+          "n": 182
+        },
+        "late": {
+          "brier": 0.2505558472087075,
+          "accuracy": 0.5611111111111111,
+          "mean_prediction": 0.5013307903718938,
+          "n": 180
+        },
+        "balanced": {
+          "brier": 0.25301676571040943,
+          "accuracy": 0.49484126984126986
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.26011197409694015,
+          "accuracy": 0.47513812154696133,
+          "mean_prediction": 0.5061830282311414,
+          "n": 362
+        },
+        "early": {
+          "brier": 0.2625721874067498,
+          "accuracy": 0.42857142857142855,
+          "mean_prediction": 0.5123129680702238,
+          "n": 182
+        },
+        "late": {
+          "brier": 0.25762442508368816,
+          "accuracy": 0.5222222222222223,
+          "mean_prediction": 0.49998497794940244,
+          "n": 180
+        },
+        "balanced": {
+          "brier": 0.260098306245219,
+          "accuracy": 0.4753968253968254
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.2538849885068909,
+          "accuracy": 0.5165745856353591,
+          "mean_prediction": 0.5037094991697869,
+          "n": 362
+        },
+        "early": {
+          "brier": 0.25655660432274446,
+          "accuracy": 0.4725274725274725,
+          "mean_prediction": 0.5053194858712113,
+          "n": 182
+        },
+        "late": {
+          "brier": 0.2511836880708611,
+          "accuracy": 0.5611111111111111,
+          "mean_prediction": 0.5020816237272356,
+          "n": 180
+        },
+        "balanced": {
+          "brier": 0.2538701461968028,
+          "accuracy": 0.5168192918192918
+        }
+      },
+      "new_job_pooled": {
+        "all": {
+          "brier": 0.2502196812902456,
+          "accuracy": 0.5041436464088398,
+          "mean_prediction": 0.49230297087793057,
+          "n": 362
+        },
+        "early": {
+          "brier": 0.25131592111533946,
+          "accuracy": 0.46703296703296704,
+          "mean_prediction": 0.4924346078943582,
+          "n": 182
+        },
+        "late": {
+          "brier": 0.2491112610226508,
+          "accuracy": 0.5416666666666666,
+          "mean_prediction": 0.49216987122798705,
+          "n": 180
+        },
+        "balanced": {
+          "brier": 0.2502135910689951,
+          "accuracy": 0.5043498168498168
+        }
+      },
+      "new_job_group": {
+        "all": {
+          "brier": 0.2555704984451246,
+          "accuracy": 0.4212707182320442,
+          "mean_prediction": 0.4936375503594441,
+          "n": 362
+        },
+        "early": {
+          "brier": 0.25795826683200607,
+          "accuracy": 0.4010989010989011,
+          "mean_prediction": 0.4979987055830798,
+          "n": 182
+        },
+        "late": {
+          "brier": 0.2531561992983889,
+          "accuracy": 0.44166666666666665,
+          "mean_prediction": 0.4892279378555459,
+          "n": 180
+        },
+        "balanced": {
+          "brier": 0.2555572330651975,
+          "accuracy": 0.4213827838827839
+        }
+      }
+    },
+    "gains": {
+      "content": -0.007081612151714716,
+      "swapped": -0.006226985590049307,
+      "new_job": -0.005350817154878956
+    },
+    "composition": {
+      "history": {
+        "identities": 60,
+        "shared": 19,
+        "shared_mass": 0.7766178266178266,
+        "represented": [
+          153,
+          163
+        ]
+      },
+      "target": {
+        "identities": 25,
+        "shared": 17,
+        "shared_mass": 0.8400488400488401,
+        "represented": [
+          170,
+          175
+        ]
+      }
+    },
+    "folds": [
+      77,
+      73,
+      78,
+      66,
+      68
+    ]
+  },
+  "history_1": {
+    "cuts": [
+      0.4,
+      0.6
+    ],
+    "threshold": 1,
+    "minimum": 0,
+    "at_least_pairs": [
+      8331,
+      5550,
+      3600,
+      2476
+    ],
+    "groups": {
+      "early": {
+        "previous": 784,
+        "third": 536,
+        "decisive": 511,
+        "later_higher": 259,
+        "later_share": 0.5068493150684932,
+        "ties": 25,
+        "within_50": 290,
+        "mean_change": -6.167910447761194,
+        "median_change": 0.0,
+        "mean_pair": [
+          812.2332089552239,
+          806.0652985074627
+        ],
+        "ceiling_pair": [
+          40,
+          31
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 29,
+        "earlier_job_pairs": 89
+      },
+      "late": {
+        "previous": 699,
+        "third": 491,
+        "decisive": 461,
+        "later_higher": 218,
+        "later_share": 0.47288503253796094,
+        "ties": 30,
+        "within_50": 281,
+        "mean_change": -4.0285132382892055,
+        "median_change": 0.0,
+        "mean_pair": [
+          820.7678207739308,
+          816.7393075356415
+        ],
+        "ceiling_pair": [
+          45,
+          46
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 29,
+        "earlier_job_pairs": 89
+      },
+      "mixed": {
+        "previous": 2117,
+        "third": 1449,
+        "decisive": 1180,
+        "later_higher": 595,
+        "later_share": 0.5042372881355932,
+        "ties": 269,
+        "within_50": 912,
+        "mean_change": -2.0897170462387855,
+        "median_change": 0.0,
+        "mean_pair": [
+          852.0006901311249,
+          849.9109730848861
+        ],
+        "ceiling_pair": [
+          348,
+          339
+        ],
+        "at_most_one_pair": [
+          2,
+          1
+        ],
+        "jobs": 32,
+        "earlier_job_pairs": 132
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 972
+        },
+        "early": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 511
+        },
+        "late": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 461
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.2504907175388647,
+          "accuracy": 0.4825102880658436,
+          "mean_prediction": 0.4901608417276859,
+          "n": 972
+        },
+        "early": {
+          "brier": 0.25083067655678776,
+          "accuracy": 0.46771037181996084,
+          "mean_prediction": 0.4904062931445283,
+          "n": 511
+        },
+        "late": {
+          "brier": 0.25011388661010403,
+          "accuracy": 0.49891540130151846,
+          "mean_prediction": 0.48988876868211884,
+          "n": 461
+        },
+        "balanced": {
+          "brier": 0.2504722815834459,
+          "accuracy": 0.4833128865607397
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.2506914601191637,
+          "accuracy": 0.49382716049382713,
+          "mean_prediction": 0.490388339677982,
+          "n": 972
+        },
+        "early": {
+          "brier": 0.25103123335450467,
+          "accuracy": 0.4637964774951076,
+          "mean_prediction": 0.5064338422957116,
+          "n": 511
+        },
+        "late": {
+          "brier": 0.25031483512293984,
+          "accuracy": 0.527114967462039,
+          "mean_prediction": 0.4726025439346851,
+          "n": 461
+        },
+        "balanced": {
+          "brier": 0.2506730342387222,
+          "accuracy": 0.4954557224785733
+        }
+      },
+      "content": {
+        "all": {
+          "brier": 0.25017560591238286,
+          "accuracy": 0.551440329218107,
+          "mean_prediction": 0.4868759285883583,
+          "n": 972
+        },
+        "early": {
+          "brier": 0.2463150658539844,
+          "accuracy": 0.5753424657534246,
+          "mean_prediction": 0.48524008132039725,
+          "n": 511
+        },
+        "late": {
+          "brier": 0.25445485964305875,
+          "accuracy": 0.5249457700650759,
+          "mean_prediction": 0.488689199638094,
+          "n": 461
+        },
+        "balanced": {
+          "brier": 0.25038496274852157,
+          "accuracy": 0.5501441179092503
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.2544559819909206,
+          "accuracy": 0.529835390946502,
+          "mean_prediction": 0.48624531289806316,
+          "n": 972
+        },
+        "early": {
+          "brier": 0.2487791609319374,
+          "accuracy": 0.5733855185909981,
+          "mean_prediction": 0.494680152019746,
+          "n": 511
+        },
+        "late": {
+          "brier": 0.2607485103231124,
+          "accuracy": 0.48156182212581344,
+          "mean_prediction": 0.47689563222305237,
+          "n": 461
+        },
+        "balanced": {
+          "brier": 0.2547638356275249,
+          "accuracy": 0.5274736703584058
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.25205763669452586,
+          "accuracy": 0.5462962962962963,
+          "mean_prediction": 0.48524445947476147,
+          "n": 972
+        },
+        "early": {
+          "brier": 0.24788299807881545,
+          "accuracy": 0.5596868884540117,
+          "mean_prediction": 0.4719012156049135,
+          "n": 511
+        },
+        "late": {
+          "brier": 0.2566850560711593,
+          "accuracy": 0.5314533622559653,
+          "mean_prediction": 0.5000349098380854,
+          "n": 461
+        },
+        "balanced": {
+          "brier": 0.25228402707498737,
+          "accuracy": 0.5455701253549885
+        }
+      },
+      "new_job_pooled": {
+        "all": {
+          "brier": 0.2511457343354817,
+          "accuracy": 0.492798353909465,
+          "mean_prediction": 0.4899976570629658,
+          "n": 972
+        },
+        "early": {
+          "brier": 0.25198656152305393,
+          "accuracy": 0.4755381604696673,
+          "mean_prediction": 0.49020949000480846,
+          "n": 511
+        },
+        "late": {
+          "brier": 0.2502137111405806,
+          "accuracy": 0.5119305856832972,
+          "mean_prediction": 0.48976284874782133,
+          "n": 461
+        },
+        "balanced": {
+          "brier": 0.25110013633181727,
+          "accuracy": 0.49373437307648227
+        }
+      },
+      "new_job_group": {
+        "all": {
+          "brier": 0.25120551664793994,
+          "accuracy": 0.4886831275720165,
+          "mean_prediction": 0.49014269180876474,
+          "n": 972
+        },
+        "early": {
+          "brier": 0.2526582753335023,
+          "accuracy": 0.45401174168297453,
+          "mean_prediction": 0.5054455171797892,
+          "n": 511
+        },
+        "late": {
+          "brier": 0.24959519194442076,
+          "accuracy": 0.527114967462039,
+          "mean_prediction": 0.47318012398969006,
+          "n": 461
+        },
+        "balanced": {
+          "brier": 0.25112673363896154,
+          "accuracy": 0.49056335457250677
+        }
+      }
+    },
+    "gains": {
+      "content": -0.00428037607853778,
+      "swapped": -0.0023983452963947795,
+      "new_job": -5.9782312458247255e-05
+    },
+    "composition": {
+      "history": {
+        "identities": 123,
+        "shared": 50,
+        "shared_mass": 0.8074550772378604,
+        "represented": [
+          463,
+          420
+        ]
+      },
+      "target": {
+        "identities": 32,
+        "shared": 26,
+        "shared_mass": 0.8911793047531318,
+        "represented": [
+          508,
+          458
+        ]
+      }
+    },
+    "folds": [
+      177,
+      218,
+      196,
+      203,
+      178
+    ]
+  },
+  "history_100": {
+    "cuts": [
+      0.4,
+      0.6
+    ],
+    "threshold": 100,
+    "minimum": 0,
+    "at_least_pairs": [
+      8331,
+      5550,
+      3600,
+      2476
+    ],
+    "groups": {
+      "early": {
+        "previous": 97,
+        "third": 56,
+        "decisive": 55,
+        "later_higher": 21,
+        "later_share": 0.38181818181818183,
+        "ties": 1,
+        "within_50": 21,
+        "mean_change": -21.089285714285715,
+        "median_change": -25.5,
+        "mean_pair": [
+          770.2321428571429,
+          749.1428571428571
+        ],
+        "ceiling_pair": [
+          1,
+          0
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 14,
+        "earlier_job_pairs": 20
+      },
+      "late": {
+        "previous": 69,
+        "third": 44,
+        "decisive": 41,
+        "later_higher": 22,
+        "later_share": 0.5365853658536586,
+        "ties": 3,
+        "within_50": 22,
+        "mean_change": 13.795454545454545,
+        "median_change": 0.5,
+        "mean_pair": [
+          787.9090909090909,
+          801.7045454545455
+        ],
+        "ceiling_pair": [
+          3,
+          4
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 16,
+        "earlier_job_pairs": 22
+      },
+      "mixed": {
+        "previous": 3434,
+        "third": 2376,
+        "decisive": 2056,
+        "later_higher": 1029,
+        "later_share": 0.5004863813229572,
+        "ties": 320,
+        "within_50": 1440,
+        "mean_change": -3.256734006734007,
+        "median_change": 0.0,
+        "mean_pair": [
+          839.689393939394,
+          836.4326599326599
+        ],
+        "ceiling_pair": [
+          429,
+          412
+        ],
+        "at_most_one_pair": [
+          2,
+          1
+        ],
+        "jobs": 33,
+        "earlier_job_pairs": 171
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 96
+        },
+        "early": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 55
+        },
+        "late": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 41
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.25612017824186856,
+          "accuracy": 0.5,
+          "mean_prediction": 0.44870064924917236,
+          "n": 96
+        },
+        "early": {
+          "brier": 0.2504531558135105,
+          "accuracy": 0.5545454545454546,
+          "mean_prediction": 0.44919406570499776,
+          "n": 55
+        },
+        "late": {
+          "brier": 0.263722281499422,
+          "accuracy": 0.4268292682926829,
+          "mean_prediction": 0.44803874912550434,
+          "n": 41
+        },
+        "balanced": {
+          "brier": 0.2570877186564663,
+          "accuracy": 0.49068736141906877
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.25311652564215087,
+          "accuracy": 0.5520833333333334,
+          "mean_prediction": 0.4488680180335765,
+          "n": 96
+        },
+        "early": {
+          "brier": 0.24945550874448488,
+          "accuracy": 0.6181818181818182,
+          "mean_prediction": 0.38745832182002393,
+          "n": 55
+        },
+        "late": {
+          "brier": 0.2580276458707273,
+          "accuracy": 0.4634146341463415,
+          "mean_prediction": 0.5312468788078544,
+          "n": 41
+        },
+        "balanced": {
+          "brier": 0.2537415773076061,
+          "accuracy": 0.5407982261640798
+        }
+      },
+      "content": {
+        "all": {
+          "brier": 0.2555314910878313,
+          "accuracy": 0.453125,
+          "mean_prediction": 0.4482133550953166,
+          "n": 96
+        },
+        "early": {
+          "brier": 0.24906664325694852,
+          "accuracy": 0.4909090909090909,
+          "mean_prediction": 0.46224475057134046,
+          "n": 55
+        },
+        "late": {
+          "brier": 0.2642038479341375,
+          "accuracy": 0.4024390243902439,
+          "mean_prediction": 0.42939075140796756,
+          "n": 41
+        },
+        "balanced": {
+          "brier": 0.256635245595543,
+          "accuracy": 0.4466740576496674
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.2555044455384134,
+          "accuracy": 0.4739583333333333,
+          "mean_prediction": 0.44733657916419894,
+          "n": 96
+        },
+        "early": {
+          "brier": 0.24898405699985127,
+          "accuracy": 0.4727272727272727,
+          "mean_prediction": 0.4407840865306223,
+          "n": 55
+        },
+        "late": {
+          "brier": 0.2642513082120943,
+          "accuracy": 0.47560975609756095,
+          "mean_prediction": 0.45612650830680174,
+          "n": 41
+        },
+        "balanced": {
+          "brier": 0.2566176826059728,
+          "accuracy": 0.4741685144124168
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.26279229920501046,
+          "accuracy": 0.4739583333333333,
+          "mean_prediction": 0.4509863544592904,
+          "n": 96
+        },
+        "early": {
+          "brier": 0.2560082847510853,
+          "accuracy": 0.4727272727272727,
+          "mean_prediction": 0.4950092978068643,
+          "n": 55
+        },
+        "late": {
+          "brier": 0.2718928063993004,
+          "accuracy": 0.47560975609756095,
+          "mean_prediction": 0.3919311865540083,
+          "n": 41
+        },
+        "balanced": {
+          "brier": 0.2639505455751928,
+          "accuracy": 0.4741685144124168
+        }
+      },
+      "new_job_pooled": {
+        "all": {
+          "brier": 0.25907269562443835,
+          "accuracy": 0.4947916666666667,
+          "mean_prediction": 0.44542566470038975,
+          "n": 96
+        },
+        "early": {
+          "brier": 0.2543198699788744,
+          "accuracy": 0.5272727272727272,
+          "mean_prediction": 0.4412462462502566,
+          "n": 55
+        },
+        "late": {
+          "brier": 0.2654484373440974,
+          "accuracy": 0.45121951219512196,
+          "mean_prediction": 0.45103220164568997,
+          "n": 41
+        },
+        "balanced": {
+          "brier": 0.2598841536614859,
+          "accuracy": 0.4892461197339246
+        }
+      },
+      "new_job_group": {
+        "all": {
+          "brier": 0.2552085589870713,
+          "accuracy": 0.5520833333333334,
+          "mean_prediction": 0.44059346207135935,
+          "n": 96
+        },
+        "early": {
+          "brier": 0.25495961358586244,
+          "accuracy": 0.6181818181818182,
+          "mean_prediction": 0.37505796136453323,
+          "n": 55
+        },
+        "late": {
+          "brier": 0.2555425101350343,
+          "accuracy": 0.4634146341463415,
+          "mean_prediction": 0.5285069386292968,
+          "n": 41
+        },
+        "balanced": {
+          "brier": 0.2552510618604484,
+          "accuracy": 0.5407982261640798
+        }
+      }
+    },
+    "gains": {
+      "content": 2.7045549417916103e-05,
+      "swapped": 0.0072878536665970895,
+      "new_job": 0.003864136637367075
+    },
+    "composition": {
+      "history": {
+        "identities": 32,
+        "shared": 9,
+        "shared_mass": 0.5902439024390244,
+        "represented": [
+          40,
+          28
+        ]
+      },
+      "target": {
+        "identities": 19,
+        "shared": 11,
+        "shared_mass": 0.67450110864745,
+        "represented": [
+          51,
+          35
+        ]
+      }
+    },
+    "folds": [
+      17,
+      16,
+      23,
+      19,
+      21
+    ]
+  },
+  "target_50": {
+    "cuts": [
+      0.4,
+      0.6
+    ],
+    "threshold": 50,
+    "minimum": 50,
+    "at_least_pairs": [
+      8331,
+      5550,
+      3600,
+      2476
+    ],
+    "groups": {
+      "early": {
+        "previous": 249,
+        "third": 161,
+        "decisive": 87,
+        "later_higher": 45,
+        "later_share": 0.5172413793103449,
+        "ties": 5,
+        "within_50": 75,
+        "mean_change": -1.7391304347826086,
+        "median_change": 0.0,
+        "mean_pair": [
+          769.6335403726708,
+          767.8944099378882
+        ],
+        "ceiling_pair": [
+          4,
+          3
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 21,
+        "earlier_job_pairs": 46
+      },
+      "late": {
+        "previous": 207,
+        "third": 139,
+        "decisive": 78,
+        "later_higher": 34,
+        "later_share": 0.4358974358974359,
+        "ties": 4,
+        "within_50": 63,
+        "mean_change": -5.76978417266187,
+        "median_change": 0.0,
+        "mean_pair": [
+          787.2158273381295,
+          781.4460431654676
+        ],
+        "ceiling_pair": [
+          5,
+          7
+        ],
+        "at_most_one_pair": [
+          0,
+          0
+        ],
+        "jobs": 24,
+        "earlier_job_pairs": 47
+      },
+      "mixed": {
+        "previous": 3144,
+        "third": 2176,
+        "decisive": 843,
+        "later_higher": 412,
+        "later_share": 0.4887307236061684,
+        "ties": 315,
+        "within_50": 1345,
+        "mean_change": -3.322610294117647,
+        "median_change": 0.0,
+        "mean_pair": [
+          845.3901654411765,
+          842.0675551470588
+        ],
+        "ceiling_pair": [
+          424,
+          406
+        ],
+        "at_most_one_pair": [
+          2,
+          1
+        ],
+        "jobs": 33,
+        "earlier_job_pairs": 164
+      }
+    },
+    "scores": {
+      "chance": {
+        "all": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 165
+        },
+        "early": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 87
+        },
+        "late": {
+          "brier": 0.25,
+          "accuracy": 0.5,
+          "mean_prediction": 0.5,
+          "n": 78
+        },
+        "balanced": {
+          "brier": 0.25,
+          "accuracy": 0.5
+        }
+      },
+      "pooled": {
+        "all": {
+          "brier": 0.2512246957913339,
+          "accuracy": 0.5212121212121212,
+          "mean_prediction": 0.4788087691637182,
+          "n": 165
+        },
+        "early": {
+          "brier": 0.25264547469332493,
+          "accuracy": 0.4827586206896552,
+          "mean_prediction": 0.4794514370714801,
+          "n": 87
+        },
+        "late": {
+          "brier": 0.24963998086218994,
+          "accuracy": 0.5641025641025641,
+          "mean_prediction": 0.47809194726659926,
+          "n": 78
+        },
+        "balanced": {
+          "brier": 0.2511427277777574,
+          "accuracy": 0.5234305923961097
+        }
+      },
+      "group": {
+        "all": {
+          "brier": 0.2526738183688311,
+          "accuracy": 0.503030303030303,
+          "mean_prediction": 0.47859032540029045,
+          "n": 165
+        },
+        "early": {
+          "brier": 0.25360242141629186,
+          "accuracy": 0.4482758620689655,
+          "mean_prediction": 0.5150725242177291,
+          "n": 87
+        },
+        "late": {
+          "brier": 0.25163806881589434,
+          "accuracy": 0.5641025641025641,
+          "mean_prediction": 0.43789864210391644,
+          "n": 78
+        },
+        "balanced": {
+          "brier": 0.2526202451160931,
+          "accuracy": 0.5061892130857648
+        }
+      },
+      "content": {
+        "all": {
+          "brier": 0.2515503701297442,
+          "accuracy": 0.5818181818181818,
+          "mean_prediction": 0.48412942917141344,
+          "n": 165
+        },
+        "early": {
+          "brier": 0.24887880240119545,
+          "accuracy": 0.5632183908045977,
+          "mean_prediction": 0.48006563153078063,
+          "n": 87
+        },
+        "late": {
+          "brier": 0.2545301956731254,
+          "accuracy": 0.6025641025641025,
+          "mean_prediction": 0.4886621265398116,
+          "n": 78
+        },
+        "balanced": {
+          "brier": 0.2517044990371604,
+          "accuracy": 0.5828912466843501
+        }
+      },
+      "localized": {
+        "all": {
+          "brier": 0.2536670694476509,
+          "accuracy": 0.5212121212121212,
+          "mean_prediction": 0.4857483078410532,
+          "n": 165
+        },
+        "early": {
+          "brier": 0.2505014623578278,
+          "accuracy": 0.5402298850574713,
+          "mean_prediction": 0.49445170577064756,
+          "n": 87
+        },
+        "late": {
+          "brier": 0.2571979388939922,
+          "accuracy": 0.5,
+          "mean_prediction": 0.4760406716888133,
+          "n": 78
+        },
+        "balanced": {
+          "brier": 0.25384970062590995,
+          "accuracy": 0.5201149425287357
+        }
+      },
+      "swapped": {
+        "all": {
+          "brier": 0.2571501442396313,
+          "accuracy": 0.49696969696969695,
+          "mean_prediction": 0.48133484377956703,
+          "n": 165
+        },
+        "early": {
+          "brier": 0.2544411208040267,
+          "accuracy": 0.4482758620689655,
+          "mean_prediction": 0.46198553346636745,
+          "n": 87
+        },
+        "late": {
+          "brier": 0.26017174730242093,
+          "accuracy": 0.5512820512820513,
+          "mean_prediction": 0.5029167668212129,
+          "n": 78
+        },
+        "balanced": {
+          "brier": 0.25730643405322384,
+          "accuracy": 0.4997789566755084
+        }
+      },
+      "new_job_pooled": {
+        "all": {
+          "brier": 0.25271843032036834,
+          "accuracy": 0.5151515151515151,
+          "mean_prediction": 0.474032811104978,
+          "n": 165
+        },
+        "early": {
+          "brier": 0.2560345834235753,
+          "accuracy": 0.47701149425287354,
+          "mean_prediction": 0.47594769159028016,
+          "n": 87
+        },
+        "late": {
+          "brier": 0.24901964416679134,
+          "accuracy": 0.5576923076923077,
+          "mean_prediction": 0.4718969828713719,
+          "n": 78
+        },
+        "balanced": {
+          "brier": 0.25252711379518333,
+          "accuracy": 0.5173519009725907
+        }
+      },
+      "new_job_group": {
+        "all": {
+          "brier": 0.2550401938667277,
+          "accuracy": 0.4666666666666667,
+          "mean_prediction": 0.4741851797226824,
+          "n": 165
+        },
+        "early": {
+          "brier": 0.2592063386771483,
+          "accuracy": 0.3793103448275862,
+          "mean_prediction": 0.5097906791789462,
+          "n": 87
+        },
+        "late": {
+          "brier": 0.25039334003972014,
+          "accuracy": 0.5641025641025641,
+          "mean_prediction": 0.4344713534060804,
+          "n": 78
+        },
+        "balanced": {
+          "brier": 0.2547998393584342,
+          "accuracy": 0.47170645446507514
+        }
+      }
+    },
+    "gains": {
+      "content": -0.002116699317906754,
+      "swapped": 0.0034830747919803555,
+      "new_job": -0.0023217635463593585
+    },
+    "composition": {
+      "history": {
+        "identities": 51,
+        "shared": 13,
+        "shared_mass": 0.5477453580901857,
+        "represented": [
+          63,
+          55
+        ]
+      },
+      "target": {
+        "identities": 24,
+        "shared": 16,
+        "shared_mass": 0.7625994694960212,
+        "represented": [
+          81,
+          71
+        ]
+      }
+    },
+    "folds": [
+      34,
+      30,
+      27,
+      38,
+      36
+    ]
+  }
+}

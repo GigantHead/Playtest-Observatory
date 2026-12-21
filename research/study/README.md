@@ -1,4 +1,4 @@
-# Six secondary analyses
+# Secondary analyses of published human data
 
 [Research brief](../README.md) · [Initial analysis plan](plan.md) · [Individual preferences plan](audience-plan.md)
 
@@ -156,6 +156,12 @@ The website describes higher ratings as stronger. Both release codebooks label z
 All 193 rows contribute to the response audit. The engagement choices were 62 first, 64 second, 62 equal, four neither and one invalid. Both challenge and engagement must have a direction to test the association. In the distinct-vector analysis, the 13 initially aligned files had 78.2% alignment later, compared with 53.3% among the ten initially unaligned files. Both groups still lean toward alignment, which explains why a single preference bit fails to beat the majority rule. For frustration in place of challenge the estimated advantage falls from 10.0 to 4.76 points. Both intervals include zero.
 
 Intervals resample respondent-level paired differences 5,000 times with predictions fixed. They omit uncertainty in shared training votes. Removing repeats changes who remains eligible. The comparison is a sensitivity check, without a causal estimate of bias. No labels were inferred for discarded choices. An independent tabulation also reproduced the denominators, both primary accuracies and the count of repeated rows.
+
+## G · Can the timing of enjoyment define a player group?
+
+[Results](progress.md) · [Plan](progress-plan.md) · [Code](progress.py) · [Output](progress_results.json) · [Verification](verify_progress.py)
+
+Earlier ratings on two career jobs in PowerWash Simulator separated 300 consistent histories among 2,476 people with three measured jobs. On the third job the rates favoring late play were 48.7% and 48.9% among unequal answers. The profile forecast missed its practical threshold and failed one group's comparison with a simpler content model. See the [reproduction instructions](progress.md#reproduce) and [planned content follow-up](content-plan.md).
 
 ## Attribution and integrity
 

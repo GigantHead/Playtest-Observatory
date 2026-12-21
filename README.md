@@ -41,7 +41,7 @@ Select **Start live test**. Check the [integration guide](docs/adapter.md) befor
 
 ## What the evidence means
 
-- [Six studies with published human data](research/study/README.md) explore preference differences, rating bias, difficulty, engagement, repeated answers and limitations of simulation.
+- [Studies with published human data](research/study/README.md) explore preference differences, rating bias, difficulty, engagement, repeated answers and limitations of simulation.
 - [Our controller experiments](research/prototype.md) found that a network matching about 85% of intended controls could still predict the opposite effect of speeding up a game. Changing the stopping rule changed the conclusion again.
 - [Separating goals from steering](research/profiles.md) helped a local network preserve different choices between two simulated audiences. It still missed almost half the distinctions on the high-challenge comparison.
 - [Audience design](research/audience.md) separates what people want, what they can do, their experience with the task and what the test asks them to do. The software keeps performance, model opinions and volunteered answers separate. No bot produces a validated human fun score.

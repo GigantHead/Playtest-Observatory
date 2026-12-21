@@ -69,6 +69,12 @@ In the [Platformer Experience Dataset](https://ped.institutedigitalgames.com/dat
 
 **Product decision.** Keep every answer, flag exact repeats, show counts for distinct participant codes and examine sensitivity to how repeats are treated. Separate the question of how challenging the game felt from the question of wanting another round.
 
+### 7 · A profile needs a test on the next experience
+
+In the [PowerWash Simulator research data](https://pmc.ncbi.nlm.nih.gov/articles/PMC10499864/), we compared ratings early and late in a job. Among 2,476 people with measurements across three distinct jobs, only 300 met our rule for consistently favoring one phase by a meaningful margin on both earlier jobs. On the third job, the share giving the later phase a higher score was **48.7% vs 48.9%** among unequal answers. The range on the difference still included sizable effects both ways. [Study G and five sensitivity checks](study/progress.md)
+
+**Product decision.** Keep mixed evidence as its own outcome. Two earlier experiences can suggest a question for the next playtest. Require evidence of repeatability before assigning a persistent label.
+
 ## Direct tests in the prototype
 
 [Imitation and transfer](prototype.md) tests whether predicting one input correctly means the controller can forecast the effect of a game change. [When two players both want a challenge](profiles.md) studies which profile differences are lost or invented by a learned controller. The newer explicit-goal pilot matched both reference commands on 52.3% of the cases that distinguished the two planning profiles. That is a concrete improvement against an artificial reference. Human preferences remain a separate question.
