@@ -35,3 +35,10 @@ gauntlet-*.csv
 gauntlet-check-in-*.html
 cohorts/
 recordings/
+
+# Player memories, local model settings, training examples and comparison outputs
+agent-memory/
+agent-studies/
+*.local.json
+*.gguf
+*.safetensors

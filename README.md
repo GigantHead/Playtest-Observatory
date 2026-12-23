@@ -2,7 +2,7 @@
 
 Watch a team of bots play, rewind a failure and compare a design change for the players you want to reach. The local dashboard starts with nine pilots. Each row has a different goal. Each column shares a course and level of control skill.
 
-[Run live personas](docs/personas.md) · [Download player cards](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) · [Meet all 24 players](research/personas/README.md) · [Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
+[Agents and memory](docs/agents.md) · [Run live personas](docs/personas.md) · [Download player cards](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) · [Meet all 24 players](research/personas/README.md) · [Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
 
 ![Nine live flights with a shared timeline, activity log and measurements](docs/media/monitor.png)
 
@@ -28,7 +28,7 @@ The server prints a loopback address, normally [127.0.0.1:4173](http://127.0.0.1
 
 ## Watch the cards play
 
-Use a local Chrome, Edge or Playwright Chromium browser. Run the following from the project directory.
+Use a local Chrome, Edge or Playwright Chromium browser. On Windows, double-click **Launch personas.cmd**. It offers to install the pinned packages if needed. Or run the following from the project directory.
 
 ```sh
 npm ci
@@ -42,6 +42,16 @@ Choose **Arcade regulars** and press **Start live test**. Select a screen to see
 The [live persona guide](docs/personas.md) explains how to change the mix, inspect a retry decision and compare the simulation with player feedback. These bots use local rules and online learning from game events. All model parameters are hypotheses. This workflow needs no account, external model or API key.
 
 Try [the 24-player experiment](docs/personas.md#find-a-player-in-a-large-study). You can change one term in the retry calculation, inspect which choices would flip and later check the assumptions against players' interests, enjoyment, immediate decisions and reported visits a week later.
+
+## Try a returning player
+
+In Garden Courier choose **Agents → Scout → Remember visits**. Name a memory bank, start a test and let it finish. Reopen **Agents → Inspect players**. Keep the audience seed, set a new board seed, choose **Read only** and play again. The game starts over. The players remember part of their practice, discoveries and changing priorities.
+
+[![The Agents page with a local CPU learner, memory controls and options for other models](docs/media/agents.png)](docs/agents.md)
+
+**New comparison** tests Native and Scout on the same players and boards. Add an installed local model to compare all three. Watch a full recording to see when a goal changed, then compare the actual inputs side by side. A forced visit tests how memory affects behavior. Voluntary return and enjoyment need [separate feedback](docs/personas.md).
+
+Native and Scout run on the CPU without a model download. The [agent guide](docs/agents.md) covers Ollama, LM Studio, custom weight files, training a small policy, local services, opt-in API connections and OpenRouter sign-in. Remote planning is disabled by default.
 
 ## Six things to try with Sky Relay
 
@@ -94,6 +104,7 @@ npm run test:ui
 npm run test:bridge
 npm run test:pairs
 npm run test:live
+npm run test:agents
 npm run test:cards
 npm run test:cards:browser
 npm run replicate

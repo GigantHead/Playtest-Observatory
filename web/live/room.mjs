@@ -19,6 +19,7 @@ import {
   modal,
 } from './kit.mjs';
 import { axes, labels } from '../engine/population.mjs';
+import { planMarker, planTile, statusLine, planWarning } from './strategy-panel.mjs';
 
 export const phaseName = {
   idle: 'Ready',
@@ -50,7 +51,8 @@ export function controls(s) {
         ? tiny('step', 'Advance one observation', 'jump') + act('resume', 'Resume', 'play', 'primary')
         : act('pause', 'Pause', 'pause', 'primary')) + act('stop', 'Finish', 'stop', 'quiet')
     );
-  if (t === 'loading' || t === 'closing') return tag(phaseName[t] + '…');
+  if (t === 'loading' || t === 'closing')
+    return tag(phaseName[t] + '…') + (t === 'loading' ? act('stop', 'Cancel', 'stop', 'quiet') : '');
   return (
     (record && !s.meta.archive ? act('home', 'Back to session', 'pulse', 'quiet') : '') +
     (s.frame
@@ -75,6 +77,7 @@ const graphic = (seq) => {
 };
 export function marker(l) {
   const m = l.mind;
+  if (m.strategy?.decision) return planMarker(l);
   if (m.choice)
     return [
       m.choice.again ? 'Retry decision' : 'Stop decision',
@@ -130,7 +133,7 @@ function subOverview(s, rows) {
   }
   const p = s.manifest.personas.lanes[l.id];
   const decision = m.latestChoice;
-  return `<div class="row"><span class="kicker">Modeled signals</span>${tiny('model', 'About these signals', 'info')}</div>
+  return `${planTile(s, l, seq)}<div class="row"><span class="kicker">Modeled signals</span>${tiny('model', 'About these signals', 'info')}</div>
   <div class="keyline">${[
     ['Skill', 'skill', 'aqua'],
     ['Curiosity', 'interest', 'gold'],
@@ -211,15 +214,16 @@ export function paint(s) {
     '#sessionlabel',
     [
       meta.personas.config.name,
-      meta.personas.config.adapt ? 'Adaptive' : 'Fixed',
+      statusLine(s) || (meta.personas.config.adapt ? 'Adaptive' : 'Fixed'),
       meta.count + ' bots',
       'Seed ' + meta.seed,
     ].join('  /  ')
   );
   write('#liveButtons', (s.zoom ? act('unzoom', 'All screens', 'back', 'quiet') : '') + controls(s));
   const problem = $('#problem');
-  problem.hidden = !s.problem;
-  text(problem, s.problem || '');
+  const warn = s.problem || planWarning(s);
+  problem.hidden = !warn;
+  text(problem, warn || '');
   const wall = $('#wall');
   if (!frame || !manifest) {
     wall.className = 'emptywall';
@@ -351,7 +355,7 @@ export function modelInfo(s) {
       : ''
   }
   <p>Skill grows with practice. First discoveries raise curiosity. Setbacks raise friction and the priority of safety. A new goal must beat the old one by enough to justify a switch. White ticks show starting preferences on a 0–100 scale.</p>
-  ${m?.practice ? trials(m) + '<p>Both groups try each technique once when possible. Only resolved opportunities count. The learner combines priorities with its own history and a bonus for less familiar techniques. The fixed control records the same counts without using them.</p>' : ''}
+  ${m?.practice ? trials(m) + '<p>Fresh players try each technique once when possible. Returning players can start with discounted practice counts. Only resolved opportunities count. The learner combines priorities with its own history and a bonus for less familiar techniques. The fixed control records the same counts without using them.</p>' : ''}
   <p>At an ending, a positive margin leads to a retry. A later game start must confirm it. The fixed control keeps its original skills and preferences and still considers the number of completed attempts.</p>
   ${q ? `<div class="block"><h3>Attempt ${q.attempt} · ${esc(q.outcome)}</h3>${q.terms.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><b>${sign(v)}</b></div>`).join('')}<div class="row total"><b>${q.again ? (q.confirmed === null ? 'Retry requested' : 'Restart confirmed') : 'Stop'}</b><strong>${sign(q.margin)}</strong></div></div>${tipping(q)}<small>This calculation describes the rule at this moment. Changing a game mechanic might also change the rest of the run.</small>` : '<small>No completed attempt for this player yet.</small>'}
  </div>`

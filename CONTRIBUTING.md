@@ -12,6 +12,8 @@ npm test
 npm run format:check
 npm run test:ui
 npm run test:bridge
+npm run test:live
+npm run test:agents
 ```
 
 Run `npm run replicate` for changes to the physics, pilots, study procedures or published scores. It rebuilds the [simulation experiments](research/prototype.md). To repeat the secondary analyses, use the separate [data instructions](research/study/README.md). Training uses only synthetic inputs. Do not edit generated parameter modules by hand.
@@ -26,6 +28,8 @@ Run `npm run replicate` for changes to the physics, pilots, study procedures or 
 | Paired effects and case selection | `web/engine/analysis.mjs`, `probes.mjs`, `responses.mjs`, `worker.mjs` |
 | Human-facing views | `web/app.mjs`, `room.mjs`, `dialogs.mjs`, `results.mjs`, `experiments.mjs`, `study.mjs` |
 | External standalone games | `lib/bridge.mjs`, `web/external.mjs`, `examples/`, `tools/reproduce.mjs` |
+| Live persona strategies and memory | `web/engine/strategy.mjs`, `lib/agent-*.mjs`, `web/live/agents.mjs`, `docs/agents.md` |
+| Strategy experiments | `web/engine/strategy-match.mjs`, `web/engine/visit-comparison.mjs`, `tools/agent-study.mjs`, `tools/fit-policy.mjs` |
 | Validation | `tests/`, `tools/replicate.mjs`, `research/study/` |
 
 Paths without a directory in a row use the preceding directory. The dashboard uses browser modules and Canvas. The simulator, replay and statistics can run in Node without a DOM. A game tick is the unit of timing, an evidence ID belongs to one run, and the browser renderer must never advance simulation state.
@@ -34,6 +38,7 @@ Paths without a directory in a row use the preceding directory. The dashboard us
 
 - State your audience, the decision, the intervention and what would count against it. Distinguish player preference, ability, exposure, role and implementation.
 - Keep test seeds independent of training. Compare to simple and mismatched baselines. Record how many cases were selected, omitted, timed out, never reached or declined.
+- Use fixture transports for hosted providers. Test replay with the model server unavailable. Treat player memory, model fingerprints and held-out boards as part of the experimental design. Never add personal account credentials or model files.
 - Include a small example or a failing test. Validate outcome invariants after replay. Update engine or schema identifiers for incompatible changes. Document any migration and preserve prior evidence rather than silently changing reference results.
 - Distinguish the game-controlling agent from a critic. A claim about human enjoyment needs appropriately collected human data. A rule alert needs the triggering measurement. A negative result is valuable.
 - For UI changes inspect a small screen, a large wall, focused view and a long log. Use the provided fixtures for screenshots.

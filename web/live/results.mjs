@@ -24,6 +24,7 @@ import { outcomes } from '../engine/motivation.mjs';
 import { twin, matchReports, canRepeat } from '../engine/matched.mjs';
 import { marker } from './room.mjs';
 import { api } from '../ui.mjs';
+import { agentResults } from './strategy-panel.mjs';
 import { retryCheck } from './retry-check.mjs';
 const choiceNames = {
   unreached: 'No ending',
@@ -39,6 +40,7 @@ function report(s) {
     status: s.phase === 'recorded' ? s.status : s.phase,
     steps: s.history.length - 1,
     history: s.history,
+    ...(s.planning ? { planning: s.planning } : {}),
   };
 }
 function measureTable(rows) {
@@ -69,7 +71,7 @@ function practiceRows(s) {
     })
     .join(
       ''
-    )}</tbody></table></div><p class="small">Successes per resolved attempt. Both groups try each technique once when possible. The first change marks when experience or exploration led to a different recommendation than the same priorities alone. A recommendation may have no opportunity to be used. Unequal opportunities prevent a fair ranking of techniques.</p></section>`;
+    )}</tbody></table></div><p class="small">Successes per resolved attempt. Fresh players try each technique once when possible. Returning players include discounted prior successes and attempts. The first change marks when experience or exploration led to a different recommendation than the same priorities alone. A recommendation may have no opportunity to be used. Unequal opportunities prevent a fair ranking of techniques.</p></section>`;
 }
 export function resultPage(s) {
   const { manifest: m, history: h } = s;
@@ -83,7 +85,7 @@ export function resultPage(s) {
   const t = historyTime(h);
   const compatible = canRepeat(m, s.meta);
   const options =
-    !compatible || s.blocked || s.processing || stage !== 'complete'
+    m.strategy || !compatible || s.blocked || s.processing || stage !== 'complete'
       ? ''
       : (more ? act('group', 'Next group', 'right', 'quiet') : '') +
         act('opposite', 'Run ' + (c.adapt ? 'fixed' : 'adaptive') + ' match', 'retry', 'primary');
@@ -102,6 +104,7 @@ export function resultPage(s) {
  ${summaryTile(switches, 'Goal changes', 'Across ' + r.reduce((n, l) => n + l.visits, 0) + ' starts')}
  </div>
  ${note('These are choices made by simulated controllers. A restart requires a new start in the game. An early finish, missing opportunity or unconfirmed input never counts as a refusal.')}
+ ${agentResults(s)}
  <section class="panel stack">
  <div class="row wrap"><div><span class="kicker">One row per profile</span><h2>First decision</h2></div>${act('calibrate', 'Plan player feedback', 'study', 'quiet')}</div>
  <div class="table-scroll"><table><thead><tr><th>Player</th><th>First ending</th><th>Choice</th><th>Strongest term</th><th>Skill Δ</th><th>Goals changed</th><th>Starts</th><th>Inspect</th></tr></thead>
@@ -118,7 +121,7 @@ export function resultPage(s) {
  <p class="small">The strongest term names the largest contribution in the chosen direction. The signed number is the full margin. Above zero requests a restart. Select Watch, then the margin, to see the calculation.</p>
  </section>
  <section class="panel" id="retryPanel" hidden></section>
- <section class="panel stack" id="compare"><div><span class="kicker">Same starting conditions</span><h2>Adaptive vs. fixed</h2></div>
+ <section class="panel stack" id="compare" ${m.strategy ? 'hidden' : ''}><div><span class="kicker">Same starting conditions</span><h2>Adaptive vs. fixed</h2></div>
  <p>Keep the same game, seed, players, starting priorities and skill. In fixed mode the controller reacts to events but learned skill and updated preferences cannot alter its actions.</p><div id="pairedResults">${!s.meta.archive && !m.replayOf && stage === 'complete' ? act('find-match', 'Compare recordings', 'lab', 'quiet') : 'Complete both runs and open Results from a live server to compare.'}</div></section>
  ${practiceRows(s)}
  <section class="panel stack"><div><span class="kicker">Recorded by the game</span><h2>Measurements</h2></div>
@@ -212,7 +215,7 @@ export function ledger(s) {
     `<div class="stack">
  <div class="row wrap"><input type="search" id="terms" placeholder="Search plans, events, cues…" aria-label="Search decisions">
  <select id="filterBot" aria-label="Player">${options([['any', 'All players'], ...h[0].lanes.map((r, i) => [String(i), r.name + ' · ' + (i + 1)])], 'any')}</select>
- <select id="filterType" aria-label="Kind">${options([['all', 'All inputs'], ['event', 'Game events'], ['cue', 'Turning points'], ['change', 'Goal changes'], ['choice', 'Retry choices'], ...(s.manifest.personas.techniques ? [['practice', 'Technique trials']] : [])], 'cue')}</select>
+ <select id="filterType" aria-label="Kind">${options([['all', 'All inputs'], ['event', 'Game events'], ['cue', 'Turning points'], ['change', 'Goal changes'], ['choice', 'Retry choices'], ...(s.manifest.strategy?.checks ? [['planner', 'Strategy checks']] : []), ...(s.manifest.personas.techniques ? [['practice', 'Technique trials']] : [])], 'cue')}</select>
  </div><div class="row"><p id="countRows" class="small"></p>${act('log-csv', 'Filtered CSV', 'download', 'textbtn')}</div><div id="lines"></div>${act('more', 'Show 80 more', 'plus', 'quiet fit', 'id="more"')}
  </div>`,
     'large'
@@ -231,6 +234,7 @@ export function ledger(s) {
           (t === 'event' && l.events.length) ||
           (t === 'change' && l.mind.switched) ||
           (t === 'choice' && l.mind.choice) ||
+          (t === 'planner' && l.mind.strategy?.decision) ||
           (t === 'practice' && l.mind.practice?.last)) &&
         (!key ||
           [
@@ -242,6 +246,7 @@ export function ledger(s) {
             l.mind.practice?.rows[l.plan?.technique]?.name,
             JSON.stringify(l.events),
             JSON.stringify(l.mind.notes),
+            JSON.stringify(l.mind.strategy?.decision),
           ]
             .join(' ')
             .toLowerCase()
@@ -281,6 +286,9 @@ export function exportRows(s, rows = s.history.flatMap((f) => f.lanes.filter((l)
     modelHash: s.manifest.personas.modelHash,
     pilot: s.manifest.policyHash,
     mode: s.manifest.mode,
+    planner: s.manifest.strategy?.id || 'native',
+    providerModel: s.manifest.strategy?.model || '',
+    boardOverride: s.manifest.strategy?.board ?? '',
     audience: s.manifest.personas.config.name,
     profile: s.manifest.personas.lanes[l.id].number,
     persona: l.name,
@@ -292,6 +300,12 @@ export function exportRows(s, rows = s.history.flatMap((f) => f.lanes.filter((l)
     action: l.plan?.goal,
     reason: l.plan?.reason,
     goal: l.mind.tactic,
+    priorVisits: l.mind.strategy?.visits ?? 0,
+    nativeGoal: l.mind.strategy?.native,
+    strategyGoal: l.mind.strategy?.decision?.goal,
+    strategyCue: l.mind.strategy?.decision?.cue,
+    strategyFailure: l.mind.strategy?.decision?.error,
+    strategyMs: l.mind.strategy?.decision?.ms,
     change: l.mind.switched?.to,
     skill: l.mind.skill,
     friction: l.mind.strain,

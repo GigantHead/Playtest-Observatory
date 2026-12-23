@@ -1,6 +1,6 @@
 {
   "name": "the-gauntlet",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Watch playtesting agents, replay inputs and compare game changes for declared audiences.",
   "private": true,
   "type": "module",
@@ -11,8 +11,12 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/methods.test.mjs tests/pairs.test.mjs tests/personas.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/methods.test.mjs tests/pairs.test.mjs tests/personas.test.mjs tests/agents.test.mjs",
     "personas": "node server.mjs --game examples/garden.html --pilot examples/garden-personas.mjs --open",
+    "test:agents": "node tests/agents.mjs",
+    "fit:policy": "node tools/fit-policy.mjs",
+    "example:policy": "node examples/policy-server.mjs",
+    "study:agents": "node tools/agent-study.mjs",
     "test:live": "node tests/live.mjs",
     "cohort": "node tools/cohort.mjs",
     "garden": "node server.mjs --game examples/garden.html --pilot examples/garden.mjs --open",

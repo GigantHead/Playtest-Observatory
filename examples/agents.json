@@ -1,0 +1,25 @@
+{
+  "schema": "the-gauntlet/agents/1",
+  "profiles": [
+    {
+      "id": "priorities",
+      "label": "Adjustable priorities",
+      "protocol": "weights",
+      "file": "priority-policy.json"
+    },
+    {
+      "id": "mine",
+      "label": "Custom policy server",
+      "protocol": "policy",
+      "model": "my-agent",
+      "endpoint": "http://127.0.0.1:8199/choose",
+      "timeout": 10000
+    },
+    {
+      "id": "cpp",
+      "label": "Local chat model",
+      "protocol": "chat",
+      "endpoint": "http://127.0.0.1:8080/v1/chat/completions"
+    }
+  ]
+}

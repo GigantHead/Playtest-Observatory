@@ -4,6 +4,8 @@
 
 Sky Relay runs locally. Its pilots use trajectory search, small learned policies, reactive steering and baseline controls. A language model can suggest a team or review measured events. The dashboard never needs private model reasoning. The visible explanations are controller observations, goals, choices, scores and outcomes.
 
+For models that choose goals during a live persona test, use the separate [agent guide](agents.md). The options below concern team selection and review in Sky Relay.
+
 ## Use an existing Grok Bot
 
 A [Super subscription](https://docs.grok.com/x-subscription/pricing) can provide access to Grok Bot subject to [usage limits](https://docs.grok.com/x-subscription/usage-limits). The app cannot read your plan, balance or existing Bot's memories. A [Grok Bot deep link](https://docs.grok.com/grok-bot/deep-links) opens a draft on a device with the app installed. It has no automatic return channel. The user reviews and sends the text, then pastes the reply. The draft limit is 1,000 characters.

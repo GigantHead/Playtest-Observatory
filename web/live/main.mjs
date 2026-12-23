@@ -1,4 +1,7 @@
 import { api } from '../ui.mjs';
+import { agents, newPlan, agentAction, startSelected, updateAgents } from './agents.mjs';
+import { studyPage, handleStudy } from './studies.mjs';
+import { comparisonAction } from './strategy-panel.mjs';
 import {
   $,
   $$,
@@ -36,6 +39,9 @@ import { canRepeat } from '../engine/matched.mjs';
 
 const s = {
   phase: 'idle',
+  agents: [],
+  plan: newPlan(),
+  planning: null,
   history: [],
   meta: null,
   frame: null,
@@ -75,12 +81,13 @@ function top() {
     `<div class="identity"><span class="emblem">${icon('pin', 23)}</span><span><small>GIGANT HEAD</small><b>The Gauntlet</b></span></div>
  <nav aria-label="Persona workspace">
  ${!saved ? marker('mixer', 'Audience', 'study') : ''}
+ ${s.agents.length ? (s.page === 'studies' ? act('agents', 'Agents', 'target', 'navcmd', 'aria-current="page"') : marker('agents', 'Agents', 'target')) : ''}
  ${show ? marker('room', s.recording || saved ? 'Replay' : 'Live room', 'wall') : ''}
  ${s.history.length ? marker('results', 'Results', 'bars') + act('ledger', 'Log', 'log', 'navcmd') : ''}
  ${s.hasPools ? marker('pools', 'Cohorts', 'lab') : ''}
  ${marker('feedback', 'Feedback', 'review')}
  </nav><div class="row links">
- ${s.page !== 'room' && busy(s.phase) ? tag(phaseName[s.phase], tone(s.phase)) : s.processing && s.page !== 'pools' ? tag('Cohort running', 'aqua') : ''}
+ ${s.page !== 'room' && busy(s.phase) ? tag(phaseName[s.phase], tone(s.phase)) : s.processing && s.page !== 'pools' ? (s.visiting ? act('study-open', 'Study running', 'pulse', 'textbtn') : tag('Cohort running', 'aqua')) : ''}
  ${!saved ? act('recordings', 'Recordings', 'archive', 'textbtn') : ''}
  <a href="/index.html" class="tiny" title="Classic dashboard" aria-label="Classic dashboard">${icon('pulse')}</a>
  ${tiny('help', 'Help and shortcuts', 'info')}</div>`
@@ -101,6 +108,9 @@ function clear() {
   s.side = 'profile';
   s.playing = false;
   s.pair = null;
+  s.planning = null;
+  s.compared = null;
+  s.reviewOnline = null;
   clearTimeout(replayTimer);
   revision++;
 }
@@ -117,6 +127,8 @@ function go(page) {
   top();
   window.scrollTo(0, 0);
   if (page === 'mixer') mixer(s);
+  if (page === 'agents') agents(s);
+  if (page === 'studies') studyPage(s);
   if (page === 'room') renderRoom(s);
   if (page === 'results') resultPage(s);
   if (page === 'feedback') feedback(s);
@@ -140,8 +152,10 @@ function later(ms) {
           changed = s.blocked !== blocked || s.processing !== status.processing;
         s.blocked = blocked;
         s.processing = status.processing;
+        s.visiting = !!status.visiting;
         if (changed) {
           if (s.page === 'mixer') updateMix(s);
+          if (s.page === 'agents') updateAgents(s);
           if (s.page === 'results') resultPage(s);
           top();
         }
@@ -167,10 +181,15 @@ async function refresh(k = epoch) {
   }
   s.phase = data.phase;
   s.problem = data.problem;
+  s.planning = data.planning || null;
   s.latest = data.latest;
   s.manifest = data.manifest;
   if (data.manifest?.personas) {
-    if ((!initial || replaced) && data.manifest?.id && !['mixer', 'pools'].includes(s.page))
+    if (
+      (!initial || replaced) &&
+      data.manifest?.id &&
+      !['mixer', 'agents', 'studies', 'pools'].includes(s.page)
+    )
       s.mix = structuredClone(data.manifest.personas.config);
     for (const f of data.delta || []) s.history[f.index] = f;
     if (data.frame) s.tip = data.frame;
@@ -179,20 +198,22 @@ async function refresh(k = epoch) {
   const changed = s.blocked !== blocked || s.processing !== !!data.processing;
   s.blocked = blocked;
   s.processing = !!data.processing;
+  s.visiting = !!data.visiting;
   if (s.page === 'mixer' && changed) updateMix(s);
+  if (s.page === 'agents' && changed) updateAgents(s);
   if (replaced && ['feedback', 'results'].includes(s.page) && !s.linkedPool) go('room');
   if (s.page === 'results' && s.history.length && changed) resultPage(s);
   if (s.page) redraw();
   later(!blocked ? 2500 : s.phase === 'paused' ? 480 : document.hidden ? 480 : 77);
 }
-async function control(action, mix, focus = 0) {
+async function control(action, mix, focus = 0, plan = null) {
   if (waiting) return;
   const k = ++epoch;
   clearTimeout(updateTimer);
   waiting = true;
   try {
     if (action === 'start') validateMix(mix, s.meta.personas.limit);
-    const r = await api('live', { action, ...(mix ? { mix } : {}) });
+    const r = await api('live', { action, ...(mix ? { mix } : {}), ...(plan ? { plan } : {}) });
     if (action === 'start') {
       history.replaceState(null, '', location.pathname);
       clear();
@@ -234,6 +255,7 @@ async function loadRecording(id) {
     clear();
     s.blocked = current ? busy(current.phase) : false;
     s.processing = !!current?.processing;
+    s.visiting = !!current?.visiting;
     s.history = r.history;
     s.manifest = r.manifest;
     s.phase = 'recorded';
@@ -243,6 +265,7 @@ async function loadRecording(id) {
     s.frame = last.frame;
     s.tip = s.frame;
     s.problem = r.problem;
+    s.planning = r.planning || null;
     go('room');
     later(2200);
   } catch (e) {
@@ -294,6 +317,7 @@ function guide() {
     `<div class="stack">
  <h3>Start in Audience</h3><p>Choose a preset, give each player a relative weight and adjust their starting priorities or skill distribution. Open a portrait to set a weight for each combination. Save your mix to repeat the setup.</p>
  <p>Import a saved mix or the offline planner’s JSON for one card, the full deck or a custom grid. Only counts for concrete card cases transfer. Survey scores and anonymous answers need validation before a controller can use them.</p>
+ <h3>Choose a planner</h3><p>Agents controls short-term strategy and optional cross-session memory. Scout runs on your CPU. A local server or an explicitly enabled API can supply a goal. Inspect each request in Results. Replay reads stored choices without contacting a model.</p>
  <h3>Follow a player</h3>
  <p>Select a screen for details. Expand it for a closer look. The white tick marks each starting priority. Open Changes or the log to find a decision. Scrubbing reviews the recording while live play continues. Pause stops the whole group.</p>
  <p><kbd>Space</kbd> pause / resume · <kbd>1–9</kbd> focus · <kbd>← →</kbd> inspect frames · <kbd>L</kbd> log · <kbd>Esc</kbd> all screens.</p>
@@ -321,9 +345,17 @@ async function dispatch(command) {
     return session();
   }
   if (cmd === 'model') return modelInfo(s);
-  if (cmd === 'start') return control('start', s.mix);
+  if (cmd === 'agents' && s.agents.length) return go('agents');
+  if (cmd === 'start') return startSelected(s, control);
+  if (cmd.startsWith('study-') && s.agents.length) return handleStudy(s, cmd, go);
+  if (cmd.startsWith('agent-')) return agentAction(s, cmd, a, control);
+  if (cmd.startsWith('plan-')) return comparisonAction(s, cmd, id, Number(b), control, go);
   if (cmd === 'opposite' || cmd === 'group') {
-    if (!canRepeat(s.manifest, s.meta) || (s.phase === 'recorded' ? s.status : s.phase) !== 'complete')
+    if (
+      s.manifest?.strategy ||
+      !canRepeat(s.manifest, s.meta) ||
+      (s.phase === 'recorded' ? s.status : s.phase) !== 'complete'
+    )
       throw Error('Choose a completed run for the current controller.');
     const cfg = structuredClone(s.manifest.personas.config);
     if (cmd === 'opposite') cfg.adapt = !cfg.adapt;
@@ -445,6 +477,7 @@ try {
   const [info, cards] = await Promise.all([api('info'), api('cards')]);
   if (!info.personas) throw Error('Open the standard launcher or choose a game with a persona controller.');
   s.hasPools = info.cohorts;
+  s.agents = info.agents ?? [];
   s.cards = cards;
   s.meta = info.personas;
   s.original = structuredClone(s.meta.personas.config);
@@ -452,6 +485,10 @@ try {
   document.title = s.meta.title + ' · The Gauntlet';
   const query = new URLSearchParams(location.search);
   const id = query.get('recording');
+  if (query.get('view') === 'agents' && s.agents.length) {
+    const preset = s.agents.find((p) => p.id === query.get('planner') && !p.remote);
+    if (preset) s.plan.id = preset.id;
+  }
   if (s.meta.archive) await loadRecording(null);
   else if (id && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id)) {
     try {
@@ -468,7 +505,32 @@ try {
     if (query.has('step') && Number.isSafeInteger(step)) await seek(step);
     else paint(s);
     if (['results', 'feedback'].includes(query.get('view'))) go(query.get('view'));
-  } else if (query.get('view') === 'feedback' && s.hasPools && query.get('study')) {
+    const other = query.get('compare');
+    if (
+      s.recording &&
+      s.page === 'results' &&
+      other &&
+      /^[a-f0-9-]{36}$/.test(other) &&
+      $('#strategyResults')
+    ) {
+      await dispatch('plan-list');
+      const selector = $('#otherStrategy');
+      if (selector && Array.from(selector.options).some((el) => el.value === other)) {
+        selector.value = other;
+        await dispatch('plan-match');
+        if (s.compared && query.has('screen'))
+          await dispatch(
+            'plan-duel:' + s.focus + (query.has('step') && Number.isSafeInteger(step) ? ':' + step : '')
+          );
+        else $('#strategyComparison')?.scrollIntoView({ block: 'start' });
+      } else notify('Choose another compatible local recording for comparison.', true);
+    }
+  } else if (query.get('view') === 'studies' && s.agents.length) {
+    s.visitId = query.get('study');
+    if (query.has('pair')) s.visitPair = Number(query.get('pair'));
+    go('studies');
+  } else if (query.get('view') === 'agents' && s.agents.length) go('agents');
+  else if (query.get('view') === 'feedback' && s.hasPools && query.get('study')) {
     try {
       const target = query.get('study');
       const data = await api('cohorts?id=' + encodeURIComponent(target));

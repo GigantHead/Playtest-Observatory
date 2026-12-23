@@ -1,3 +1,4 @@
+import { agentLabel, newPlan } from './agents.mjs';
 import {
   $,
   $$,
@@ -114,6 +115,7 @@ export function mixer(s) {
     m.steps
   )}</select></label>
  </div>
+ ${s.agents.length ? `<button class="agent-link" data-cmd="agents">${icon('target', 20)}<span><b>Agents & memory</b><small id="agentLabel">${esc(agentLabel(s))}</small></span>${icon('right', 16)}</button>` : ''}
  <details id="advanced" ${m.pool ? 'open' : ''}><summary>Sampling & larger groups</summary><div class="stack inset">
  <div class="inputs">
   <label>Assignment<select id="method">${options(
@@ -214,6 +216,7 @@ export function mixer(s) {
 }
 export function updateMix(s) {
   const { mix: m, cards, meta } = s;
+  text('#agentLabel', agentLabel(s));
   const total = sum(m.weights);
   cards.forEach((_, i) => {
     text('#share-' + i, pc(m.weights[i], total));
@@ -246,7 +249,9 @@ export function updateMix(s) {
     text(
       '#noticeActive',
       s.processing
-        ? 'A full study is running. See Cohorts for progress.'
+        ? s.visiting
+          ? 'An agent study is running. Open Agents for progress.'
+          : 'A full study is running. See Cohorts for progress.'
         : s.blocked
           ? 'A session is active. Finish it in the live room before starting a new one.'
           : lanes.length +
@@ -342,6 +347,7 @@ export function mixAction(s, cmd, arg) {
     mixer(s);
   }
   if (cmd === 'reset-mix') {
+    s.plan = newPlan();
     s.mix = structuredClone(s.original);
     mixer(s);
   }

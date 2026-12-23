@@ -51,7 +51,7 @@ A preference for a branching build could show up as planning in a game with no e
 
 ![Live game views and a selected player's current goal and changes](media/personas.png)
 
-The card describes a starting point. Each bot has its own state, reset for a fresh study and carried across attempts within its session. No hosted model is involved. The monitor shows the selected action, observed cues and the controller's stated rationale.
+The card describes a starting point. Each bot has its own state. The default Native controller carries it across attempts within the session and starts fresh on the next visit. Use [Agents and memory](agents.md) to remember practice, select a different planner, change boards independently or compare fresh and returning players. Cohorts and the adaptive versus fixed control keep their original settings. The monitor shows the selected action, observed cues and the controller's stated rationale.
 
 - The white tick is the starting priority. The bar is the current priority. Skill, curiosity and friction show the model's history on a 0–100 scale.
 - A first discovery counts once per key. Practice has diminishing skill gains. Setbacks increase friction and usually promote safety. Repeated easy successes can raise routine. Rewards build momentum. These are designed responses to events.

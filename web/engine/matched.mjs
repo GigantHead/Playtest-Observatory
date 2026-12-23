@@ -1,7 +1,8 @@
 import { outcomes } from './motivation.mjs';
 const aligned = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 export function twin(a, b) {
-  if (!a?.personas || !b?.personas || a.id === b.id || a.replayOf || b.replayOf) return false;
+  if (!a?.personas || !b?.personas || a.id === b.id || a.replayOf || b.replayOf || a.strategy || b.strategy)
+    return false;
   const plain = ({ adapt, name, ...d }) => d;
   const lane = ({ adapt, ...d }) => d;
   return (

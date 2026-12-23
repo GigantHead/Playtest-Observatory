@@ -41,6 +41,8 @@ export async function serve({
   provider = null,
   bridge = null,
   demo = false,
+  agents,
+  online = false,
   transport,
 } = {}) {
   const library = await new Library(dir).init();
@@ -48,7 +50,12 @@ export async function serve({
     const resolveExample = (name) => fileURLToPath(new URL('./examples/' + name, import.meta.url));
     bridge = await (
       await import('./lib/bridge.mjs')
-    ).openGame({ game: resolveExample('garden.html'), pilot: resolveExample('garden-personas.mjs') });
+    ).openGame({
+      game: resolveExample('garden.html'),
+      pilot: resolveExample('garden-personas.mjs'),
+      agents,
+      online,
+    });
   }
   const live = () => (bridge?.info().personas && !bridge.info().paired ? bridge.info() : null);
   const token = randomUUID();
@@ -101,6 +108,7 @@ export async function serve({
             game: demo ? null : (bridge?.info() ?? null),
             personas: live(),
             cohorts: !!bridge?.cohorts,
+            ...(bridge?.agents ? { agents: bridge.agents.list() } : {}),
           });
         if (path === '/api/cards') return json(cards);
         if (bridge?.cohorts && path === '/api/cohorts') {
@@ -119,7 +127,11 @@ export async function serve({
           return json(await library.list(path.slice(5)));
         if (path.startsWith('/api/play/')) return json(await library.get(path.slice(10)));
         if (bridge?.cohorts && path === '/api/live/status')
-          return json({ phase: bridge.report().status, processing: bridge.cohorts.active() });
+          return json({
+            phase: bridge.report().status,
+            processing: bridge.cohorts.active() || !!bridge.studies?.active(),
+            ...(bridge.studies?.active() ? { visiting: true } : {}),
+          });
         if (bridge?.recordings && path === '/api/live/history') return json(await bridge.recordings());
         if (bridge?.trace && path === '/api/live/trace') {
           const lane = new URL(req.url, origin).searchParams.get('lane');
@@ -132,7 +144,11 @@ export async function serve({
           const source = q.has('recording') ? await bridge.recording(q.get('recording')) : bridge;
           if (path === '/api/live/report') return json(source.report());
           if (q.has('follow')) {
-            const snap = { ...(await source.view()), processing: !!bridge.cohorts?.active() };
+            const snap = {
+              ...(await source.view()),
+              processing: !!bridge.cohorts?.active() || !!bridge.studies?.active(),
+              ...(bridge.studies?.active() ? { visiting: true } : {}),
+            };
             if (!snap.manifest?.personas) return json(snap);
             const start = snap.manifest.id === q.get('run') ? Number(q.get('follow')) + 1 : 0;
             if (!Number.isSafeInteger(start) || start < 0 || start > 2401)
@@ -147,6 +163,31 @@ export async function serve({
             });
           }
           const index = q.has('at') ? Number(q.get('at')) : null;
+          if (q.has('seat')) {
+            const seat = q.get('seat');
+            if (
+              !q.has('recording') ||
+              index == null ||
+              !/^(?:[0-9]|1[01])$/.test(seat) ||
+              Number(seat) >= source.info().count
+            )
+              return fail(400, 'Invalid player or replay frame.');
+            const { frame } = await source.view(index);
+            const { jpeg, id, step, ms, plan, mind, metrics, terminal, status } = frame.lanes[Number(seat)];
+            const before = source.report().history[Math.max(0, step - 1)].lanes[Number(seat)].mind;
+            return json({
+              jpeg,
+              id,
+              step,
+              ms,
+              plan,
+              mind,
+              metrics,
+              terminal,
+              status,
+              intent: before ? { focus: before.focus, planner: !!before.strategy?.until } : null,
+            });
+          }
           if (source.comparison)
             return json(await source.comparison(index, Number(q.get('lane') ?? 0), q.get('wall') === '1'));
           if (index == null && q.has('since')) {
@@ -172,6 +213,7 @@ export async function serve({
         await library.remove(body.kind, body.file);
         return json({ removed: true });
       }
+      if (bridge?.agents && path === '/api/agents') return json(await bridge.agents.act(body));
       if (bridge?.cohorts && path === '/api/cohorts') return json(await bridge.cohorts.control(body));
       if (bridge && path === '/api/live') return json(await bridge.control(body));
       if (path === '/api/ask') {
@@ -238,6 +280,8 @@ async function main() {
       dir: { type: 'string' },
       open: { type: 'boolean' },
       review: { type: 'string' },
+      agents: { type: 'string' },
+      online: { type: 'boolean' },
       model: { type: 'string' },
       game: { type: 'string' },
       pilot: { type: 'string' },
@@ -253,6 +297,7 @@ async function main() {
     console.log(
       'node server.mjs [--open] [--port 4173] [--dir path] [--review ollama|grok|openai --model id]\n' +
         'Optional browser test: --game path-to-html --pilot path-to-module [--count 9] [--seed 127] [--against second-html]\n' +
+        'Strategy models: --agents profiles.json [--online] (allow remote planning only with per-run confirmation)\n' +
         'Recorded game test: --archive run-directory [--against second-run-directory]'
     );
     return;
@@ -271,7 +316,15 @@ async function main() {
       : v.archive
         ? await (await import('./lib/bridge.mjs')).archivedGame(v.archive)
         : null;
-  const options = { provider, bridge, demo: !bridge, dir: v.dir ? resolve(v.dir) : undefined, port };
+  const options = {
+    provider,
+    bridge,
+    demo: !bridge,
+    agents: v.agents,
+    online: v.online,
+    dir: v.dir ? resolve(v.dir) : undefined,
+    port,
+  };
   let app;
   try {
     app = await serve(options);
@@ -283,9 +336,13 @@ async function main() {
   console.log(
     provider
       ? 'Optional ' + provider.provider + ' reviews enabled.'
-      : 'Local only. External reviews are off.'
+      : v.online
+        ? 'External reviews are off.'
+        : 'Local only. External reviews are off.'
   );
   console.log('Press Ctrl+C to stop.');
+  if (v.online)
+    console.log('Remote strategy models available. Each remote run requires explicit approval.');
   if (v.open) launch(app.origin);
   for (const sig of ['SIGINT', 'SIGTERM'])
     process.once(sig, async () => {
