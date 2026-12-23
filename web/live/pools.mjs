@@ -1,3 +1,4 @@
+import { openPlayers } from './players.mjs';
 import { api } from '../ui.mjs';
 import {
   $,
@@ -72,8 +73,8 @@ function display(s) {
   const first = r[modes(r)[0]],
     b = r.matched;
   $('#poolData').innerHTML = `<section class="panel stack">
- <div class="row wrap"><div><span class="kicker">Completed · ${esc(fmtDate(r.completed))}</span><h2>${esc(r.config.name)} · ${esc(r.profiles)} profiles</h2></div>
- <div class="row wrap">${act('pool-feedback', 'Plan feedback', 'review', 'quiet')}${act('copy-pool', 'Use this mix', 'study', 'quiet')}${act('pool-csv', 'CSV', 'download', 'quiet')}${act('pool-json', 'JSON', 'download', 'quiet')}</div></div>
+ <div class="row wrap"><div><span class="kicker">Completed · ${esc(fmtDate(r.completed))}</span><h2>${esc(r.config.name)} · ${esc(r.profiles)} ${r.profiles === 1 ? 'profile' : 'profiles'}</h2></div>
+ <div class="row wrap">${act('players', 'Explore players', 'eye', 'primary')}${act('pool-feedback', 'Plan feedback', 'review', 'quiet')}${act('copy-pool', 'Use this mix', 'study', 'quiet')}${act('pool-csv', 'CSV', 'download', 'quiet')}${act('pool-json', 'JSON', 'download', 'quiet')}</div></div>
  <div class="statline">${modes(r)
    .map((m) => metric(label(m) + ' retries', ratio(r[m]), 'Resolved first choices'))
    .join('')}
@@ -82,12 +83,13 @@ function display(s) {
  ${
    b
      ? `<h3>Which players made different choices?</h3>
- <p>Of ${esc(b.eligible)} with an ending and resolved decision in both modes, ${esc(b.bothRestarted)} restarted in both and ${esc(b.bothStopped)} stopped in both. Only the adaptive version restarted for ${esc(b.adaptiveOnly)}. Only the fixed version restarted for ${esc(b.fixedOnly)}. Another ${esc(b.excluded)} profiles lacked a matched choice.</p>
+ <p>Of ${esc(b.eligible)} with an ending and resolved decision in both modes, ${esc(b.bothRestarted)} restarted in both and ${esc(b.bothStopped)} stopped in both. ${esc(b.adaptiveOnly)} restarted only in adaptive mode and ${esc(b.fixedOnly)} only in fixed mode. We excluded ${esc(b.excluded)} from this comparison because they lacked a matched choice.</p>
  <p class="small">The two versions issued different controls for ${esc(b.changedInputs)} of ${esc(r.profiles)} profiles over shared active steps. Changes include both motor skill and priorities. Reaching an ending can itself depend on the mode.</p>`
      : ''
  }
  ${first.differentRecommendation !== undefined ? `<p class="small">For ${esc(first.differentRecommendation)} profiles the technique recommendation differed from current priorities alone at least once. This counts suggestions, even if no later action was possible.</p>` : ''}
  </section>
+ <section id="playerPanel" class="panel" hidden></section>
  <section class="panel stack"><div class="row wrap"><h2>Where did responses differ?</h2>
  <select id="breakdown" aria-label="Compare by">${options(
    [
@@ -106,7 +108,9 @@ function display(s) {
  <details><summary>Study settings</summary><div class="hashes">${esc(r.scope)}<br>Seed · ${esc(r.config.seed)} · ${esc(r.config.maps)} · ${esc(r.config.steps)} steps<br>Game · ${esc(r.gameHash)}<br>Controller · ${esc(r.policyHash)}<br>Model · ${esc(r.modelHash)}</div></details></section>`;
   $('#breakdown').onchange = (e) => {
     s.breakdown = e.target.value;
+    const visible = !$('#playerPanel').hidden;
     display(s);
+    if (visible) openPlayers(s, '', false).catch((e) => notify(e.message, true));
     $('#breakdown').focus({ preventScroll: true });
   };
 }
@@ -139,6 +143,11 @@ async function choose(s, id) {
   s.study = value;
   s.studyId = id;
   display(s);
+  if (s.openStudy?.id === id) {
+    const { filter, player, retry } = s.openStudy;
+    s.openStudy = null;
+    await openPlayers(s, filter, true, { player, retry });
+  }
 }
 async function list(s, selected) {
   const data = await api('cohorts?list');
@@ -152,6 +161,10 @@ async function list(s, selected) {
     return;
   }
   const id = data.some((m) => m.id === selected) ? selected : data[0].id;
+  if (s.openStudy && id !== s.openStudy.id) {
+    s.openStudy = null;
+    notify('That study is unavailable on this build. Showing the latest compatible study.', true);
+  }
   el.hidden = false;
   el.innerHTML = options(
     data.map((v) => [
@@ -160,7 +173,11 @@ async function list(s, selected) {
     ]),
     id
   );
-  el.onchange = () => choose(s, el.value).catch((e) => notify(e.message, true));
+  el.onchange = () => {
+    s.openStudy = null;
+    $('#poolData').innerHTML = note('Opening saved study…');
+    choose(s, el.value).catch((e) => notify(e.message, true));
+  };
   await choose(s, id);
 }
 
@@ -216,10 +233,10 @@ export function pools(s) {
   $('#desk').innerHTML =
     `<div class="sheet-head"><div><span class="kicker">${esc(s.meta.title)} / Population studies</span><h1>Test the full audience</h1></div>${act('mixer', 'Edit audience', 'study', 'quiet')}</div>
  <div class="stack"><section class="panel stack">
- <div class="row wrap"><div><h2>${ok ? esc(d.name) + ' · ' + n + ' profiles' : 'Choose a valid audience first'}</h2>
- <p class="muted">${ok ? Math.ceil(n / d.count) + ' groups · up to ' + d.count + ' games at once · ' + d.steps + ' steps · seed ' + d.seed : 'Edit the highlighted settings in Audience.'}</p></div>
+ <div class="row wrap"><div><h2>${ok ? esc(d.name) + ' · ' + n + (n === 1 ? ' profile' : ' profiles') : 'Choose a valid audience first'}</h2>
+ <p class="muted">${ok ? Math.ceil(n / d.count) + (n === d.count ? ' group' : ' groups') + ' · up to ' + d.count + (d.count === 1 ? ' game' : ' games') + ' at once · ' + d.steps + ' steps · seed ' + d.seed : 'Edit the highlighted settings in Audience.'}</p></div>
  <div class="row wrap">${act('one-mode', 'Run ' + (d.adapt ? 'adaptive' : 'fixed'), 'play', 'quiet', 'id="runPool" disabled')}${act('both-modes', 'Run matched study', 'lab', 'primary', 'id="matchPool" disabled')}</div></div>
- <p>Run from group one, in order. Matched studies play each profile twice, once with learning and once with fixed preferences. Each group saves a compact summary. For images and replay, start a live test in Audience.</p>
+ <p>Run from group one, in order. Matched studies play each profile twice, once with learning and once with fixed preferences. Each group saves a compact summary. Choose Explore players to watch a saved group run again with live screens.</p>
  <div id="studyStatus"></div></section>
  <div class="row wrap"><h2>Saved studies</h2><select id="pastPools" aria-label="Completed studies" hidden></select></div>
  <div id="poolData" class="stack"></div></div>`;

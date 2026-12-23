@@ -61,3 +61,19 @@ export function matchReports(a, b) {
     fixed: fixed.manifest.id,
   };
 }
+
+// A viewer may have a newer pilot than a saved recording. Reading a historical
+// pair remains useful, but re-running a condition needs the original files.
+export function canRepeat(manifest, host) {
+  return Boolean(
+    manifest?.personas &&
+    host?.personas &&
+    !host.archive &&
+    !manifest.replayOf &&
+    manifest.personas.config.count <= host.personas.limit &&
+    manifest.gameHash === host.gameHash &&
+    manifest.policyHash === host.policyHash &&
+    manifest.revision === host.revision &&
+    manifest.personas.modelHash === host.personas.modelHash
+  );
+}

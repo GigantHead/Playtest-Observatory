@@ -34,6 +34,9 @@ function describe(report) {
       firstMs: first?.ms ?? null,
       margin: first?.margin ?? null,
       driver: first?.reason ?? null,
+      // Preserve the signed first-choice breakdown for a sensitivity check.
+      // Older compact studies have only the total and the leading term.
+      firstTerms: first?.terms ?? null,
       firstMetrics: first ? observations.find((l) => l.step === first.at)?.metrics : null,
       starts: row.visits,
       retries: row.restarts,

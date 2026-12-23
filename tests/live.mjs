@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { sandbox, withPage } from './browser.mjs';
 import { openGame, archivedGame } from '../lib/bridge.mjs';
@@ -135,6 +135,14 @@ await sandbox(async (folder, b) => {
     const json = JSON.parse(await download(p, () => go('export'), output('export.json')));
     assert.equal(json.source, 'simulation');
     assert.equal(json.summary.rows.length, 3);
+    await p.click('#retryPanel summary');
+    await p.click('[data-percent="100"]');
+    assert.match(
+      await p.innerText('#retryRead [role="status"]'),
+      /0 stop → retry request · 0 restart → stop/
+    );
+    await p.click('[data-percent="0"]');
+    assert.equal(await p.inputValue('#retryWeight'), '0');
     await go('feedback');
     await download(p, () => go('sheet'), output('survey.html'));
     const sheet = await b.newPage({ viewport: { width: 365, height: 760 } });
@@ -147,6 +155,10 @@ await sandbox(async (folder, b) => {
     await sheet.click('#begin');
     assert(await sheet.isVisible('#pre'));
     await sheet.check('#agree');
+    await sheet.click('#pre summary');
+    await sheet.selectOption('#pref-discovery', 'high');
+    await sheet.selectOption('#pref-safety', 'low');
+    assert(await sheet.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     for (const [key, val] of Object.entries({ goal: 'progress', experience: 'new' }))
       await sheet.selectOption('#' + key, val);
     await sheet.click('#begin');
@@ -157,24 +169,58 @@ await sandbox(async (folder, b) => {
       again: 'no',
       intent: 'yes',
       reason: 'time',
+      finalGoal: 'discovery',
     }))
       await sheet.selectOption('#' + key, val);
     const raw = JSON.parse(await download(sheet, () => sheet.click('#save'), output('first.json')));
     assert.deepEqual(raw, response(raw, linkStudy(report.manifest)));
+    assert.equal(raw.interests.discovery, 'high');
+    assert.equal(raw.interests.progress, 'skip');
+    assert.equal(raw.finalGoal, 'discovery');
+    assert.equal(raw.weekReason, 'skip');
     await sheet.reload();
     await sheet.setInputFiles('#prior', output('first.json'));
     await sheet.waitForSelector('#later');
     await sheet.check('#confirm');
+    await sheet.selectOption('#week', 'unavailable');
+    assert(!(await sheet.isVisible('#weekReason')));
     await sheet.selectOption('#week', 'yes');
+    await sheet.selectOption('#weekReason', 'discover');
     const follow = JSON.parse(await download(sheet, () => sheet.click('#finish'), output('week.json')));
     assert.equal(follow.token, raw.token);
     assert.equal(follow.week, 'yes');
+    assert.equal(follow.weekReason, 'discover');
+    const { interests, finalGoal, weekReason, ...old } = raw;
+    old.schema = 'the-gauntlet/response/1';
+    await writeFile(output('old.json'), JSON.stringify(old));
+    await sheet.reload();
+    await sheet.setInputFiles('#prior', output('old.json'));
+    await sheet.waitForSelector('#later');
+    await sheet.check('#confirm');
+    await sheet.selectOption('#week', 'no');
+    assert(!(await sheet.isVisible('#weekReason')));
+    const legacy = JSON.parse(await download(sheet, () => sheet.click('#finish'), output('old-week.json')));
+    assert.deepEqual(legacy, { ...old, week: 'no' });
     await sheet.close();
     assert.deepEqual(issues, []);
     await p.setInputFiles('#answers', [output('first.json'), output('week.json')]);
     await p.waitForFunction(() => document.querySelector('#feedbackBody').innerText.includes('6 / 7'));
     const all = JSON.parse(await download(p, () => go('save-feedback'), output('all.json')));
     assert.deepEqual(all.responses, [follow]);
+    assert.match(await p.innerText('#patterns'), /I wanted to discover more/);
+    await p.selectOption('#responseInterest', 'discovery');
+    assert.match(await p.innerText('#included'), /Showing 1 of 1/);
+    await p.selectOption('#responseStrength', 'low');
+    assert.match(await p.innerText('#included'), /Showing 0 of 1/);
+    await p.selectOption('#responseInterest', 'safety');
+    await p.selectOption('#responseGoal', 'safety');
+    assert.match(await p.innerText('#included'), /Showing 0 of 1/);
+    await p.selectOption('#responseGoal', 'progress');
+    assert.match(await p.innerText('#included'), /Showing 1 of 1/);
+    for (const width of [320, 390, 768, 1366]) {
+      await p.setViewportSize({ width, height: 780 });
+      await fit();
+    }
     await p.locator('#experienceFilter').selectOption('expert');
     assert.match(await p.locator('#feedbackBody').textContent(), /0 ratings/);
     await p.locator('#experienceFilter').selectOption('new');
@@ -251,6 +297,46 @@ await sandbox(async (folder, b) => {
       await fit();
     }
     const idStudy = await p.locator('#pastPools').inputValue();
+    await go('players');
+    await visible('.playerTable');
+    const detail = await get('cohorts?players&id=' + idStudy);
+    assert.equal(detail.id, idStudy);
+    assert.equal(detail.players.length, 3);
+    assert(!JSON.stringify(detail).includes(folder));
+    for (const [j, u] of detail.players.entries()) {
+      assert.equal(u.gameSeed, compact.rows[j].gameSeed);
+      assert.deepEqual(u.adaptive.metrics, compact.rows[j].firstMetrics ?? compact.rows[j].metrics);
+      assert.equal(u.firstInput, compact.pairs[j].firstInput);
+      assert.deepEqual(u.adaptive.terms, compact.rows[j].firstTerms);
+    }
+    await p.click('#cohortCheck summary');
+    await p.click('[data-percent="100"]');
+    assert.match(
+      await p.innerText('#retryRead [role="status"]'),
+      /0 stop → retry request · 0 restart → stop/
+    );
+    await p.selectOption('#playerMetric', 'flowers');
+    assert.equal(await p.inputValue('#retryWeight'), '100');
+    await p.selectOption('#playerOrder', 'gap');
+    await p.fill('#findPlayer', '#2');
+    assert.equal(await p.locator('.playerTable tbody tr').count(), 1);
+    const exportText = await download(p, () => go('player-csv'), output('players.csv'));
+    assert.equal(exportText.trim().split(/\r?\n/).length, 3);
+    assert(exportText.includes('first_flowers'));
+    await go('profile:2');
+    assert.match(await p.locator('#dialogname').textContent(), /2 · Fizz/);
+    for (const width of [320, 393, 768, 1366]) {
+      await p.setViewportSize({ width, height: 780 });
+      await fit();
+      assert(await p.locator('.modalbody').evaluate((e) => e.scrollWidth <= e.clientWidth + 1));
+    }
+    await go('close');
+    await go('reset-players');
+    assert.equal(await p.locator('.playerTable tbody tr').count(), 3);
+    for (const width of [320, 393, 768, 1366]) {
+      await p.setViewportSize({ width, height: 780 });
+      await fit();
+    }
     await go('pool-feedback');
     assert.match(await p.locator('.sheet-head').textContent(), /Adaptive cohort/);
     const cohortForm = await download(p, () => go('sheet'), output('study.html'));
@@ -261,12 +347,56 @@ await sandbox(async (folder, b) => {
     await go('copy-pool');
     await visible('#startMix');
     assert.equal(await p.locator('.pick').count(), 3);
+    await p.goto(server.origin + '/live.html?view=feedback&study=' + idStudy);
+    await visible('#feedbackBody');
+    assert.match(await p.innerText('.sheet-head'), /Adaptive cohort/i);
+    await p.goto(
+      server.origin + '/live.html?view=cohorts&study=' + idStudy + '&players=all&retry=1&player=2'
+    );
+    await visible('.playerTable');
+    assert.equal((await get('live/status')).phase, 'stopped');
+    await visible('dialog[open] .playerBars');
+    assert(await p.locator('#cohortCheck details').evaluate((e) => e.open));
+    await go('rerun:2:fixed');
+    await visible('.screen.selected');
+    assert.equal(await p.locator('.screen.selected').getAttribute('data-slot'), '1');
+    await ready('Complete');
+    const repeat = await get('live/report');
+    assert.deepEqual(repeat.manifest.personas.lanes, ctl.manifest.personas.lanes);
+    assert.deepEqual(summarizeGroup(repeat).rows, summarizeGroup(ctl).rows);
+    const bad = await fetch(server.origin + '/api/cohorts?players&id=unknown');
+    assert.equal(bad.status, 400);
+    const file = join(opts.runs, 'cohorts', idStudy, 'group-00001.json');
+    const goodGroup = JSON.parse(await readFile(file, 'utf8'));
+    for (const change of [
+      (g) => g.rows[1].number++,
+      (g) => g.rows[1].gameSeed++,
+      (g) => g.rows[0].goals++,
+      (g) => g.manifests[0].seed++,
+      (g) => (g.pairs[0].paired = !g.pairs[0].paired),
+    ]) {
+      const invalid = structuredClone(goodGroup);
+      change(invalid);
+      await writeFile(file, JSON.stringify(invalid));
+      const resp = await fetch(server.origin + '/api/cohorts?players&id=' + idStudy);
+      assert.equal(resp.status, 400);
+      await resp.json();
+    }
+    await writeFile(file, JSON.stringify(goodGroup));
     console.log(
-      'Custom audience, live controls, reports, questionnaire, matched control and history passed.'
+      'Custom audience, live controls, reports, questionnaire, matched control, player drill-down, group rerun and history passed.'
     );
   });
   const result = await reproduce({ ...opts, archive: join(opts.runs, id) });
   assert(result.match);
+  const inspection = await openGame(opts);
+  await withPage(root, b, { bridge: inspection }, async ({ p, server, visible }) => {
+    await p.goto(server.origin + '/live.html?recording=' + result.reproduction + '&view=results');
+    await visible('table');
+    assert.match(await p.locator('#desk').textContent(), /input reproduction/);
+    assert.equal(await p.locator('[data-cmd="opposite"]').count(), 0);
+    assert.equal(await p.locator('[data-cmd="find-match"]').count(), 0);
+  });
   const archive = await archivedGame(join(opts.runs, id));
   await withPage(root, b, { bridge: archive }, async ({ p, visible }) => {
     await visible('.capture');

@@ -21,9 +21,10 @@ import {
 } from './kit.mjs';
 import { axes, labels } from '../engine/population.mjs';
 import { outcomes } from '../engine/motivation.mjs';
-import { twin, matchReports } from '../engine/matched.mjs';
+import { twin, matchReports, canRepeat } from '../engine/matched.mjs';
 import { marker } from './room.mjs';
 import { api } from '../ui.mjs';
+import { retryCheck } from './retry-check.mjs';
 const choiceNames = {
   unreached: 'No ending',
   stopped: 'Stopped',
@@ -80,8 +81,9 @@ export function resultPage(s) {
   const stage = report(s).status;
   const more = c.offset + c.count < c.pool;
   const t = historyTime(h);
+  const compatible = canRepeat(m, s.meta);
   const options =
-    s.meta.archive || s.blocked || s.processing
+    !compatible || s.blocked || s.processing || stage !== 'complete'
       ? ''
       : (more ? act('group', 'Next group', 'right', 'quiet') : '') +
         act('opposite', 'Run ' + (c.adapt ? 'fixed' : 'adaptive') + ' match', 'retry', 'primary');
@@ -92,6 +94,7 @@ export function resultPage(s) {
  <div class="row wrap">${act('ledger', 'Decision log', 'log', 'quiet')}${act('csv', 'CSV', 'download', 'quiet')}${act('export', 'JSON', 'download', 'quiet')}${options}</div></div>
  <div class="stack">
  ${['running', 'paused', 'closing', 'loading'].includes(stage) ? note('The test is still active. This view is a snapshot. Open Results again to refresh it.') : ''}
+ ${!s.meta.archive && !compatible ? note(m.replayOf ? 'This is an input reproduction. Open the original run for a matched test.' : 'This recording uses a different controller, model or screen limit. You can inspect it and compare existing matches. Reopen the original setup to run another match.') : ''}
  <div class="statline">
  ${summaryTile(a.confirmed + ' / ' + a.eligible, 'Started again', 'At first resolved ending')}
  ${summaryTile(a.stopped, 'Chose to stop', 'At the first ending')}
@@ -114,8 +117,9 @@ export function resultPage(s) {
    .join('')}</tbody></table></div>
  <p class="small">The strongest term names the largest contribution in the chosen direction. The signed number is the full margin. Above zero requests a restart. Select Watch, then the margin, to see the calculation.</p>
  </section>
+ <section class="panel" id="retryPanel" hidden></section>
  <section class="panel stack" id="compare"><div><span class="kicker">Same starting conditions</span><h2>Adaptive vs. fixed</h2></div>
- <p>Keep the same game, seed, players, starting priorities and skill. In fixed mode the controller reacts to events but learned skill and updated preferences cannot alter its actions.</p><div id="pairedResults">${!s.meta.archive && stage === 'complete' ? act('find-match', 'Compare recordings', 'lab', 'quiet') : 'Complete both runs and open Results from a live server to compare.'}</div></section>
+ <p>Keep the same game, seed, players, starting priorities and skill. In fixed mode the controller reacts to events but learned skill and updated preferences cannot alter its actions.</p><div id="pairedResults">${!s.meta.archive && !m.replayOf && stage === 'complete' ? act('find-match', 'Compare recordings', 'lab', 'quiet') : 'Complete both runs and open Results from a live server to compare.'}</div></section>
  ${practiceRows(s)}
  <section class="panel stack"><div><span class="kicker">Recorded by the game</span><h2>Measurements</h2></div>
  ${measureTable(r)}
@@ -136,6 +140,18 @@ export function resultPage(s) {
  <p class="small">Final minus starting priority in model points. Peak friction is an absolute model value. All scales run from 0 to 100.</p></section>
  <details class="panel"><summary>Run identity and method</summary><div class="hashes">
  <p>${esc(m.personas.scope)}</p>Run · ${esc(m.id)}<br>Game · ${esc(m.gameHash)}<br>Pilot · ${esc(m.policyHash)}<br>Model · ${esc(m.personas.modelHash)}<br>Browser · ${esc(m.browser)}</div></details></div>`;
+  const votes = r.map((l) => ({
+    name: l.name,
+    number: l.id + 1,
+    first: l.first,
+    terms: l.decisions[0]?.terms,
+    margin: l.decisions[0]?.margin,
+  }));
+  retryCheck($('#retryPanel'), votes, {
+    study: m.id,
+    mode: c.adapt ? 'adaptive' : 'fixed',
+    link: (n) => 'jump:' + (n - 1) + ':' + r[n - 1].decisions[0].at,
+  });
 }
 export async function findMatch(s) {
   const here = report(s),
@@ -163,7 +179,9 @@ export async function findMatch(s) {
     return;
   }
   slot.innerHTML = note(
-    'No matching completed recording yet. Run the opposite mode with the same settings and wait for both tests to finish.'
+    canRepeat(here.manifest, s.meta)
+      ? 'No completed match yet. Run the opposite mode with the same settings and wait for both tests to finish.'
+      : 'No compatible comparison was found. Open the original controller and model to make a new match.'
   );
 }
 const historyTime = (h) => Math.max(...h.at(-1).lanes.map((l) => l.ms));

@@ -1,6 +1,7 @@
 // Explicit, opt-in evidence. No account, browser storage, identifiers from a
 // device, free text, automated transmission, or implicit consent.
 export const SURVEY = 'the-gauntlet/response/1';
+export const DETAILED = 'the-gauntlet/response/2';
 export const GROUP = 'the-gauntlet/responses/1';
 const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/;
 const digest = /^[a-f0-9]{64}$/;
@@ -32,6 +33,39 @@ export const level = {
   new: 'New to similar games',
   regular: 'Some experience',
   expert: 'Very experienced',
+  skip: 'Prefer not to answer',
+};
+// The volunteer can skip each interest. Interests overlap and are never
+// converted to player types, control skill or a population distribution.
+export const interests = {
+  precision: 'Refining a technique',
+  discovery: 'Finding things I did not expect',
+  progress: 'Making lasting progress',
+  pace: 'Playing at speed',
+  safety: 'Protecting what I have earned',
+  planning: 'Planning several moves ahead',
+  persistence: 'Trying again after a setback',
+};
+export const importance = {
+  low: 'A little or not at all',
+  some: 'Somewhat',
+  high: 'A lot',
+  skip: 'Prefer not to answer',
+};
+export const finalGoals = { ...goals, skip: 'Prefer not to answer' };
+export const laterFactors = {
+  improve: 'I wanted to improve',
+  goal: 'I still had a goal to finish',
+  discover: 'I wanted to discover more',
+  feel: 'I liked how it felt to play',
+  social: 'Someone else wanted to play',
+  routine: 'It became part of my routine',
+  repeat: 'It felt repetitive',
+  stuck: 'I felt stuck',
+  complete: 'I had done what I wanted',
+  time: 'Other things took priority',
+  forgot: 'I forgot about it',
+  other: 'Something else',
   skip: 'Prefer not to answer',
 };
 export const ratings = Object.fromEntries(
@@ -75,19 +109,23 @@ const choices = {
 const expected = ['schema', 'source', 'consent', 'study', 'build', 'token', ...Object.keys(choices)]
   .sort()
   .join(',');
+const detailedKeys = [...expected.split(','), 'interests', 'finalGoal', 'weekReason'].sort().join(',');
+const interestKeys = Object.keys(interests).sort().join(',');
+const plain = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 export function response(x, study) {
+  const detailed = x?.schema === DETAILED;
   requireValue(
-    x && typeof x === 'object' && Object.keys(x).sort().join(',') === expected,
+    plain(x) && Object.keys(x).sort().join(',') === (detailed ? detailedKeys : expected),
     'response fields'
   );
   requireValue(
-    x.schema === SURVEY && x.source === 'self-report' && x.consent === true,
+    (detailed || x.schema === SURVEY) && x.source === 'self-report' && x.consent === true,
     'response source or permission'
   );
   requireValue(x.study === study.study && x.build === study.build, 'study or game build');
   requireValue(typeof x.token === 'string' && uuid.test(x.token), 'response token');
   const out = {
-    schema: SURVEY,
+    schema: x.schema,
     source: 'self-report',
     consent: true,
     study: x.study,
@@ -97,6 +135,27 @@ export function response(x, study) {
   for (const [field, values] of Object.entries(choices)) {
     requireValue(typeof x[field] === 'string' && Object.hasOwn(values, x[field]), 'answer to ' + field);
     out[field] = x[field];
+  }
+  if (detailed) {
+    requireValue(
+      plain(x.interests) && Object.keys(x.interests).sort().join(',') === interestKeys,
+      'interests'
+    );
+    out.interests = {};
+    for (const key of Object.keys(interests)) {
+      const v = x.interests[key];
+      requireValue(typeof v === 'string' && Object.hasOwn(importance, v), 'interest level');
+      out.interests[key] = v;
+    }
+    requireValue(typeof x.finalGoal === 'string' && Object.hasOwn(finalGoals, x.finalGoal), 'last goal');
+    requireValue(
+      typeof x.weekReason === 'string' &&
+        Object.hasOwn(laterFactors, x.weekReason) &&
+        (['yes', 'no'].includes(x.week) || x.weekReason === 'skip'),
+      'follow-up reason'
+    );
+    out.finalGoal = x.finalGoal;
+    out.weekReason = x.weekReason;
   }
   return out;
 }
@@ -111,7 +170,12 @@ export function combine(previous, payloads, study) {
       const row = response(item, study);
       const before = byId.get(row.token);
       if (before) {
-        const same = Object.keys(before).every((k) => k === 'week' || before[k] === row[k]);
+        const same = Object.keys(before).every((k) => {
+          if (k === 'week') return true;
+          if (k === 'weekReason' && (before.week === 'pending' || row.week === 'pending')) return true;
+          if (k === 'interests') return JSON.stringify(before.interests) === JSON.stringify(row.interests);
+          return before[k] === row[k];
+        });
         requireValue(
           same && (row.week === before.week || row.week === 'pending' || before.week === 'pending'),
           'conflicting duplicate'
@@ -276,4 +340,72 @@ export function returnGroups(rows) {
     })
     .filter((group) => group.n > 0)
     .sort((a, b) => b.n - a.n);
+}
+
+// Each comparison has its own denominator. Stated intent, a same-session
+// retry and a reported later visit are separate observations, even when the
+// same random response token links them. Never count nonresponse as a no.
+export function reportedPatterns(rows) {
+  const binary = (x) => x === 'yes' || x === 'no';
+  const explicit = (k) => Object.hasOwn(goals, k) && !['other', 'unsure'].includes(k);
+  const ratio = (inScope, positive) => {
+    const matched = rows.filter(inScope);
+    return { yes: matched.filter(positive).length, eligible: matched.length };
+  };
+  const visit = (prior) =>
+    ratio(
+      (r) => prior(r) && binary(r.week),
+      (r) => r.week === 'yes'
+    );
+  const reasons = Object.entries(laterFactors)
+    .filter(([k]) => k !== 'skip')
+    .map(([key, label]) => {
+      const selected = rows.filter((r) => r.weekReason === key && binary(r.week));
+      return {
+        key,
+        label,
+        yes: selected.filter((r) => r.week === 'yes').length,
+        no: selected.filter((r) => r.week === 'no').length,
+      };
+    })
+    .filter((q) => q.yes + q.no)
+    .sort((a, b) => b.yes + b.no - a.yes - a.no);
+  const transitions = {};
+  for (const row of rows) {
+    if (!explicit(row.goal) || !explicit(row.finalGoal)) continue;
+    const k = row.goal + '>' + row.finalGoal;
+    const t = (transitions[k] ??= { start: row.goal, end: row.finalGoal, n: 0 });
+    t.n++;
+  }
+  return {
+    enjoymentAndStop: ratio(
+      (r) => Number(r.enjoyment) >= 6 && binary(r.again),
+      (r) => r.again === 'no'
+    ),
+    frictionAndRetry: ratio(
+      (r) => Number(r.frustration) >= 6 && binary(r.again),
+      (r) => r.again === 'yes'
+    ),
+    visitAfterStop: visit((r) => r.again === 'no'),
+    visitAfterRetry: visit((r) => r.again === 'yes'),
+    visitIfIntended: visit((r) => r.intent === 'yes'),
+    visitIfUnintended: visit((r) => r.intent === 'no'),
+    changed: ratio(
+      (r) => explicit(r.goal) && explicit(r.finalGoal),
+      (r) => r.goal !== r.finalGoal
+    ),
+    transitions: Object.values(transitions).sort((a, b) => b.n - a.n),
+    reasons,
+  };
+}
+export function segment(
+  rows,
+  { goal = 'all', experience = 'all', interest = 'all', strength = 'high' } = {}
+) {
+  return rows.filter(
+    (r) =>
+      (goal === 'all' || r.goal === goal) &&
+      (experience === 'all' || r.experience === experience) &&
+      (interest === 'all' || r.interests?.[interest] === strength)
+  );
 }

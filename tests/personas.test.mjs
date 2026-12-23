@@ -454,3 +454,245 @@ test('retry errors use the identical eligible subset and never train on the obse
   assert.equal(q.again.eligible, 3);
   assert.equal(q.intent.eligible, 3);
 });
+
+test('historical recordings can be compared without inviting an incompatible new run', async () => {
+  const { canRepeat } = await import('../web/engine/matched.mjs');
+  const host = {
+    gameHash: 'build',
+    policyHash: 'controller',
+    revision: 'test',
+    personas: { modelHash: 'v1', limit: 9, config: { count: 9 } },
+  };
+  const old = structuredClone(host);
+  assert(canRepeat(old, host));
+  for (const difference of [
+    { archive: true },
+    { revision: 'v2' },
+    { policyHash: 'new' },
+    { gameHash: 'new' },
+    { personas: { ...host.personas, limit: 8 } },
+    { personas: { ...host.personas, modelHash: 'new' } },
+  ]) {
+    assert(!canRepeat(old, { ...host, ...difference }));
+  }
+  assert(!canRepeat({ ...old, replayOf: 'id' }, host));
+});
+
+test('player filters keep different choices separate from missing or pending evidence', async () => {
+  const { selectPlayers } = await import('../web/engine/player-review.mjs');
+  const people = [
+    ['unreached', 'restarted'],
+    ['stopped', 'restarted'],
+    ['restarted', 'restarted'],
+    ['stopped', 'stopped'],
+    ['pending', 'stopped'],
+  ].map(([a, b], i) => ({
+    number: i + 1,
+    name: 'Vela',
+    initialGoal: i % 2 ? 'progress' : 'precision',
+    tier: i % 2 ? 'Practiced' : 'Familiar',
+    adaptive: { first: a, goals: i === 2 ? 3 : 0, recommendation: i === 4 ? 0 : null },
+    fixed: { first: b },
+  }));
+  const ids = (opts) => selectPlayers(people, opts).map((p) => p.number);
+  assert.deepEqual(ids({ filter: 'changed' }), [2]);
+  assert.deepEqual(ids({ filter: 'open' }), [1, 5]);
+  assert.deepEqual(ids({ filter: 'both' }), [2, 3, 4]);
+  assert.deepEqual(ids({ filter: 'technique' }), [5]);
+  assert.deepEqual(ids({ filter: 'goals', text: 'velA' }), [3]);
+  assert.deepEqual(ids({ tier: 'Practiced', goal: 'progress', text: '#4' }), [4]);
+  assert.deepEqual(ids({ filter: 'stopped', tier: 'Familiar' }), []);
+  assert.deepEqual(selectPlayers([{ fixed: { first: 'restarted' } }], { filter: 'open' }), []);
+});
+test('paired means exclude incomplete measurements but keep observed zeroes and unfinished runs', async () => {
+  const { metricStats } = await import('../web/engine/player-review.mjs');
+  const people = [
+    [0, 1],
+    [1, 0],
+    [2, 2],
+    [null, 100],
+    [100, null],
+  ].map(([a, b]) => ({
+    adaptive: { metrics: a == null ? {} : { n: a } },
+    fixed: { metrics: b == null ? {} : { n: b } },
+  }));
+  const stats = metricStats(people, ['adaptive', 'fixed'], 'n');
+  assert.deepEqual(stats, { means: { adaptive: 1, fixed: 1 }, n: 3, greater: 1, same: 1, lower: 1 });
+  assert.equal(metricStats(people, ['fixed'], 'n').means.fixed, 25.75);
+  assert.equal(metricStats(people, ['adaptive'], 'missing').means.adaptive, null);
+});
+test('watching the last player preserves the original assignments in a partial final group', async () => {
+  const { rerunGroup } = await import('../web/engine/player-review.mjs');
+  const config = { ...defaults({ count: 9 }), pool: 20, maps: 'varied' };
+  const lanes = profiles(20, 9, config);
+  const p = lanes.at(-1);
+  const entry = { ...p, cell: p.cell + 1, card: p.key, gameSeed: config.seed + p.seedOffset };
+  const study = {
+    config,
+    profiles: 20,
+    fixed: {},
+    modelHash: 'v1',
+    policyHash: 'p',
+    gameHash: 'g',
+    revision: 'r',
+    stepMs: 30,
+  };
+  const host = { ...study, personas: { modelHash: 'v1', limit: 12 } };
+  const run = (person = entry, mode = 'fixed', over = {}) =>
+    rerunGroup(study, person, mode, cards, { ...host, ...over });
+  const r = run();
+  assert.equal(r.focus, 1);
+  assert.equal(r.size, 2);
+  assert.deepEqual(r.config, { ...config, offset: 18, adapt: false });
+  assert.deepEqual(buildRoster(r.config, cards).lanes[r.focus], { ...p, adapt: false });
+  assert.throws(() => run({ ...entry, skill: entry.skill + 1 }));
+  assert.throws(() => run({ ...entry, gameSeed: entry.gameSeed + 1 }));
+  assert.throws(() => run(entry, 'adaptive'));
+  assert.throws(() => run(entry, 'fixed', { policyHash: 'changed' }));
+  assert.throws(() => run(entry, 'fixed', { stepMs: 35 }));
+  assert.throws(() => run(entry, 'fixed', { personas: { modelHash: 'v1', limit: 5 } }));
+  assert.throws(() => run(entry, 'fixed', { archive: true }));
+});
+
+test('term sensitivity respects the strict decision threshold, rounding and missing evidence', async () => {
+  const { validTerms, sensitivity } = await import('../web/engine/retry-weights.mjs');
+  const stop = {
+    number: 1,
+    name: 'Joe',
+    first: 'stopped',
+    margin: -0.1,
+    terms: [
+      ['Progress', 0.1],
+      ['Cost', -0.2],
+    ],
+  };
+  const restart = {
+    number: 2,
+    name: 'Bo',
+    first: 'restarted',
+    margin: 0.2,
+    terms: [
+      ['Progress', 0.4],
+      ['Cost', -0.2],
+    ],
+  };
+  const list = [
+    stop,
+    restart,
+    { first: 'pending' },
+    { first: 'unreached' },
+    { first: 'stopped', margin: -3 },
+  ];
+  assert(validTerms(stop));
+  assert(!validTerms({ ...stop, margin: 0.1 }));
+  assert(
+    !validTerms({
+      ...stop,
+      terms: [
+        ['Cost', 0.1],
+        ['Cost', -0.2],
+      ],
+    })
+  );
+  assert(!validTerms({ ...restart, first: 'stopped' }));
+  const original = sensitivity(list, 'Cost', 100);
+  assert.equal(original.eligible, 2);
+  assert.equal(original.open, 2);
+  assert.equal(original.missing, 1);
+  assert.equal(original.actual, 1);
+  assert.equal(original.requests, 1);
+  assert.deepEqual(original.flips, []);
+  const noCost = sensitivity(list, 'Cost', 0);
+  assert.equal(noCost.requests, 2);
+  assert.equal(noCost.toRetry, 1);
+  assert.equal(noCost.flips[0].adjusted, 0.1);
+  assert.equal(sensitivity(list, 'Cost', 50).requests, 1);
+  assert.equal(sensitivity(list, 'Cost', 25).requests, 2);
+  assert.equal(sensitivity(list, 'Cost', 30).requests, 1);
+  assert.equal(sensitivity(list, 'Cost', 200).toStop, 1);
+  assert.equal(sensitivity(list, 'Progress', 0).requests, 0);
+  assert.equal(sensitivity(list, 'Other', 0).eligible, 0);
+  assert.throws(() => sensitivity(list, 'Cost', -1));
+  assert.throws(() => sensitivity(list, 'Cost', 201));
+  assert.equal(stop.margin, -0.1);
+});
+
+test('an optional interest profile and goal change stay attached to just one volunteer token', async () => {
+  const { DETAILED, interests, segment, reportedPatterns } = await import('../web/engine/fieldwork.mjs');
+  assert.deepEqual(Object.keys(interests), axes);
+  const before = {
+    ...self,
+    schema: DETAILED,
+    finalGoal: 'pace',
+    weekReason: 'skip',
+    interests: Object.fromEntries(axes.map((k) => [k, k === 'safety' ? 'high' : 'skip'])),
+  };
+  const after = { ...before, week: 'yes', weekReason: 'discover' };
+  assert.deepEqual(response(before, study), before);
+  assert.deepEqual(combine([after], [before], study), [after]);
+  assert.deepEqual(combine([], [before, after, before], study), [after]);
+  for (const x of [
+    { ...before, interests: null },
+    { ...before, interests: { ...before.interests, name: 'private' } },
+    { ...before, interests: { ...before.interests, safety: '9' } },
+    { ...before, weekReason: 'discover' },
+    { ...after, week: 'unavailable' },
+    { ...after, weekReason: 'unrelated' },
+    { ...after, finalGoal: 'whatever' },
+    { ...self, weekReason: 'skip' },
+  ])
+    assert.throws(() => response(x, study));
+  for (const y of [
+    self,
+    { ...after, weekReason: 'time' },
+    { ...after, finalGoal: 'safety' },
+    { ...after, interests: { ...before.interests, pace: 'high' } },
+  ])
+    assert.throws(() => combine([after], [y], study));
+  const both = [after, { ...self, token: key }];
+  assert.deepEqual(segment(both, { interest: 'safety', strength: 'high' }), [after]);
+  assert.deepEqual(segment(both, { goal: 'pace' }), []);
+  assert.deepEqual(segment(both, { experience: 'new', goal: 'safety' }), both);
+  const d = reportedPatterns(both);
+  assert.deepEqual(d.changed, { yes: 1, eligible: 1 });
+  assert.deepEqual(d.transitions, [{ start: 'safety', end: 'pace', n: 1 }]);
+  assert.equal(d.reasons[0].yes, 1);
+  assert.deepEqual(d.enjoymentAndStop, { yes: 2, eligible: 2 });
+  assert.deepEqual(d.visitAfterStop, { yes: 1, eligible: 1 });
+});
+test('ratings, immediate choices, plans and later visits have separate eligible sets', async () => {
+  const { reportedPatterns } = await import('../web/engine/fieldwork.mjs');
+  const rows = [
+    { ...self, week: 'yes', weekReason: 'social' },
+    {
+      ...self,
+      again: 'yes',
+      intent: 'no',
+      enjoyment: '2',
+      frustration: '6',
+      week: 'no',
+      weekReason: 'time',
+    },
+    { ...self, again: 'unavailable', week: 'no', intent: 'unsure', weekReason: 'time' },
+    { ...self, again: 'unknown', week: 'unknown' },
+    {
+      ...self,
+      goal: 'unsure',
+      finalGoal: 'progress',
+      frustration: '7',
+      enjoyment: 'skip',
+      week: 'unavailable',
+    },
+    { ...self, week: 'pending', enjoyment: 'skip' },
+  ];
+  const d = reportedPatterns(rows);
+  assert.deepEqual(d.changed, { yes: 0, eligible: 0 });
+  assert.deepEqual(d.enjoymentAndStop, { yes: 1, eligible: 1 });
+  assert.deepEqual(d.frictionAndRetry, { yes: 1, eligible: 2 });
+  assert.deepEqual(d.visitIfIntended, { yes: 1, eligible: 1 });
+  assert.deepEqual(d.visitIfUnintended, { yes: 0, eligible: 1 });
+  assert.deepEqual(d.visitAfterRetry, { yes: 0, eligible: 1 });
+  assert.deepEqual(d.visitAfterStop, { yes: 1, eligible: 1 });
+  assert.equal(d.reasons[0].key, 'time');
+  assert.equal(d.reasons[0].no, 2);
+});

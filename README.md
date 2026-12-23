@@ -35,11 +35,13 @@ npm ci
 npm run personas
 ```
 
-Choose **Arcade regulars** and press **Start live test**. Select a screen to see the player's current goal, changing priorities and decision log in Garden Courier. Open **Results** to run a matched control. **Cohorts** can test larger groups without recording every screen. **Feedback** links voluntary offline responses to a completed test.
+Choose **Arcade regulars** and press **Start live test**. Select a screen to see the player's current goal, changing priorities and decision log in Garden Courier. Open **Results** to run a matched control. **Cohorts** can test larger groups without recording every screen. Choose **Explore players** to find a changed decision and watch that group run again. **Feedback** links voluntary offline responses to a completed test.
 
 [![Live Garden Courier games with goals, measurements and a selected profile](docs/media/personas.png)](docs/personas.md)
 
 The [live persona guide](docs/personas.md) explains how to change the mix, inspect a retry decision and compare the simulation with player feedback. These bots use local rules and online learning from game events. All model parameters are hypotheses. This workflow needs no account, external model or API key.
+
+Try [the 24-player experiment](docs/personas.md#find-a-player-in-a-large-study). You can change one term in the retry calculation, inspect which choices would flip and later check the assumptions against players' interests, enjoyment, immediate decisions and reported visits a week later.
 
 ## Six things to try with Sky Relay
 

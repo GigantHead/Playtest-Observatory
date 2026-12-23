@@ -29,8 +29,10 @@ import {
   findMatch,
 } from './results.mjs';
 import { feedback, playerAction } from './feedback.mjs';
+import { playerReview } from './players.mjs';
 import { pools, poolAction } from './pools.mjs';
 import { validateMix } from '../engine/population.mjs';
+import { canRepeat } from '../engine/matched.mjs';
 
 const s = {
   phase: 'idle',
@@ -183,7 +185,7 @@ async function refresh(k = epoch) {
   if (s.page) redraw();
   later(!blocked ? 2500 : s.phase === 'paused' ? 480 : document.hidden ? 480 : 77);
 }
-async function control(action, mix) {
+async function control(action, mix, focus = 0) {
   if (waiting) return;
   const k = ++epoch;
   clearTimeout(updateTimer);
@@ -197,6 +199,7 @@ async function control(action, mix) {
       s.recording = null;
       s.status = null;
       s.mix = structuredClone(mix);
+      s.focus = focus;
       s.blocked = true;
       s.phase = r.phase;
       go('room');
@@ -295,8 +298,9 @@ function guide() {
  <p>Select a screen for details. Expand it for a closer look. The white tick marks each starting priority. Open Changes or the log to find a decision. Scrubbing reviews the recording while live play continues. Pause stops the whole group.</p>
  <p><kbd>Space</kbd> pause / resume · <kbd>1–9</kbd> focus · <kbd>← →</kbd> inspect frames · <kbd>L</kbd> log · <kbd>Esc</kbd> all screens.</p>
  <h3>Compare and check</h3><p>Complete a run, choose Results and run its opposite mode. Then compare recordings. Decisions are reproducible model outputs. The feedback form collects voluntary human answers separately.</p>
+ <p>In Cohorts, choose a completed study and Explore players. Filter for a goal, a skill level or a changed decision. Inspect a player to see their priorities and watch their original group in a new local recording.</p>
  <h3>Local data</h3><p>Game input, screenshots, decisions and state are recorded on this computer. The test continues if you leave this page. Choose Finish to close game sessions. A longer test can use hundreds of megabytes.</p>
- ${note(s.meta.personas.scope)}
+ ${note((s.manifest || s.meta).personas.scope)}
  <a href="/index.html" class="inline">Open classic dashboard →</a>
  </div>`
   );
@@ -319,6 +323,8 @@ async function dispatch(command) {
   if (cmd === 'model') return modelInfo(s);
   if (cmd === 'start') return control('start', s.mix);
   if (cmd === 'opposite' || cmd === 'group') {
+    if (!canRepeat(s.manifest, s.meta) || (s.phase === 'recorded' ? s.status : s.phase) !== 'complete')
+      throw Error('Choose a completed run for the current controller.');
     const cfg = structuredClone(s.manifest.personas.config);
     if (cmd === 'opposite') cfg.adapt = !cfg.adapt;
     else cfg.offset += cfg.count;
@@ -369,6 +375,13 @@ async function dispatch(command) {
     go('room');
     return seek(Number(b));
   }
+  if (
+    s.page === 'pools' &&
+    ['players', 'reset-players', 'player-csv', 'players-prev', 'players-next', 'profile', 'rerun'].includes(
+      cmd
+    )
+  )
+    return playerReview(s, cmd, id, b, control);
   if (s.page === 'pools') return poolAction(s, cmd);
   if (s.page === 'feedback') return playerAction(s, cmd);
   if (s.page === 'mixer') return mixAction(s, cmd, a);
@@ -455,8 +468,32 @@ try {
     if (query.has('step') && Number.isSafeInteger(step)) await seek(step);
     else paint(s);
     if (['results', 'feedback'].includes(query.get('view'))) go(query.get('view'));
+  } else if (query.get('view') === 'feedback' && s.hasPools && query.get('study')) {
+    try {
+      const target = query.get('study');
+      const data = await api('cohorts?id=' + encodeURIComponent(target));
+      s.study = data;
+      s.studyId = target;
+      await dispatch('pool-feedback');
+    } catch {
+      go('pools');
+      notify('That feedback study is unavailable. Choose a compatible study first.', true);
+    }
   } else if (query.get('view') === 'mixer') go('mixer');
-  else if (s.hasPools && query.get('view') === 'cohorts') go('pools');
+  else if (s.hasPools && query.get('view') === 'cohorts') {
+    const study = query.get('study');
+    if (study) {
+      s.studyId = study;
+      if (query.has('players'))
+        s.openStudy = {
+          id: study,
+          filter: query.get('players') || 'all',
+          player: Number(query.get('player')),
+          retry: query.get('retry') === '1',
+        };
+    }
+    go('pools');
+  }
 } catch (e) {
   $('#desk').innerHTML =
     `<div class="placeholder"><h1>Live personas</h1><p>${esc(e.message)}</p><a href="/index.html">Return to dashboard</a></div>`;

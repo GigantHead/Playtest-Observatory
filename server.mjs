@@ -90,6 +90,7 @@ export async function serve({
         if (path === '/api/cards') return json(cards);
         if (bridge?.cohorts && path === '/api/cohorts') {
           const q = new URL(req.url, origin).searchParams;
+          if (q.has('players')) return json(await bridge.cohorts.players(q.get('id')));
           if (q.has('id')) return json(await bridge.cohorts.read(q.get('id')));
           if (q.has('list')) return json(await bridge.cohorts.list());
           return json(bridge.cohorts.view());

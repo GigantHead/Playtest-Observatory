@@ -343,7 +343,7 @@ export function modelInfo(s) {
     'What changed?',
     `<div class="stack">
   ${note('Every signal here comes from a controller rule. No player has reported an emotion. The retry margin is a decision threshold, not a percentage.')}
-  <p>${esc(s.meta.personas.scope)}</p>
+  <p>${esc((s.manifest || s.meta).personas.scope)}</p>
   ${
     m
       ? `<p><b>${esc(l.name)} · ${esc(l.lens)}</b><br>${esc(s.cards[s.manifest.personas.lanes[l.id].card - 1].ways[s.manifest.personas.lanes[l.id].variant][1])}</p>
