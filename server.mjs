@@ -261,7 +261,7 @@ export async function serve({
   };
 }
 
-function launch(url) {
+export function launch(url) {
   const [cmd, args] =
     process.platform === 'win32'
       ? ['rundll32.exe', ['url.dll,FileProtocolHandler', url]]

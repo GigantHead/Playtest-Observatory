@@ -128,14 +128,14 @@ export function feedback(s) {
       (s.phase === 'recorded' && s.status !== 'complete'))
   ) {
     $('#desk').innerHTML =
-      `<div class="sheet-head"><h1>Player feedback</h1></div><div class="panel stack"><h2>Choose a completed run first</h2><p>Link an offline questionnaire to a single build, target audience and recording. The answers stay separate from simulated behavior.</p><div class="row wrap">${s.hasPools ? act('pools', 'Cohorts', 'lab', 'quiet') : ''}${!s.meta.archive ? act('recordings', 'Recordings', 'archive', 'quiet') : ''}${act(s.manifest ? 'room' : 'mixer', s.manifest ? 'Live room' : 'Choose audience', 'play', 'primary')}</div></div>`;
+      `<div class="sheet-head"><h1>Player feedback</h1>${s.agents.length ? act('val-open', 'Validate agents', 'lab', 'primary') : ''}</div><div class="panel stack"><h2>Choose a completed run first</h2><p>Link an offline questionnaire to a single build, target audience and recording. The answers stay separate from simulated behavior.</p><div class="row wrap">${s.hasPools ? act('pools', 'Cohorts', 'lab', 'quiet') : ''}${!s.meta.archive ? act('recordings', 'Recordings', 'archive', 'quiet') : ''}${act(s.manifest ? 'room' : 'mixer', s.manifest ? 'Live room' : 'Choose audience', 'play', 'primary')}</div></div>`;
     return;
   }
   const link = linkStudy(m);
   const rows = answers.get(m.id) || [];
   $('#desk').innerHTML =
     `<div class="sheet-head"><div><span class="kicker">${esc(m.title)} / ${esc(m.personas.config.name)} · ${s.linkedPool ? esc(m.mode) + ' cohort · ' + esc(m.count) + ' profiles' : esc(m.mode)} · ${esc(m.id.slice(0, 8))}</span>
- <h1>Player feedback</h1></div>${act('sheet', 'Get offline form', 'download', 'primary')}</div>
+ <h1>Player feedback</h1></div><div class="row wrap">${s.agents.length ? act('val-open', 'Validate agents', 'lab', 'quiet') : ''}${act('sheet', 'Get offline form', 'download', 'primary')}</div></div>
  <div class="stack">
  <section class="panel stack">
   <div class="steps"><div><span class="kicker">01 / Before play</span><h3>Ask for a goal</h3><p>Give each volunteer the offline form before play. Keep the bot profiles hidden. People can decline or discard.</p></div>

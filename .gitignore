@@ -42,3 +42,19 @@ agent-studies/
 *.local.json
 *.gguf
 *.safetensors
+
+# Private developer workflows and voluntary player files
+.gauntlet/
+player-*.json
+player-check-in-*.html
+check-in.html
+forecast.json
+invite.json
+coverage.csv
+profiles.csv
+*.tgz
+
+# Starter project and local CLI walkthrough outputs
+/courier/
+/first-review/
+/answers/

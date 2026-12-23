@@ -1,7 +1,7 @@
 {
   "name": "the-gauntlet",
-  "version": "0.6.0",
-  "description": "Watch playtesting agents, replay inputs and compare game changes for declared audiences.",
+  "version": "0.7.0",
+  "description": "Run local browser playtests, compare adaptive agents and check their forecasts against player choices.",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -11,7 +11,7 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/methods.test.mjs tests/pairs.test.mjs tests/personas.test.mjs tests/agents.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/methods.test.mjs tests/pairs.test.mjs tests/personas.test.mjs tests/agents.test.mjs tests/validation.test.mjs tests/project.test.mjs",
     "personas": "node server.mjs --game examples/garden.html --pilot examples/garden-personas.mjs --open",
     "test:agents": "node tests/agents.mjs",
     "fit:policy": "node tools/fit-policy.mjs",
@@ -25,8 +25,8 @@
     "bench": "node tools/benchmark.mjs",
     "run": "node tools/run.mjs",
     "replicate": "node tools/replicate.mjs",
-    "format": "prettier --write server.mjs web lib tools tests examples",
-    "format:check": "prettier --check server.mjs web lib tools tests examples",
+    "format": "prettier --write server.mjs web lib tools tests examples bin",
+    "format:check": "prettier --check server.mjs web lib tools tests examples bin",
     "test:ui": "node tests/ui.mjs",
     "test:bridge": "node tests/bridge.mjs",
     "test:pairs": "node tests/pairs.mjs",
@@ -34,10 +34,52 @@
     "test:cards:browser": "node research/personas/check_deck.mjs",
     "cards:examples": "node research/personas/examples.mjs",
     "cards:bundle": "node research/personas/bundle.mjs",
-    "cards:print": "node research/personas/render.mjs"
+    "cards:print": "node research/personas/render.mjs",
+    "gauntlet": "node bin/gauntlet.mjs",
+    "test:validation": "node tests/validation.mjs",
+    "test:project": "node tests/project.mjs",
+    "verify:forecast": "node tools/validate-forecast.mjs",
+    "verify:package": "node tests/distribution.mjs",
+    "verify": "npm test && npm run verify:forecast && npm run verify:package && npm run format:check && npm run test:cards && npm run test:agents && npm run test:live && npm run test:ui && npm run test:bridge && npm run test:pairs && npm run test:cards:browser && npm run test:validation && npm run test:project"
   },
   "devDependencies": {
-    "playwright": "1.66.1",
     "prettier": "3.10.3"
+  },
+  "bin": {
+    "gauntlet": "bin/gauntlet.mjs"
+  },
+  "exports": {
+    "./players": "./web/engine/participant.mjs",
+    "./validation": "./web/engine/validation.mjs",
+    "./forecast": "./web/engine/forecast.mjs",
+    "./check-in": "./web/live/check-in.mjs",
+    "./study": "./tools/agent-study.mjs",
+    "./scan": "./lib/scan.mjs",
+    "./project": "./lib/project.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "server.mjs",
+    "web",
+    "tools/*.mjs",
+    "tools/*.py",
+    "tests/*.mts",
+    "tests/*.mjs",
+    "examples",
+    "docs",
+    "research/*.md",
+    "research/personas/*.{css,html,js,md,mjs,py}",
+    "research/personas/design.json",
+    "research/personas/art/*.webp",
+    "research/personas/fonts",
+    "research/personas/profiles/*.md",
+    "research/study/*.{md,py,svg,txt,json}",
+    "PROVENANCE.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
+  ],
+  "dependencies": {
+    "playwright": "1.66.1"
   }
 }

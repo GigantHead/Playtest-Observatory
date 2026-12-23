@@ -1,0 +1,212 @@
+.validation {
+  max-width: 1360px;
+}
+.validation .panel {
+  overflow-wrap: anywhere;
+}
+.v-actions {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.v-actions label {
+  max-width: 100%;
+  color: var(--dim);
+  font-size: 13px;
+  display: grid;
+  gap: 6px;
+}
+.v-actions select {
+  font-size: 14px;
+  min-height: 42px;
+  width: auto;
+  max-width: 100%;
+}
+#v-list label {
+  flex: 1 1 400px;
+}
+.v-grid,
+.v-flow {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.v-flow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.v-flow > div,
+.v-wait {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: clamp(14px, 1.3vw, 18px);
+  background: var(--bg);
+}
+.v-flow > div p {
+  flex: 1;
+  color: var(--dim);
+}
+.v-flow > div:last-child {
+  border-color: #5d503c;
+}
+.v-lead {
+  background: linear-gradient(130deg, #1d2b31, var(--layer) 55%);
+}
+.validation h2 {
+  margin-top: 4px;
+}
+.validation details {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.validation summary {
+  cursor: pointer;
+  color: var(--aqua);
+  font-weight: 600;
+}
+.validation details > * + * {
+  margin-top: 12px;
+}
+.validation code {
+  color: var(--aqua);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.validation ul {
+  padding-left: 17px;
+  margin: 0;
+  color: var(--dim);
+}
+.validation li {
+  margin: 4px 0;
+}
+.v-scroll {
+  overflow: auto;
+  max-height: 520px;
+  scrollbar-color: var(--dim) var(--layer);
+}
+.v-scroll table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.v-scroll th,
+.v-scroll td {
+  padding: 12px 14px;
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 14px;
+}
+.v-scroll tr > *:first-child {
+  text-align: left;
+  padding-left: 8px;
+}
+.v-scroll thead th {
+  color: var(--dim);
+  background: var(--raised);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: normal;
+  min-width: 88px;
+}
+.v-scroll tbody th {
+  color: var(--ink);
+  font-weight: 500;
+}
+.v-scroll small {
+  display: block;
+  line-height: 1.6;
+}
+.v-scroll td b {
+  font-size: 17px;
+  color: var(--aqua);
+}
+.v-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+}
+.v-person b {
+  font-size: 15px;
+}
+.validation p {
+  max-width: 100ch;
+}
+.v-grid .measure strong {
+  font-size: clamp(23px, 3vw, 33px);
+}
+@media (max-width: 940px) {
+  .v-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v-flow {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 550px) {
+  .v-actions label,
+  .v-actions select {
+    width: 100%;
+  }
+  .v-grid .measure {
+    padding: 12px;
+  }
+  .v-grid {
+    gap: 8px;
+  }
+  .v-grid > .v-wait {
+    grid-column: 1/-1;
+  }
+  .validation #v-evidence .v-actions button {
+    flex: 1 1 150px;
+  }
+  .v-scroll th,
+  .v-scroll td {
+    padding: 10px;
+  }
+  .v-person small {
+    white-space: normal;
+    max-width: 160px;
+  }
+  .v-person .portrait {
+    width: 32px;
+    height: 32px;
+  }
+  .v-scroll thead th:first-child {
+    min-width: 164px;
+  }
+}
+
+.v-prob {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  margin-bottom: 3px;
+}
+.v-prob span {
+  width: 86px;
+  height: 4px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 2px;
+}
+.v-prob i {
+  display: block;
+  height: 100%;
+  background: var(--aqua);
+}
+.v-real i {
+  background: var(--gold);
+}
+.v-scroll .v-real b {
+  color: var(--gold);
+}

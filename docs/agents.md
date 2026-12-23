@@ -2,9 +2,11 @@
 
 [Home](../README.md) · [Audience design](personas.md) · [Connect your game](adapter.md) · [Data handling](../SECURITY.md) · [Sky Relay reviewers](reviewers.md)
 
+For a repeatable project, start with [the developer commands](developers.md). The [validation guide](validation.md) explains how to freeze the comparison before asking for voluntary player feedback.
+
 ## First test on a PC
 
-Install a current Node.js LTS and have Chrome, Edge or Playwright Chromium available. From the extracted project directory run the following commands. Installation needs the development packages. The two built-in agents need no other service, account, GPU or model download.
+Install a current Node.js LTS and have Chrome, Edge or Playwright Chromium available. From the extracted project directory run the following commands. The live browser runner uses the pinned Playwright package. The two built-in agents need no other service, account, GPU or model download.
 
 ```sh
 npm ci

@@ -59,18 +59,7 @@ export const openFile = async (file, limit = 6 * 1024 * 1024) => {
 };
 export const note = (s, cls = '') =>
   `<div class="notice ${cls}">${icon('info', 16)}<span>${esc(s)}</span></div>`;
-export function csv(rows) {
-  const keys = [...new Set(rows.flatMap((r) => Object.keys(r)))];
-  const q = (v) => {
-    let s = String(v ?? '');
-    if (typeof v === 'string' && /^[\s]*[=+@-]/.test(s)) s = "'" + s;
-    return '"' + s.replaceAll('"', '""') + '"';
-  };
-  return (
-    [keys.map(q).join(','), ...rows.map((row) => keys.map((k) => q(row[k])).join(','))].join('\r\n') +
-    '\r\n'
-  );
-}
+export { csv } from '../engine/csv.mjs';
 export const fmtDate = (iso) =>
   new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 export const optionsFor = (id, entries, chosen, title) =>

@@ -112,7 +112,7 @@ export function agents(s) {
   $('#desk').className = 'sheet';
   $('#desk').innerHTML = `<div class="sheet-head">
  <div><span class="kicker">${esc(s.meta.title)} &nbsp; / &nbsp; Live tests</span><h1>Agents & memory</h1></div>
- <div class="row wrap">${act('study-open', 'Agent studies', 'lab', 'quiet')}${act('mixer', 'Audience', 'study', 'quiet')}${act('agent-default', 'Reset agents', 'retry', 'quiet')}</div></div>
+ <div class="row wrap">${act('study-open', 'Agent studies', 'lab', 'quiet')}${act('val-open', 'Validate agents', 'review', 'quiet')}${act('mixer', 'Audience', 'study', 'quiet')}${act('agent-default', 'Reset agents', 'retry', 'quiet')}</div></div>
  <div class="agent-layout">
  <div class="stack">
  <section class="panel stack">

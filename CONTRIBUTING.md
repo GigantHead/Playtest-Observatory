@@ -14,9 +14,13 @@ npm run test:ui
 npm run test:bridge
 npm run test:live
 npm run test:agents
+npm run test:validation
+npm run test:project
 ```
 
 Run `npm run replicate` for changes to the physics, pilots, study procedures or published scores. It rebuilds the [simulation experiments](research/prototype.md). To repeat the secondary analyses, use the separate [data instructions](research/study/README.md). Training uses only synthetic inputs. Do not edit generated parameter modules by hand.
+
+The [developer workflow](docs/developers.md) and [player validation protocol](docs/validation.md) have separate browser and command-line tests. For the public SDK, run `tsc --strict --noEmit --target ES2022 --module NodeNext tests/types.mts` with TypeScript 5.9 or later available. The compiler is optional. Use synthetic records only. Test duplicate, conflicting, incomplete and withdrawn answers, mismatched builds and frozen holdouts.
 
 ## Where to make a change
 

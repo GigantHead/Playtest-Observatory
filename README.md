@@ -1,10 +1,34 @@
 # The Gauntlet
 
-Watch a team of bots play, rewind a failure and compare a design change for the players you want to reach. The local dashboard starts with nine pilots. Each row has a different goal. Each column shares a course and level of control skill.
+Run playtests on your own PC. Choose an audience, watch different agents play the same game, and rewind the first input where they diverge. Test objective gameplay rules in a build and check your predictions later against voluntary player choices.
+
+**[Developer quickstart](docs/developers.md)** · **[Validate against players](docs/validation.md)** · [Download v0.7.0](https://github.com/GigantHead/The-Gauntlet/releases/tag/v0.7.0)
 
 [Agents and memory](docs/agents.md) · [Run live personas](docs/personas.md) · [Download player cards](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) · [Meet all 24 players](research/personas/README.md) · [Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
 
 ![Nine live flights with a shared timeline, activity log and measurements](docs/media/monitor.png)
+
+## Run a first comparison
+
+Use a current Node.js LTS (20 or later) and Chrome, Edge or Playwright Chromium. From the extracted source, run the following in a local folder.
+
+```sh
+npm ci --ignore-scripts
+npm run gauntlet -- init courier
+npm run gauntlet -- doctor courier
+npm run gauntlet -- scan courier
+npm run gauntlet -- open courier
+```
+
+The starter creates a Garden Courier project with 16 simulated players. Native and Scout each play every board. Both run on the CPU without a subscription, model download or API key. A scan writes local JSON, CSV and JUnit XML. Open the studio and choose **Start live test** to watch a group. See the [installable package and game integration guide](docs/developers.md) to use the CLI or player SDK in your own project.
+
+The runner supports instrumented standalone HTML games with a trusted JavaScript pilot. A pilot decides how goals translate into game inputs. It also defines what the agents can observe. Review that code before running it.
+
+## Check the predictions
+
+Use `npm run gauntlet -- study courier` for a matched comparison of fresh and returning players. Open **Agents → Validate agents** and select the study. Save the forecast before anyone plays. Use the [offline check-in or game event SDK](docs/validation.md) to evaluate first decisions, enjoyment and voluntary return separately. The worked example below uses fictional answers.
+
+[![Worked example showing different retry estimates by starting activity](docs/media/validation.png)](docs/validation.md)
 
 ## Meet the players
 
@@ -68,7 +92,7 @@ Native and Scout run on the CPU without a model download. The [agent guide](docs
 
 ## Bring a second game
 
-The optional adapter drives independent browser contexts using the keyboard, pointer, an observation hook and a deterministic game clock. The repository includes a second original game with three route policies. Install the development dependencies and use an installed Chrome or Edge browser. If needed, `npx playwright install chromium` installs a separate browser.
+The optional adapter drives independent browser contexts using the keyboard, pointer, an observation hook and a deterministic game clock. The repository includes a second original game with three route policies. Install the pinned packages and use an installed Chrome or Edge browser. If needed, `npx playwright install chromium` installs a separate browser.
 
 ```sh
 npm ci
@@ -98,6 +122,8 @@ Open **Decision log** to search events or inspect the control history. The final
 
 ## Verify and extend
 
+Run `npm run verify` for the complete suite below except the separate replication study. The [forecast checks](docs/validation.md#reproduce-two-misleading-rankings) show how selective responses and a different audience mix can reverse a result.
+
 ```sh
 npm test
 npm run test:ui
@@ -105,6 +131,10 @@ npm run test:bridge
 npm run test:pairs
 npm run test:live
 npm run test:agents
+npm run test:validation
+npm run verify:forecast
+npm run verify:package
+npm run test:project
 npm run test:cards
 npm run test:cards:browser
 npm run replicate

@@ -1,0 +1,126 @@
+:root {
+  background: #10151b;
+  color: #fff8ea;
+  color-scheme: dark;
+  accent-color: #f6b76b;
+  font:
+    16px/1.48 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 44px);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #84d9c3;
+}
+header b {
+  color: #f6b76b;
+  letter-spacing: 0.15em;
+}
+section {
+  padding: clamp(12px, 2vw, 26px);
+  border-radius: 16px;
+  background: #171e25;
+  border: 1px solid #35424c;
+}
+h1,
+h2 {
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 18px 0;
+}
+h2 {
+  font-size: 25px;
+}
+hr {
+  border: 0;
+  border-bottom: 1px solid #455561;
+  margin: 24px 0;
+}
+p {
+  color: #c5d0d8;
+}
+p:first-child {
+  margin-top: 0;
+}
+p:empty {
+  display: none;
+}
+button,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 1px solid #455561;
+  background: #202932;
+  color: #fff8ea;
+}
+button {
+  font-weight: 650;
+  cursor: pointer;
+  margin: 3px 6px 3px 0;
+}
+button:hover {
+  border-color: #84d9c3;
+}
+#startGame,
+#end,
+#save {
+  background: #f6b76b;
+  color: #10151b;
+  border-color: #f6b76b;
+}
+label,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 15px;
+}
+input {
+  height: 18px;
+  width: 18px;
+  margin: 0 10px 0 0;
+  vertical-align: -3px;
+}
+textarea,
+pre {
+  font: 14px/1.45 monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+iframe {
+  border: 0;
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  outline-offset: 3px;
+}
+#status {
+  color: #84d9c3;
+}
+#error {
+  color: #ff978b;
+}
+input:focus-visible,
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #84d9c3;
+  outline-offset: 3px;
+}

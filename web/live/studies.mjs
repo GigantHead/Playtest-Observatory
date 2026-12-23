@@ -17,6 +17,7 @@ import {
   sign,
 } from './kit.mjs';
 import { tiers, validateMix } from '../engine/population.mjs';
+import { reviewBudget } from '../engine/review-budget.mjs';
 import { byVisit, contrast, visitMetrics } from '../engine/visit-comparison.mjs';
 
 const query = (action, rest = {}) => api('agents', { action: 'study-' + action, ...rest });
@@ -39,6 +40,24 @@ const nameOf = (study, key) => {
 const label = (x) => ({ stopped: 'Stop', restarted: 'Retry', pending: 'Pending', unreached: 'Open' })[x];
 const measure = (r) => (r === null ? '—' : num(r, 2));
 const all = (title, values) => [['', title], ...Array.from(new Set(values)).map((v) => [v, v])];
+function budget(study) {
+  const r = reviewBudget(study);
+  if (!r || r.ranked.length < 2) return '';
+  const show = (x) =>
+    x.total ? x.captured + ' / ' + x.total + ' captured · ' + x.missed + ' missed' : 'No cases';
+  return `<section class="panel stack tight"><div><span class="kicker">Local model budget</span><h2>Which groups deserve a closer look?</h2></div>
+ <p>Using fresh Native and Scout visits, a 20% budget rounded up to whole groups would select ${r.reviewed} / ${r.profiles} players in group${r.selected.length === 1 ? '' : 's'} <b>${r.selected.slice(0, 10).join(', ')}${r.selected.length > 10 ? '…' : ''}</b>. Randomly choosing the same number of groups would cover ${Math.round(r.randomShare * 100)}% of cases on average.</p>
+ ${
+   r.extra
+     .map(
+       (x) => `<div><h3>${esc(x.label)} vs Native</h3>
+ <p>Changed inputs · ${show(x.changed)}<br>Opposite retry choices · ${show(x.decisions)}<br>Opposite choices where both CPU agents agreed · ${show(x.surprises)}</p></div>`
+     )
+     .join('') ||
+   '<p class="small">Include another local controller across all groups to measure what this shortcut misses.</p>'
+ }
+ <details><summary>How the groups are chosen</summary><p class="small">Full study, independent of the filters above. Order groups by the number of opposite retry choices, unresolved pairs, changes in controls, then the average fraction of different inputs. Equal scores go to the earlier group. Round the group budget up. This retrospective check cannot tell which agent best predicts people. Reserve random checks outside the shortlist.</p></details></section>`;
+}
 export function studyPage(s) {
   const desk = $('#desk');
   desk.className = 'sheet';
@@ -151,7 +170,7 @@ async function loadStudy(s, id) {
       Number.isInteger(s.visitPair) && study.comparisons[s.visitPair] ? s.visitPair : Math.max(0, initial);
     const ids = study.comparisons.map(({ a, b }, i) => [i, nameOf(study, a) + '  /  ' + nameOf(study, b)]);
     holder.innerHTML = `<section class="panel stack">
-   <div class="row wrap"><div><span class="kicker">${study.profiles * study.planners.length * 3} simulated sessions</span><h2>What carried over?</h2></div>${tag(study.record ? 'Replay available' : 'Measurements only', 'aqua')}</div>
+   <div class="row wrap"><div><span class="kicker">${study.profiles * study.planners.length * 3} simulated sessions</span><h2>What carried over?</h2></div><div class="row wrap">${tag(study.record ? 'Replay available' : 'Measurements only', 'aqua')}${act('val-study', 'Validate against players', 'review', 'quiet')}</div></div>
    <div class="study-options">
    ${pick(
      'visitMetric',
@@ -168,6 +187,7 @@ async function loadStudy(s, id) {
     <p>${study.planners.map((p) => esc(p.label) + (p.model ? ' · ' + esc(p.model) : '')).join('<br>')}</p><code class="path">${esc(study.id)}</code>
    </div></details>
    </section>
+   ${budget(study)}
    <section class="panel stack" id="visitDetails">
    <div class="row wrap"><h2>Compare the same players</h2>${act('study-csv', 'Comparison CSV', 'download', 'quiet')}</div>
    ${pick('visitContrast', 'A / B', ids, selected)}
@@ -225,19 +245,62 @@ function paint(s) {
  ${sumTile(out.higher + ' / ' + out.same + ' / ' + out.lower, 'Higher / same / lower', 'By player in A')}
  ${sumTile(out.paired + ' / ' + out.count, 'Paired retry choices', out.count - out.paired + ' without two resolved choices')}</div>
  <p>${out.both} restarted in both runs and ${out.neither} stopped in both. ${out.onlyA} restarted only in A and ${out.onlyB} only in B.</p>
- <div class="table-scroll"><table><thead><tr><th>Player</th><th>Starting skill</th><th>${esc(metric)} A</th><th>${esc(metric)} B</th><th>Difference</th><th>Retry A / B</th><th>Inputs changed</th><th>First change</th></tr></thead>
+ <div class="table-scroll"><table><thead><tr><th>Player</th><th>Starting skill</th><th>${esc(metric)} A</th><th>${esc(metric)} B</th><th>Difference</th><th>Retry A / B</th><th>Inputs changed</th><th>First change</th>${study.record ? '' : '<th>New recording</th>'}</tr></thead>
  <tbody>${out.rows
    .slice(from, from + 32)
    .map(
      (r) => `<tr><td>${r.number} · ${esc(r.name)}</td><td>${esc(r.tier)}</td>
  <td>${num(r.valueA, 2)}</td><td>${num(r.valueB, 2)}</td><td>${sign(r.delta)}</td><td>${label(r.firstA)} / ${label(r.firstB)}</td>
- <td>${r.changed} / ${r.shared}</td><td>${r.left ? `<a href="/live.html?recording=${esc(r.left)}&amp;view=results&amp;compare=${esc(r.right)}&amp;screen=${r.seat + 1}" target="_blank" rel="noopener">${r.first ? 'Step ' + r.first : 'Replay'} ↗</a>` : (r.first ?? '—')}</td></tr>`
+ <td>${r.changed} / ${r.shared}</td><td>${r.left ? `<a href="/live.html?recording=${esc(r.left)}&amp;view=results&amp;compare=${esc(r.right)}&amp;screen=${r.seat + 1}" target="_blank" rel="noopener">${r.first ? 'Step ' + r.first : 'Replay'} ↗</a>` : (r.first ?? '—')}</td>${study.record ? '' : `<td>${act('study-group:' + r.number, 'Watch group', 'play', 'textbtn')}</td>`}</tr>`
    )
    .join('')}</tbody></table></div>
  ${out.count > 32 ? `<div class="row">${act('study-prev', 'Previous', 'back', 'quiet', from ? '' : 'disabled')}${from + 1}–${Math.min(out.count, from + 32)} of ${out.count}${act('study-next', 'Next', 'right', 'quiet', from + 32 >= out.count ? 'disabled' : '')}</div>` : ''}
  <p class="small">Inputs compare only shared first-attempt steps. Remembered practice can change starting skill, preference weights and which events feel new to the model. Results describe simulated choices. Human enjoyment and voluntary return require separate evidence.</p>`;
 }
-export async function handleStudy(s, cmd, go) {
+function liveGroup(s, number) {
+  const study = s.visitData,
+    pair = study.comparisons[s.visitPair];
+  const player = study.visits[pair.a][number - 1];
+  if (!player || s.visitId !== study.id) throw Error('Choose a player from the current study.');
+  const offset = number - 1 - player.seat;
+  const group = offset / study.config.count;
+  const mix = validateMix({ ...study.config, offset }, s.meta.personas.limit);
+  const size = Math.min(mix.count, study.profiles - offset);
+  const choices = [pair.a, pair.b].map((key, i) => {
+    const [controller, visit] = key.split('-');
+    const { id, model } = study.planners[Number(controller)];
+    const local = s.agents.some((x) => x.id === id && x.ready && !x.remote);
+    const plan = {
+      id,
+      model,
+      bank: study.bank,
+      checks: study.checks,
+      memory: visit === 'returning' ? 'read' : 'off',
+      board: visit === 'practice' ? null : study.board,
+      studyStart: study.starting[key][group],
+    };
+    return { name: nameOf(study, key), plan, local, index: i };
+  });
+  s.liveChoice = { id: study.id, mix, choices, focus: player.seat };
+  modal(
+    'Watch group ' + (group + 1),
+    `<div class="stack">
+ <div><h3>${esc(player.player)} · player ${number}</h3><p>${size} players on the same original boards, focused on seat ${player.seat + 1}. Choose one side for a new local recording. The original measurements stay unchanged.</p></div>
+ ${note('A new run can produce different inputs. We check the starting setup and use read-only memory for a returning visit. No past memory will be overwritten.')}
+ ${choices.map(({ name, plan, local, index }) => `<div class="agent-line"><div><h3>${index ? 'B' : 'A'} · ${esc(name)}</h3><p class="small">${esc(plan.model || 'Built in')} · ${local ? (plan.id === 'native' ? 'No planner calls' : 'Up to ' + size * study.checks + ' local decisions') : 'Local planner unavailable'}</p></div>${act('study-live:' + index, 'Watch ' + (index ? 'B' : 'A'), 'play', 'quiet', local ? '' : 'disabled')}</div>`).join('')}
+ <p class="small">The same browser version, agent revision, game, pilot and starting memories are required. If they have changed, start a new study.</p></div>`
+  );
+}
+export async function handleStudy(s, cmd, go, number, control) {
+  if (cmd === 'study-group' && s.page === 'studies' && s.visitData) return liveGroup(s, number);
+  if (cmd === 'study-live' && s.page === 'studies' && $('#modal').open) {
+    const run = s.liveChoice,
+      entry = run?.choices[number];
+    if (!entry?.local || s.visitId !== run.id) throw Error('Choose an available local controller.');
+    close();
+    s.liveChoice = null;
+    return control('start', run.mix, run.focus, entry.plan);
+  }
   if (cmd === 'study-open') return go('studies');
   if (cmd === 'study-use' && s.visitData) {
     s.mix = validateMix(s.visitData.config, s.meta.personas.limit);

@@ -1,5 +1,6 @@
 import { api } from '../ui.mjs';
 import { agents, newPlan, agentAction, startSelected, updateAgents } from './agents.mjs';
+import { validationAction, validationPage } from './validation.mjs';
 import { studyPage, handleStudy } from './studies.mjs';
 import { comparisonAction } from './strategy-panel.mjs';
 import {
@@ -85,7 +86,7 @@ function top() {
  ${show ? marker('room', s.recording || saved ? 'Replay' : 'Live room', 'wall') : ''}
  ${s.history.length ? marker('results', 'Results', 'bars') + act('ledger', 'Log', 'log', 'navcmd') : ''}
  ${s.hasPools ? marker('pools', 'Cohorts', 'lab') : ''}
- ${marker('feedback', 'Feedback', 'review')}
+ ${s.page === 'validation' ? act('feedback', 'Feedback', 'review', 'navcmd', 'aria-current="page"') : marker('feedback', 'Feedback', 'review')}
  </nav><div class="row links">
  ${s.page !== 'room' && busy(s.phase) ? tag(phaseName[s.phase], tone(s.phase)) : s.processing && s.page !== 'pools' ? (s.visiting ? act('study-open', 'Study running', 'pulse', 'textbtn') : tag('Cohort running', 'aqua')) : ''}
  ${!saved ? act('recordings', 'Recordings', 'archive', 'textbtn') : ''}
@@ -129,6 +130,7 @@ function go(page) {
   if (page === 'mixer') mixer(s);
   if (page === 'agents') agents(s);
   if (page === 'studies') studyPage(s);
+  if (page === 'validation') return validationPage(s);
   if (page === 'room') renderRoom(s);
   if (page === 'results') resultPage(s);
   if (page === 'feedback') feedback(s);
@@ -347,7 +349,8 @@ async function dispatch(command) {
   if (cmd === 'model') return modelInfo(s);
   if (cmd === 'agents' && s.agents.length) return go('agents');
   if (cmd === 'start') return startSelected(s, control);
-  if (cmd.startsWith('study-') && s.agents.length) return handleStudy(s, cmd, go);
+  if (cmd.startsWith('val-') && s.agents.length) return validationAction(s, cmd, go);
+  if (cmd.startsWith('study-') && s.agents.length) return handleStudy(s, cmd, go, id, control);
   if (cmd.startsWith('agent-')) return agentAction(s, cmd, a, control);
   if (cmd.startsWith('plan-')) return comparisonAction(s, cmd, id, Number(b), control, go);
   if (cmd === 'opposite' || cmd === 'group') {
@@ -525,6 +528,10 @@ try {
         else $('#strategyComparison')?.scrollIntoView({ block: 'start' });
       } else notify('Choose another compatible local recording for comparison.', true);
     }
+  } else if (query.get('view') === 'validation' && s.agents.length) {
+    s.validationId = query.get('study');
+    s.valExample = query.get('example') === '1';
+    await go('validation');
   } else if (query.get('view') === 'studies' && s.agents.length) {
     s.visitId = query.get('study');
     if (query.has('pair')) s.visitPair = Number(query.get('pair'));

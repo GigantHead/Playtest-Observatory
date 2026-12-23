@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Garden Courier · Local playtest</title>
+    <link rel="stylesheet" href="/player.css" />
+  </head>
+  <body>
+    <header><b>GIGANT HEAD</b><span>Local playtest</span></header>
+    <main>
+      <h1>Garden Courier</h1>
+      <section id="start">
+        <p>
+          Collect three flowers and deliver them to the mailbox. Use the arrow keys to move. A keyboard is
+          required.
+        </p>
+        <button type="button" id="skip">Play without recording</button>
+        <hr />
+        <h2>Take part in a playtest</h2>
+        <p>
+          Optional. Help the developer check how well a simulation predicts player choices. This page can
+          record your starting answers and what happened at the first ending. It creates a file on your
+          device. No individual key presses are saved. You can stop and discard it at any time.
+        </p>
+        <form autocomplete="off">
+          <label><input id="paired" type="checkbox" />Use the pairing record from my offline form</label>
+          <div id="pairing" hidden>
+            <label
+              >Paste the private pairing record from the form<textarea
+                spellcheck="false"
+                id="link"
+                rows="4"
+                maxlength="2048"
+              ></textarea>
+            </label>
+            <p>
+              The record links both sources using the same random code. It supplies your starting answers.
+            </p>
+          </div>
+          <div id="fresh">
+            <label
+              >Is this your first time playing this build?<select id="firstVisit" required></select
+            ></label>
+            <label>What would you most like to do today?<select id="profile" required></select></label>
+          </div>
+          <p>
+            Review any file before sharing it privately. Ask the developer how long it will be kept and use
+            the random code to request removal. Small groups may be recognizable.
+          </p>
+          <label
+            ><input id="consent" type="checkbox" required />I agree to record this choice for playtesting
+            and share only the file I choose to send.</label
+          >
+          <button id="startGame" type="submit">Start a playtest</button>
+        </form>
+      </section>
+      <section id="board" hidden>
+        <p id="status" role="status"></p>
+        <div id="frame"></div>
+        <p>Focus the garden and press the arrow keys to move. Press R to reset. Stop when you like.</p>
+        <button type="button" id="end">Finish playing</button>
+        <button type="button" id="discard">Discard and leave</button>
+      </section>
+      <section hidden id="review">
+        <h2>Review your answers</h2>
+        <p>
+          This is all the file will contain. Nothing is submitted automatically. Keep your code if you may
+          want to withdraw your contribution.
+        </p>
+        <pre id="record"></pre>
+        <button type="button" id="save">Download my file</button>
+        <button type="button" id="clear">Clear this page</button>
+      </section>
+      <p role="alert" tabindex="-1" id="error"></p>
+    </main>
+    <script type="module" src="/play.mjs"></script>
+  </body>
+</html>
