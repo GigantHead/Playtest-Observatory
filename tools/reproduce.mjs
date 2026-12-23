@@ -20,6 +20,9 @@ export async function reproduce(v) {
     await second.wait();
     test = second.report();
     if (test.status !== 'complete') throw Error(test.problem || 'Could not complete playback.');
+    // Compare both persisted frames. The live tail can retain JS-only values
+    // such as signed zero that have no distinct representation in a JSON archive.
+    const written = await archivedGame(join(runs, test.manifest.id));
     const summary = {
       source: replay.manifest.id,
       reproduction: test.manifest.id,
@@ -35,7 +38,7 @@ export async function reproduce(v) {
       first: null,
     };
     for (let k = 0; k <= Math.min(test.steps, replay.steps); k++) {
-      const [a, b] = await Promise.all([original.view(k), second.view(k)]);
+      const [a, b] = await Promise.all([original.view(k), written.view(k)]);
       for (let id = 0; id < count; id++) {
         const x = a.frame.lanes[id],
           y = b.frame.lanes[id];
@@ -49,6 +52,7 @@ export async function reproduce(v) {
           'seed',
           'ms',
           'plan',
+          'mind',
           'state',
           'events',
           'terminal',

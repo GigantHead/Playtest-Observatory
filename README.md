@@ -2,7 +2,7 @@
 
 Watch a team of bots play, rewind a failure and compare a design change for the players you want to reach. The local dashboard starts with nine pilots. Each row has a different goal. Each column shares a course and level of control skill.
 
-[Download player cards](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) · [Meet all 24 players](research/personas/README.md) · [Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
+[Run live personas](docs/personas.md) · [Download player cards](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) · [Meet all 24 players](research/personas/README.md) · [Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
 
 ![Nine live flights with a shared timeline, activity log and measurements](docs/media/monitor.png)
 
@@ -12,7 +12,7 @@ Watch a team of bots play, rewind a failure and compare a design change for the 
 
 Kip and Ruckus both jump at a wall. Kip sees a possible shortcut. Ruckus wants to know how high a teapot can fly.
 
-Explore [24 illustrated player cards, community evidence and audience studies](research/personas/README.md). For an offline copy, [download the single-file guide](https://github.com/GigantHead/The-Gauntlet/releases/download/player-cards-v1/The-Gauntlet.html) and open it locally. From a checkout, open [research/personas/index.html](research/personas/index.html) in your browser. The offline companion prepares paired test plans for a game designer. The dashboard cannot import those research assignments. Its pilots, recording formats and simulation rules are unchanged.
+Explore [24 illustrated player cards, community evidence and audience studies](research/personas/README.md). For an offline copy, [download the single-file guide](https://github.com/GigantHead/The-Gauntlet/releases/download/player-cards-v1/The-Gauntlet.html) and open it locally. From a checkout, open [research/personas/index.html](research/personas/index.html) in your browser. The offline companion prepares paired test plans. **Audience → Import** accepts their deck, single-card or custom grid counts. The live runner creates its own seeds, policies and comparison conditions.
 
 This project was previously called Playtest Observatory. Its public home is now [GigantHead/The-Gauntlet](https://github.com/GigantHead/The-Gauntlet). Existing recording formats and local data folders still work. Earlier screenshots and releases show the previous name.
 
@@ -26,7 +26,22 @@ node server.mjs --open
 
 The server prints a loopback address, normally [127.0.0.1:4173](http://127.0.0.1:4173). Press Ctrl+C in the terminal to stop it. Sky Relay, the included flight game, works with no package installation, login, network service or API key. Reduced-motion settings start the monitor paused.
 
-## Six things to try
+## Watch the cards play
+
+Use a local Chrome, Edge or Playwright Chromium browser. Run the following from the project directory.
+
+```sh
+npm ci
+npm run personas
+```
+
+Choose **Arcade regulars** and press **Start live test**. Select a screen to see the player's current goal, changing priorities and decision log in Garden Courier. Open **Results** to run a matched control. **Cohorts** can test larger groups without recording every screen. **Feedback** links voluntary offline responses to a completed test.
+
+[![Live Garden Courier games with goals, measurements and a selected profile](docs/media/personas.png)](docs/personas.md)
+
+The [live persona guide](docs/personas.md) explains how to change the mix, inspect a retry decision and compare the simulation with player feedback. These bots use local rules and online learning from game events. All model parameters are hypotheses. This workflow needs no account, external model or API key.
+
+## Six things to try with Sky Relay
 
 1. **Could that collision have been avoided?** Let the default run reach 20 seconds. Open **Full log**, search for `E1007` and choose **Try alternatives**. Replay the recorded flight and a legal correction side by side. The search reports the latest decision that could still change the outcome within a bounded window.
 2. **Who benefits from a faster game?** In **Compare**, choose the original course and Faster flight. Look at crystals, offers and skill levels. Search for disagreements for a practiced explorer. Send a selected course or an unranked comparison to **Player study**. A volunteer can play both versions with their names hidden. The answers stay local.
@@ -48,7 +63,7 @@ npm ci
 npm run garden
 ```
 
-Select **Start live test**. Check the [integration guide](docs/adapter.md) before connecting your own trusted standalone HTML game. Browser captures, controls and observations can be replayed from disk. The richer simulation experiments, alternative control search and volunteer study currently use Sky Relay. Native executables, arbitrary commercial games, networked games and general-purpose vision control are outside this prototype.
+Select **Start live test**. Check the [integration guide](docs/adapter.md) before connecting your own trusted standalone HTML game. Browser captures, controls and observations can be replayed from disk. Sky Relay has its own flight experiments, alternative control search and volunteer study. The live persona workflow has a separate offline questionnaire. Native executables, arbitrary commercial games, networked games and general-purpose vision control are outside this prototype.
 
 ![Nine independent browser sessions playing Garden Courier](docs/media/garden.png)
 
@@ -76,6 +91,9 @@ npm test
 npm run test:ui
 npm run test:bridge
 npm run test:pairs
+npm run test:live
+npm run test:cards
+npm run test:cards:browser
 npm run replicate
 ```
 

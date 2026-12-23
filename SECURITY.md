@@ -14,7 +14,9 @@ The Gauntlet is a prototype for a single operator on a trusted computer. The ser
 | Material | Default location | How to remove |
 | --- | --- | --- |
 | Sky Relay automated recordings, metadata and reviewer opinions | `~/.playtest-observatory/records` or `--dir` | Remove the recording in History. This also removes its associated opinions. |
-| Voluntary responses | Same root, separate `rating-*.json` files | Use Player study, then **Inspect or erase individual responses**. Check code and time. |
+| Sky Relay voluntary responses | Same root, separate `rating-*.json` files | Use Player study, then **Inspect or erase individual responses**. Check code and time. |
+| Live persona feedback | Memory in one browser tab and files the participant or operator saves | Remove a token, export a replacement collection and retire previous copies. Reload clears the tab. Delete downloads separately. |
+| Population studies | `cohorts` inside the browser session root, or `~/.playtest-observatory/game-runs/cohorts` for the CLI without `--runs` | Stop the study and server before removing a specific UUID folder. Partial group files can remain after interruption. |
 | Browser sessions | `~/.playtest-observatory/game-runs` or `--runs` | With the server stopped, remove only the specific run directories you intend to discard. |
 | CLI runs and replication outputs | `artifacts/` or the specified output root | Manage these separately from dashboard History. |
 | Exported copies | Browser downloads or your selected destination | Remove each separately, including backups and shared copies. |
@@ -30,3 +32,9 @@ Each browser build comparison writes two local recordings. Save enough disk spac
 ## Report a problem
 
 For a security issue use [GitHub private vulnerability reporting](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately) if the repository offers it. Otherwise request a private contact in an issue without disclosing sensitive details. Never attach account secrets or raw player records to a public issue. For ordinary correctness bugs, a seed and minimal example with the included games is preferable.
+
+## Live persona studies
+
+A downloaded questionnaire includes a build hash and study ID. A response adds a random token, answers and permission fields. The token links check-ins and can support withdrawal. Treat any linked responses, filenames, timestamps and small group summaries as sensitive. Arrange consent, access, storage, retention and withdrawal before inviting volunteers. Nothing in the questionnaire uploads a file. Only open trusted, reviewed HTML.
+
+Use a studio folder outside the repository and outside cloud sync for private work. CSV and JSON exports include simulation details and may reveal game content. Closing a browser tab does not stop a live game or a cohort. Stop the run in its own view or close the local server.

@@ -95,6 +95,10 @@ function full(row) {
               'Hold ' + (row.plan.hold.join('+') || '—'),
               'Tap ' + (row.plan.tap.join('+') || '—'),
               row.plan.clicks.length + ' clicks',
+              ...(row.plan.point
+                ? ['Pointer ' + Math.round(row.plan.point.x) + ' / ' + Math.round(row.plan.point.y)]
+                : []),
+              ...(row.plan.button ? ['Button ' + row.plan.button] : []),
               num(row.plan.ms, 2) + ' ms',
             ].join(' · ')
           )

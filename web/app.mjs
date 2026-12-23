@@ -50,6 +50,7 @@ function bar() {
       <span><small>Playtesting</small>The Gauntlet</span></div>
     <nav aria-label="Primary">
     ${nav}
+    ${info.personas ? '<a href="/live.html" class="persona-link">' + icon('pin') + 'Live personas</a>' : ''}
     </nav><div class="actions"><span class="online">${info.provider ? 'Reviewer ready' : 'Local mode'}</span>
       ${ib('help', 'Guide and shortcuts', 'info', 'ghost small')}
       ${app.view === 'external' ? (info.game.paired ? btn('pair-export', 'Export', 'download', 'primary') : btn('game-report', 'Game log', 'log', 'primary')) : btn('design', 'New test', 'plus', 'primary')}</div>`;

@@ -6,6 +6,10 @@ The adapter uses independent browser contexts, normal keyboard and pointer input
 
 **Use only trusted local code.** The game must be a self-contained HTML file. The pilot module runs as ordinary JavaScript in Node with your user permissions. A browser context, offline mode and request filters are useful for repeatability. They do not make untrusted code safe. Do not use production accounts, live service games or confidential test data in an environment you do not control.
 
+## Choose a controller
+
+Use [live personas](personas.md#give-the-agents-a-game) for an adjustable audience, learning within a session, matched adaptive and fixed runs and optional feedback. Use the fixed-lane interface below for hand-authored pilots, including synchronized comparisons of two builds. The two experiments answer different questions.
+
 ## Try the complete example
 
 From the project root, with Node.js and an installed Chrome or Edge browser, run the following. [Playwright browser setup](https://playwright.dev/docs/browsers) describes installing Chromium with `npx playwright install chromium` if needed.
@@ -139,7 +143,9 @@ Run `node server.mjs --game path/to/build.html --pilot path/to/pilots.mjs --open
 | `decide(context)` | Called on each prior observation until terminal. Receives `id`, `profile`, `seed`, per-lane `memory`, `state`, fresh `events`, completed `step` and `elapsed` simulated milliseconds. It may return a promise. |
 | `hold`, `tap` | Keys to keep down and individual key presses. Omitted held keys are released. Supported inputs include arrows, letters, digits, Enter, Space, Escape, Shift, Tab and Backspace. Do not hold and tap the same key. |
 | `clicks` | Array of up to 20 `{x, y, button}` entries, in game pixels from the canvas top left. Default button is left. The driver scales to the actual element. Account for letterboxing inside a canvas yourself. |
-| `ms`, `goal`, `reason` | Override step duration from 1 to 2,000 ms. Supply a short goal and observable rationale. The step order is release, tap, click, press, advance, observe. |
+| `point` | Optional `{x, y}` move in canvas coordinates. Only enable `spec.fixedCanvas` if its on-page rectangle cannot move or resize during play. |
+| `button` | Key in the trusted pilot's `spec.buttons` selector map. The browser clicks that visible button. Only configured keys are accepted. |
+| `ms`, `goal`, `reason` | Override step duration from 1 to 2,000 ms. Supply a short goal and observable rationale. The step order is release, tap, named button, pointer move, canvas clicks, hold, advance, observe. |
 | `measure(context)` | Called at step zero and after inputs. Also receives cumulative event `counts`. Return up to 14 finite numeric `metrics`, `status`, `terminal` and an array of up to ten short `alerts`. Keep measurement independent of private decision memory for replay. |
 
 The step limit is 2,400. Each active round drives all lanes and waits for the slowest. The supplied browser controls depend on an installed browser, a working canvas and responsive hooks. A slow or stalled game can delay other lanes. Use a separate production build and an independent real-time measurement for input lag, frame pacing, CPU and GPU load. The timing percentiles here include input, browser scheduling, screenshots and observation work. They are capture costs.
@@ -155,6 +161,6 @@ node server.mjs --archive artifacts/garden/RUN_ID --open
 node tools/reproduce.mjs --game examples/garden.html --pilot examples/garden.mjs --archive artifacts/garden/RUN_ID --runs artifacts/garden
 ```
 
-The first command only views recorded states and images. The second checks the hashes, launches fresh contexts, feeds the recorded controls instead of calling the original decision function, and compares state, events, control plan, simulated timing, metrics, status and alerts step by step. It saves a separate run and `reproduction.json` with counts and the first difference. A mismatch returns a nonzero status. Terminal holds are excluded. This does not compare pixels, audio, physical feel or wall-clock timings. An archive without the original files is viewable but cannot be re-executed.
+The first command only views recorded states and images. The second checks the hashes, launches fresh contexts, feeds the recorded controls instead of calling the original decision function, and compares persisted state, events, control plan, simulated timing, metrics, status, alerts, event totals and any persona state step by step. For a persona run this also requires a matching learning-model hash. Reproduction reuses actions and recomputes signals. It does not ask the policy to choose the actions again. It saves a separate run and `reproduction.json` with counts and the first difference. A mismatch returns a nonzero status. Terminal holds are excluded. This does not compare pixels, audio, physical feel or wall-clock timings. An archive without the original files is viewable but cannot be re-executed.
 
 The [end-to-end test](../tests/bridge.mjs) exercises all nine sessions, pause, step, results, the recording browser, input reproduction, build mismatch and a malformed frame. In the seed-1 example the nine pilots finished by step 50 and the cold reproduction matched all 351 active observations, excluding 108 held frames.

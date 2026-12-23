@@ -9,6 +9,7 @@ import { spawn } from 'node:child_process';
 import { askProvider, publicProvider, setupProvider } from './lib/providers.mjs';
 import { Library } from './lib/library.mjs';
 import { packet } from './web/engine/review.mjs';
+import { cards, cardAsset } from './lib/live-cards.mjs';
 
 const root = fileURLToPath(new URL('./web/', import.meta.url));
 const types = {
@@ -16,6 +17,8 @@ const types = {
   '.css': 'text/css',
   '.mjs': 'text/javascript',
   '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
 };
 const local = '127.0.0.1';
 const limit = 24 * 1024 * 1024;
@@ -37,9 +40,17 @@ export async function serve({
   dir = join(homedir(), '.playtest-observatory', 'records'),
   provider = null,
   bridge = null,
+  demo = false,
   transport,
 } = {}) {
   const library = await new Library(dir).init();
+  if (demo && !bridge) {
+    const resolveExample = (name) => fileURLToPath(new URL('./examples/' + name, import.meta.url));
+    bridge = await (
+      await import('./lib/bridge.mjs')
+    ).openGame({ game: resolveExample('garden.html'), pilot: resolveExample('garden-personas.mjs') });
+  }
+  const live = () => (bridge?.info().personas && !bridge.info().paired ? bridge.info() : null);
   const token = randomUUID();
   let origin,
     busy = false;
@@ -69,10 +80,30 @@ export async function serve({
       const path = new URL(req.url, origin).pathname;
       if (req.method === 'GET') {
         if (path === '/api/info')
-          return json({ token, provider: publicProvider(provider), game: bridge?.info() ?? null });
+          return json({
+            token,
+            provider: publicProvider(provider),
+            game: demo ? null : (bridge?.info() ?? null),
+            personas: live(),
+            cohorts: !!bridge?.cohorts,
+          });
+        if (path === '/api/cards') return json(cards);
+        if (bridge?.cohorts && path === '/api/cohorts') {
+          const q = new URL(req.url, origin).searchParams;
+          if (q.has('id')) return json(await bridge.cohorts.read(q.get('id')));
+          if (q.has('list')) return json(await bridge.cohorts.list());
+          return json(bridge.cohorts.view());
+        }
+        const asset = cardAsset(path);
+        if (asset) {
+          res.setHeader('Cache-Control', 'private, max-age=3600');
+          return send(200, types[extname(path)], await readFile(asset));
+        }
         if (['/api/play', '/api/rating', '/api/review'].includes(path))
           return json(await library.list(path.slice(5)));
         if (path.startsWith('/api/play/')) return json(await library.get(path.slice(10)));
+        if (bridge?.cohorts && path === '/api/live/status')
+          return json({ phase: bridge.report().status, processing: bridge.cohorts.active() });
         if (bridge?.recordings && path === '/api/live/history') return json(await bridge.recordings());
         if (bridge?.trace && path === '/api/live/trace') {
           const lane = new URL(req.url, origin).searchParams.get('lane');
@@ -84,6 +115,21 @@ export async function serve({
           if (q.has('recording') && !bridge.recording) return fail(404, 'Unavailable recording.');
           const source = q.has('recording') ? await bridge.recording(q.get('recording')) : bridge;
           if (path === '/api/live/report') return json(source.report());
+          if (q.has('follow')) {
+            const snap = { ...(await source.view()), processing: !!bridge.cohorts?.active() };
+            if (!snap.manifest?.personas) return json(snap);
+            const start = snap.manifest.id === q.get('run') ? Number(q.get('follow')) + 1 : 0;
+            if (!Number.isSafeInteger(start) || start < 0 || start > 2401)
+              throw Error('Invalid trace offset.');
+            const report = source.report();
+            if (report.manifest.id !== snap.manifest.id)
+              throw Error('This run changed. Refresh the timeline.');
+            return json({
+              ...snap,
+              frame: start > snap.latest ? undefined : snap.frame,
+              delta: report.history.slice(start, snap.latest + 1),
+            });
+          }
           const index = q.has('at') ? Number(q.get('at')) : null;
           if (source.comparison)
             return json(await source.comparison(index, Number(q.get('lane') ?? 0), q.get('wall') === '1'));
@@ -95,7 +141,7 @@ export async function serve({
           }
           return json(await source.view(index));
         }
-        const file = path === '/' ? 'index.html' : path.slice(1);
+        const file = path === '/' ? (live() && !demo ? 'live.html' : 'index.html') : path.slice(1);
         if (!/^(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.(?:html|css|mjs|svg)$/.test(file))
           return fail(404, 'File unavailable.');
         return send(200, types[extname(file)], await readFile(join(root, file)));
@@ -110,6 +156,7 @@ export async function serve({
         await library.remove(body.kind, body.file);
         return json({ removed: true });
       }
+      if (bridge?.cohorts && path === '/api/cohorts') return json(await bridge.cohorts.control(body));
       if (bridge && path === '/api/live') return json(await bridge.control(body));
       if (path === '/api/ask') {
         if (!provider) return fail(403, 'Provider disabled at launch.');
@@ -130,7 +177,7 @@ export async function serve({
       if (e.code === 'ENOENT') return fail(404, 'No such local item.');
       if (e.code === 'ENOSPC') return fail(507, 'Local storage is full. Export the run instead.');
       const safe =
-        /^(Expected |Invalid |Missing |Provider |Review |Choose |This |Use |Incomplete |Statement |Request )/.test(
+        /^(Expected |Invalid |Missing |Finish the cohort |Provider |Review |Choose |This |Use |Incomplete |Statement |Request )/.test(
           e.message
         );
       return fail(400, safe ? e.message.slice(0, 160) : 'Could not process this request.');
@@ -208,7 +255,7 @@ async function main() {
       : v.archive
         ? await (await import('./lib/bridge.mjs')).archivedGame(v.archive)
         : null;
-  const options = { provider, bridge, dir: v.dir ? resolve(v.dir) : undefined, port };
+  const options = { provider, bridge, demo: !bridge, dir: v.dir ? resolve(v.dir) : undefined, port };
   let app;
   try {
     app = await serve(options);

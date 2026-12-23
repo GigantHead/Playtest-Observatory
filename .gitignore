@@ -32,3 +32,6 @@ The-Gauntlet.html
 gauntlet-print/
 gauntlet-*.json
 gauntlet-*.csv
+gauntlet-check-in-*.html
+cohorts/
+recordings/
