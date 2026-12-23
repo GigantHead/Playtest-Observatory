@@ -327,3 +327,62 @@ test('browser drafts exclusively contain the approved numeric excerpt and fixed 
     assert.throws(() => browserPacket(report, { ...opts, ...patch }));
   }
 });
+
+test('an explicit report link serves only the public live entry document', async (t) => {
+  const app = await open(t);
+  const { request } = await import('node:http');
+  const nav = (path, over = {}, method = 'GET') =>
+    new Promise((resolve, reject) => {
+      const req = request(
+        app.origin + path,
+        {
+          method,
+          headers: {
+            'sec-fetch-user': '?1',
+            'sec-fetch-mode': 'navigate',
+            'sec-fetch-dest': 'document',
+            'sec-fetch-site': 'cross-site',
+            ...over,
+          },
+        },
+        (res) => {
+          let body = '';
+          res.setEncoding('utf8');
+          res.on('data', (s) => (body += s));
+          res.once('end', () => resolve({ status: res.statusCode, body, headers: res.headers }));
+        }
+      );
+      req.once('error', reject);
+      req.end();
+    });
+  try {
+    const ok = await nav('/live.html?view=mixer');
+    assert.equal(ok.status, 200);
+    assert.equal(ok.body, await readFile(new URL('../web/live.html', import.meta.url), 'utf8'));
+    assert.equal(ok.headers['cross-origin-opener-policy'], 'same-origin');
+    assert(!ok.body.includes(app.info.token));
+    for (const path of [
+      '/api/live',
+      '/api/live?recording=test',
+      '/api/info',
+      '/api/cohorts?players',
+      '/live/main.mjs',
+      '/index.html',
+      '/live.html/../api/info',
+    ])
+      assert.equal((await nav(path)).status, 403);
+    for (const over of [
+      { 'sec-fetch-mode': 'cors' },
+      { 'sec-fetch-dest': 'iframe' },
+      { 'sec-fetch-user': '?0' },
+      { origin: 'null' },
+      { origin: 'https://example.org' },
+      { host: 'example.org' },
+    ])
+      assert.equal((await nav('/live.html', over)).status, 403);
+    assert.equal((await nav('/live.html', {}, 'POST')).status, 403);
+    assert.equal((await nav('/api/live', {}, 'POST')).status, 403);
+  } finally {
+    await app.close();
+  }
+});

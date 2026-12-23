@@ -1,6 +1,6 @@
 {
   "name": "the-gauntlet",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Watch playtesting agents, replay inputs and compare game changes for declared audiences.",
   "private": true,
   "type": "module",

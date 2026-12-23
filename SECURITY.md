@@ -2,6 +2,8 @@
 
 The Gauntlet is a prototype for a single operator on a trusted computer. The server binds to IPv4 loopback, checks the Host and Origin, and requires a per-process request token for writes. It does not authenticate individual users or encrypt stored files. Other local users, programs, extensions or tabs with access to the service or files may see records or cause a configured review request. Do not expose it through a public tunnel, reverse proxy, shared host or untrusted network. Shut it down with Ctrl+C when finished.
 
+A user-initiated top-level browser link can open the static `/live.html` entry page from an offline report. Links can select a view, recording, study or player for inspection. They never start a test or submit answers. Cross-site requests cannot use this entry point to fetch data or send controls. Keep links private because they can include study and recording identifiers.
+
 ## Know what runs
 
 - Sky Relay uses the local browser and Node server. The dashboard loads no third-party scripts or analytics. Provider review is off by default. The external app handoff only runs if you open a draft. **Reading a review, starting a simulation and saving a game do not trigger a provider request.**

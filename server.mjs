@@ -70,13 +70,28 @@ export async function serve({
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
     res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
-    if (
-      'http://' + req.headers.host !== origin ||
-      (req.headers.origin && req.headers.origin !== origin) ||
-      (req.headers['sec-fetch-site'] && !['same-origin', 'none'].includes(req.headers['sec-fetch-site']))
-    )
+    if ('http://' + req.headers.host !== origin || (req.headers.origin && req.headers.origin !== origin))
       return fail(403, 'Local requests only.');
     try {
+      const site = req.headers['sec-fetch-site'];
+      if (site && !['same-origin', 'none'].includes(site)) {
+        // An explicit link in a file:// report is a cross-site navigation.
+        // Serve only the fixed, public HTML entry point. Never dispatch a
+        // cross-site request through the data, asset or control routes.
+        if (
+          req.method === 'GET' &&
+          !req.headers.origin &&
+          req.url.split('?')[0] === '/live.html' &&
+          ['same-site', 'cross-site'].includes(site) &&
+          req.headers['sec-fetch-mode'] === 'navigate' &&
+          req.headers['sec-fetch-dest'] === 'document' &&
+          req.headers['sec-fetch-user'] === '?1'
+        ) {
+          res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+          return send(200, types['.html'], await readFile(join(root, 'live.html')));
+        }
+        return fail(403, 'Local requests only.');
+      }
       const path = new URL(req.url, origin).pathname;
       if (req.method === 'GET') {
         if (path === '/api/info')

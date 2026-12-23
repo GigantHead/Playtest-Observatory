@@ -248,6 +248,24 @@ await sandbox(async (folder, b) => {
     await go('latest');
     await go('home');
     await ready('Complete');
+    const offline = await b.newPage();
+    try {
+      await writeFile(
+        output('report.html'),
+        '<a rel="noreferrer" href="' +
+          server.origin +
+          '/live.html?recording=' +
+          id +
+          '&amp;step=23&amp;screen=3">Replay</a>'
+      );
+      await offline.goto(pathToFileURL(output('report.html')).href);
+      await offline.click('a');
+      await offline.waitForFunction(() => document.querySelector('#scrub')?.value === '23');
+      assert.equal(await offline.locator('.screen.selected').getAttribute('data-slot'), '2');
+      assert.equal((await get('live/status')).phase, 'complete');
+    } finally {
+      await offline.close();
+    }
     await p.goto(server.origin + '/live.html?recording=' + id + '&step=23&screen=3');
     await ready('Review');
     assert.equal(await p.locator('#scrub').inputValue(), '23');
