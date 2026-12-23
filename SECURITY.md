@@ -1,6 +1,6 @@
 # Local operation and data handling
 
-Playtest Observatory is a prototype for a single operator on a trusted computer. The server binds to IPv4 loopback, checks the Host and Origin, and requires a per-process request token for writes. It does not authenticate individual users or encrypt stored files. Other local users, programs, extensions or tabs with access to the service or files may see records or cause a configured review request. Do not expose it through a public tunnel, reverse proxy, shared host or untrusted network. Shut it down with Ctrl+C when finished.
+The Gauntlet is a prototype for a single operator on a trusted computer. The server binds to IPv4 loopback, checks the Host and Origin, and requires a per-process request token for writes. It does not authenticate individual users or encrypt stored files. Other local users, programs, extensions or tabs with access to the service or files may see records or cause a configured review request. Do not expose it through a public tunnel, reverse proxy, shared host or untrusted network. Shut it down with Ctrl+C when finished.
 
 ## Know what runs
 

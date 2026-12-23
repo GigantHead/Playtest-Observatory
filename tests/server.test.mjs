@@ -59,7 +59,7 @@ test('server defaults to loopback without a provider and requires a current same
     assert.equal(app.info.game, null);
     const page = await fetch(app.origin);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /Playtest Observatory/);
+    assert.match(await page.text(), /The Gauntlet/);
     assert.match(page.headers.get('content-security-policy'), /connect-src 'self'/);
     assert.equal((await fetch(app.origin + '/server.mjs')).status, 404);
     assert.equal(

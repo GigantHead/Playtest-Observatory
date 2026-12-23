@@ -26,3 +26,9 @@ test-results/
 playwright-report/
 .DS_Store
 Thumbs.db
+
+# Offline card builds and private local response exports
+The-Gauntlet.html
+gauntlet-print/
+gauntlet-*.json
+gauntlet-*.csv

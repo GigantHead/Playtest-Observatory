@@ -203,7 +203,7 @@ export function readPlan(text) {
   } catch {
     throw Error('Cannot read that audience plan.');
   }
-  if (obj?.schema !== PLAN_SCHEMA) throw Error('Choose an Observatory audience plan.');
+  if (obj?.schema !== PLAN_SCHEMA) throw Error('Choose an audience plan saved by the live dashboard.');
   return studyPlan(obj);
 }
 

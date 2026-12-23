@@ -1,6 +1,8 @@
 # Can a bot tell which game your players will prefer?
 
-**Playtest Observatory · Research brief · 21 December 2026**
+**The Gauntlet · Research brief · 21 December 2026**
+
+[New field guide · 23 December](personas/README.md) — meet 24 fictional players, inspect the community evidence and see how well game logs predict player reports.
 
 Start a playtest with a decision. *For people who actively practice precise movement, does a shorter restart make a demanding encounter more rewarding without making the encounter easier?* That question specifies an audience, a change and a reason for testing. “Is this game fun?” leaves all three open.
 

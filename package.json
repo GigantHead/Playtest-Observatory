@@ -22,7 +22,12 @@
     "format:check": "prettier --check server.mjs web lib tools tests examples",
     "test:ui": "node tests/ui.mjs",
     "test:bridge": "node tests/bridge.mjs",
-    "test:pairs": "node tests/pairs.mjs"
+    "test:pairs": "node tests/pairs.mjs",
+    "test:cards": "node --test research/personas/test.mjs && node research/personas/notes.mjs --check",
+    "test:cards:browser": "node research/personas/check_deck.mjs",
+    "cards:examples": "node research/personas/examples.mjs",
+    "cards:bundle": "node research/personas/bundle.mjs",
+    "cards:print": "node research/personas/render.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1",

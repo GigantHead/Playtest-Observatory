@@ -1,6 +1,11 @@
 # Provenance
 
 Copyright 2026 Playtest Observatory contributors.
+Copyright 2026 The Gauntlet contributors.
+
+## Player cards
+
+The [companion guide](research/personas/README.md) contains original writing, tests, generated illustrations and derived aggregate tables. [Art notes](research/personas/ART.md) record the generation prompts, scope and licenses. The guide bundles Inter and Space Grotesk under their respective SIL Open Font Licenses. The project license does not grant rights to third-party games, questionnaires, posts or studio marks. See the linked studies for attribution. No individual survey records are included.
 
 The [Apache License 2.0](LICENSE) covers the project's original code and writing. The license file is the [Apache Software Foundation's standard text](https://www.apache.org/licenses/LICENSE-2.0.txt). This project is independently developed. Provider and game names identify the products discussed. No provider endorsement is implied.
 
@@ -14,7 +19,7 @@ A user's games, profiles, recordings, chat history, access tokens, trained model
 
 ## Runtime and demonstrations
 
-The application, Sky Relay, Garden Courier, pixel landscapes, icons, local control policies and screenshots of these included games were created for this project with AI assistance. The source uses Canvas drawing, SVG and system fonts. No third-party game artwork, font files or branded character assets are bundled. The four included parameter modules are original outputs of the [synthetic training recipe](research/prototype.md). They are distributed under the project license. No external language-model weights, credentials, user recordings or personal bot instructions are included.
+The application, Sky Relay, Garden Courier, pixel landscapes, icons, local control policies and screenshots of these included games were created for this project with AI assistance. The source uses Canvas drawing, SVG and system fonts. The live application and game examples do not bundle third-party game artwork, font files or branded character assets. The four included parameter modules are original outputs of the [synthetic training recipe](research/prototype.md). They are distributed under the project license. No external language-model weights, credentials, user recordings or personal bot instructions are included.
 
 The dashboard and simulation use the host's Node.js runtime and a browser. The optional development environment uses [Playwright](https://github.com/microsoft/playwright/blob/main/LICENSE) under Apache 2.0 and [Prettier](https://github.com/prettier/prettier/blob/main/LICENSE) under MIT, with exact package versions and integrity fields in the lockfile. They are installed separately. Browsers, Node.js, provider accounts and their respective terms remain separate from this project.
 

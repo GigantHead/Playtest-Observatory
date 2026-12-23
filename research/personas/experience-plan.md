@@ -1,0 +1,20 @@
+# Is challenge fit enough to recognize a good session?
+
+Gigant Head · The Gauntlet · 23 December 2026
+
+An exploratory reanalysis for designing player cards. Before these comparisons we checked the [original study](https://doi.org/10.1145/3613904.3642270), public data descriptions, [scale meanings](https://playerexperienceinventory.org/instrument), item names, completeness and the pooled frequency of response values. Table 2 already tells us that enjoyment scores skew high. This plan is not a registration.
+
+## Why two sample sizes matter
+
+The [Perrig et al. 2024 project](https://osf.io/8xuhr/) reports a screened UK sample of 1,518 recollections of a recent or well-remembered game. The [Item Response Warehouse table](https://itemresponsewarehouse.org/tables/fivpei_perrig_2023_pxi/) contains 1,551 complete sets of the 33 inventory and companion enjoyment questions. The warehouse transformation selects the item responses and a row key from the original spreadsheet. It does not encode the study exclusions. The paper identifies 33 removals for seriousness, completion, residency and description quality. Some require information absent from this table.
+
+Analyze the warehouse table as a separate, unscreened source. Do not infer identities or guess who to exclude. Report the maximum effect of any 33 deletions on each descriptive share below, conditional on this being the parent sample and the answer coding matching. This is a sensitivity exercise. If a verified cleaned sample is available, also report that result separately. Compare the feasibility of the authors’ rounded means to the full range of possible remaining means after dropping 33 records. The check cannot prove that the samples are nested.
+
+## Outcomes and comparisons
+
+Each response in the warehouse is coded 1–7. Subtract four to match the article’s −3 to +3 metric. Average the three items per scale. Require all 33 responses in range, unique per record and question. Keep only aggregate statistics on disk. The authors’ PXI challenge dimension captures *fit* between demand and player, not objective difficulty. Mastery captures perceived capability. Autonomy captures freedom to act. Curiosity captures interest in what comes next. The three companion enjoyment items form the outcome. No behavior log or persona membership is present.
+
+1. Show the 19 possible enjoyment sums and the 11 scale means. Flag concentration at the maximum. For each of the ten non-outcome dimensions, show the joint distribution with companion enjoyment using three bands, below +1, +1 to below +2 and +2 or more. These cutoffs are descriptive choices. A lower band does not establish dislike.
+2. Cross challenge fit with mastery at +2. For each of the four groups, count people with mean enjoyment at least +2. Report again at +1 and at the maximum. Retain mismatches and show what the full sample distribution can conceal. Repeat with autonomy and curiosity as a second pair. Do not infer that changing these experiences would cause enjoyment.
+3. For every subgroup, the lowest remaining rate removes successes first, with unused removals outside the group, followed by failures only when necessary. Reverse the order for the highest remaining rate. Verify against exhaustive allocations of removals between successes, failures and other rows. A subgroup small enough to disappear is flagged. These are worst-case deletion ranges, not confidence intervals.
+4. To test whether an additional dimension helps, hide each answer row once. Predict the binary outcome (enjoyment ≥ +2) by its remaining overall rate, by challenge fit alone and by the pair of challenge fit with mastery. Use the three bands from step 1. Smooth each group with the weight of 20 observations from its parent forecast. Exclude the hidden row from every count. Use mean squared probability error (binary Brier score). Repeat with autonomy and curiosity. Show smoothing 5 and 80 as checks. This is a contemporaneous association within the unscreened survey. No generalization to a particular game, prediction from gameplay, or causal claim follows. The deletion bounds in step 3 refer to rates only.

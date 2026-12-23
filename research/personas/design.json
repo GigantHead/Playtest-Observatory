@@ -1,0 +1,225 @@
+{
+  "dims": {
+    "strategy": [
+      "Strategic management",
+      "Score_SRM",
+      1
+    ],
+    "puzzle": [
+      "Puzzles",
+      "Score_Puzzle",
+      2
+    ],
+    "arts": [
+      "Artistic movement",
+      "Score_Arts",
+      3
+    ],
+    "role": [
+      "RPG elements",
+      "Score_RP",
+      5
+    ],
+    "goods": [
+      "Virtual goods",
+      "Score_Goods",
+      6
+    ],
+    "sim": [
+      "Simulation",
+      "Score_Sim",
+      7
+    ],
+    "action": [
+      "Action elements",
+      "Score_AG",
+      8
+    ],
+    "growth": [
+      "Progression",
+      null,
+      9
+    ],
+    "challenge": [
+      "Challenge",
+      "Score_Action"
+    ],
+    "goals": [
+      "Goal pursuit",
+      "Score_Goal"
+    ],
+    "narrative": [
+      "Narrative",
+      "Score_Immersion"
+    ],
+    "social": [
+      "Social play",
+      "Score_Social"
+    ],
+    "aesthetics": [
+      "Aesthetics",
+      "Score_Aesthetic"
+    ],
+    "multi": [
+      "Multiplayer",
+      "Styles_Multiplayer"
+    ],
+    "abstract": [
+      "Abstract controls",
+      "Styles_Abstract"
+    ],
+    "solo": [
+      "Solo play",
+      "Styles_Solo"
+    ],
+    "community": [
+      "Competitive community",
+      "Styles_Community"
+    ],
+    "casual": [
+      "Casual sessions",
+      "Styles_Casual"
+    ],
+    "sports": [
+      "Sports and cards",
+      "Score_Sports",
+      4
+    ]
+  },
+  "axes": [
+    [
+      "challenge",
+      "goals",
+      "puzzle"
+    ],
+    [
+      "challenge",
+      "action",
+      "narrative"
+    ],
+    [
+      "goods",
+      "strategy",
+      "action"
+    ],
+    [
+      "role",
+      "growth",
+      "goods"
+    ],
+    [
+      "strategy",
+      "abstract",
+      "action"
+    ],
+    [
+      "action",
+      "challenge",
+      "strategy"
+    ],
+    [
+      "aesthetics",
+      "goals",
+      "puzzle"
+    ],
+    [
+      "narrative",
+      "aesthetics",
+      "goals"
+    ],
+    [
+      "role",
+      "narrative",
+      "social"
+    ],
+    [
+      "goals",
+      "goods",
+      "challenge"
+    ],
+    [
+      "sim",
+      "aesthetics",
+      "strategy"
+    ],
+    [
+      "strategy",
+      "puzzle",
+      "goods"
+    ],
+    [
+      "multi",
+      "challenge",
+      "community"
+    ],
+    [
+      "social",
+      "multi",
+      "strategy"
+    ],
+    [
+      "social",
+      "casual",
+      "community"
+    ],
+    [
+      "casual",
+      "sim",
+      "goals"
+    ],
+    [
+      "puzzle",
+      "goals",
+      "challenge"
+    ],
+    [
+      "aesthetics",
+      "narrative",
+      "challenge"
+    ],
+    [
+      "arts",
+      "challenge",
+      "goals"
+    ],
+    [
+      "action",
+      "puzzle",
+      "sim"
+    ],
+    [
+      "challenge",
+      "puzzle",
+      "action"
+    ],
+    [
+      "sim",
+      "goods",
+      "challenge"
+    ],
+    [
+      "action",
+      "sports",
+      "challenge"
+    ],
+    [
+      "sports",
+      "strategy",
+      "role"
+    ]
+  ],
+  "repeats": [
+    [
+      3,
+      2017
+    ],
+    [
+      12,
+      2017
+    ],
+    [
+      20,
+      2017
+    ]
+  ]
+}

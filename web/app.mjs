@@ -47,7 +47,7 @@ function bar() {
           )
           .join('');
   $('#bar').innerHTML = `<div class="brand"><img src="/favicon.svg" width="36" height="36" alt="">
-      <span><small>Playtest</small>Observatory</span></div>
+      <span><small>Playtesting</small>The Gauntlet</span></div>
     <nav aria-label="Primary">
     ${nav}
     </nav><div class="actions"><span class="online">${info.provider ? 'Reviewer ready' : 'Local mode'}</span>
@@ -220,7 +220,7 @@ function showHelp() {
       btn('cancel', 'Got it', 'check', 'primary')
     );
   dialog(
-    'Using the Observatory',
+    'Using The Gauntlet',
     `<div class="stack">
     <p><b>Start with a question.</b> The initial example runs three audiences on a local arcade game. Each row shares a play preference. Each column shares a skill level and course. Use New test to change these settings or to import individual roles.</p>
     <div class="block stack"><h3>${icon('gate')} Sky Relay</h3>

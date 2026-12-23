@@ -216,7 +216,7 @@ async function main() {
     if (e.code !== 'EADDRINUSE' || v.port) throw e;
     app = await serve({ ...options, port: 0 });
   }
-  console.log('Playtest Observatory  ' + app.origin);
+  console.log('The Gauntlet  ' + app.origin);
   console.log(
     provider
       ? 'Optional ' + provider.provider + ' reviews enabled.'
