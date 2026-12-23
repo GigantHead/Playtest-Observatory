@@ -1,6 +1,6 @@
 # Contributing
 
-A useful contribution answers a game-design question with evidence someone else can reproduce. A failed hypothesis, new game adapter or better control condition is welcome. Existing discussions and issues belong in the [project repository](https://github.com/GigantHead/Playtest-Observatory).
+A useful contribution answers a game-design question with evidence someone else can reproduce. A failed hypothesis, new game adapter or better control condition is welcome. Existing discussions and issues belong in the [project repository](https://github.com/GigantHead/The-Gauntlet).
 
 ## Local checks
 

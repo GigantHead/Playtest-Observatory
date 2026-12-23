@@ -2,7 +2,7 @@
 
 **Gigant Head** · First edition · December 2026
 
-[Get the offline guide and print pack](https://github.com/GigantHead/Playtest-Observatory/releases/tag/player-cards-v1) · [Read the six starting cases](six.md) · [See the studies](results.md) · [Plan a sample](sampling.md) · [Rebuild the edition](reproduce.md)
+[Get the offline guide and print pack](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) · [Read the six starting cases](six.md) · [See the studies](results.md) · [Plan a sample](sampling.md) · [Rebuild the edition](reproduce.md)
 
 Kip jumps at a wall to save a second. Ruckus jumps at the same wall to see how high a teapot can fly. Removing a loose brick might cost a runner a shortcut and another player their favorite joke. The inputs alone cannot tell us which one we lost.
 
@@ -45,7 +45,7 @@ The files in this folder form a separate research companion to [the live playtes
 
 ## Print, adapt and contribute
 
-The [release](https://github.com/GigantHead/Playtest-Observatory/releases/tag/player-cards-v1) includes a linked 40-page field guide, individual card faces, four-up Letter and A4 duplex sheets, and sample plans. Print a single test sheet at actual size, portrait, long-edge flip. The reverse positions are already mirrored. The browser can also print a selected card.
+The [release](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) includes a linked 40-page field guide, individual card faces, four-up Letter and A4 duplex sheets, and sample plans. Print a single test sheet at actual size, portrait, long-edge flip. The reverse positions are already mirrored. The browser can also print a selected card.
 
 For revisions, edit [character material](cards.js), [questions](questions.js) or [poll annotations](polls.js). [Regenerate the profiles and run the checks](reproduce.md). A useful contribution includes a concrete alternative, a traceable source, a failure case and a way to tell the explanations apart in a game. Avoid posting names, raw study records, private game footage or game assets.
 

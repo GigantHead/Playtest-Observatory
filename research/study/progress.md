@@ -1,12 +1,12 @@
 # A consistent pattern can disappear on the next job
 
-[Research brief](../README.md) · [Study index](README.md) · [Published plan](https://github.com/GigantHead/Playtest-Observatory/blob/aa5680b9b09e54f09d5870924fd80eb8d7ae61ab/research/study/progress-plan.md) · [Analysis](progress.py) · [Verification](verify_progress.py) · [Full results](progress_results.json)
+[Research brief](../README.md) · [Study index](README.md) · [Published plan](https://github.com/GigantHead/The-Gauntlet/blob/aa5680b9b09e54f09d5870924fd80eb8d7ae61ab/research/study/progress-plan.md) · [Analysis](progress.py) · [Verification](verify_progress.py) · [Full results](progress_results.json)
 
 **Study G · Human reports during real play.** A team has two earlier experiences per player. In both, some people reported more enjoyment early in the job and others reported more enjoyment late in the job. Does that distinguish their experience on a third, different job?
 
 **Answer in this sample.** The share giving the later moment a higher rating on the third job was **48.7%** in the earlier group and **48.9%** in the later group. The estimated gap was 0.17 percentage points, with a participant bootstrap range of −11.3 to +11.9. The result leaves room for meaningful effects. The proposed grouping did not meet the test for predictive use.
 
-This is our secondary analysis of [Vuorre et al.’s PowerWash Simulator research edition](https://pmc.ncbi.nlm.nih.gov/articles/PMC10499864/). The [original data](https://doi.org/10.17605/OSF.IO/WPEH6) include in-game reports of momentary enjoyment. No human played an Observatory demo for this study. The results concern the relationship between earlier and later ratings. They cannot say how someone would react to a proposed design change.
+This is our secondary analysis of [Vuorre et al.’s PowerWash Simulator research edition](https://pmc.ncbi.nlm.nih.gov/articles/PMC10499864/). The [original data](https://doi.org/10.17605/OSF.IO/WPEH6) include in-game reports of momentary enjoyment. The study used no sessions from this project. The results concern the relationship between earlier and later ratings. They cannot say how someone would react to a proposed design change.
 
 ## Where the data went
 

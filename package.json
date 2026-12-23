@@ -1,11 +1,11 @@
 {
-  "name": "playtest-observatory",
+  "name": "the-gauntlet",
   "version": "0.3.0",
   "description": "Watch playtesting agents, replay inputs and compare game changes for declared audiences.",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
-  "repository": "github:GigantHead/Playtest-Observatory",
+  "repository": "github:GigantHead/The-Gauntlet",
   "engines": {
     "node": ">=20"
   },

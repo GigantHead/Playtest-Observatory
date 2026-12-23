@@ -29,7 +29,7 @@ For example, look at discovery and retry together. Each group has one member at 
 
 ## What we tested
 
-The [prospective plan](https://github.com/GigantHead/Playtest-Observatory/blob/820d95a1eea1fed3bd0deedb5026a49a2949b75d/research/study/joint-plan.md) specifies the course schedule, outcomes, ordering and success condition. We had already seen the demo seed 127. We excluded it from this experiment.
+The [prospective plan](https://github.com/GigantHead/The-Gauntlet/blob/820d95a1eea1fed3bd0deedb5026a49a2949b75d/research/study/joint-plan.md) specifies the course schedule, outcomes, ordering and success condition. We had already seen the demo seed 127. We excluded it from this experiment.
 
 The 128 study seeds crossed two versions, three simulated control skills, two high-precision groups and 100 interest combinations per group. This gives **153,600 scored flights**. The high-planning group uses planning scores 75 and 100. Low planning uses 0 and 25. Both use precision 75 and 100, with the full five-point scale for discovery and retry. Every control decision uses the original trajectory search pilot. Progress, skill and exposure differ between variants. A fixed clock can give faster pilots more opportunities. See the [stopping rule analysis](prototype.md).
 

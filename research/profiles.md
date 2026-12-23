@@ -20,7 +20,7 @@ On development seed 127, the planner changes its intended command on 395 of 1,88
 
 ## Experiment 1 · Measure the differences a pilot invents or misses
 
-[Plan published before evaluation](https://github.com/GigantHead/Playtest-Observatory/blob/044d6c03cb2876fc6fc30727be1475440853ee09/research/study/profile-plan.md) · [Implementation](../tools/check-profiles.mjs) · [All counts by skill and condition](study/profiles.json)
+[Plan published before evaluation](https://github.com/GigantHead/The-Gauntlet/blob/044d6c03cb2876fc6fc30727be1475440853ee09/research/study/profile-plan.md) · [Implementation](../tools/check-profiles.mjs) · [All counts by skill and condition](study/profiles.json)
 
 We used 64 new blocks with three courses per block on the original speed. Search drove both profiles at each skill and supplied intended commands before simulated slips. For a pair like **climb, coast**, only that order earns a match. Coast, climb counts toward the reversed-order check. Climb, dive detects a difference but predicts one command incorrectly. A third check counts spurious differences when both reference commands are identical. Each pilot sees the same observations as the others. Scoring aggregates positions, so long paths and shorter decision intervals contribute more. All uncertainty ranges here use the same 2,000 resampled blocks for both models.
 

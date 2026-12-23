@@ -26,7 +26,7 @@ FEATURES = ("local", "random", "expert")
 
 
 def read(url, start=None, stop=None, max_bytes=8_000_000):
-    headers = {"User-Agent": "Playtest-Observatory-Research/1.0 (public dataset reader)"}
+    headers = {"User-Agent": "The-Gauntlet-Research/1.0 (public dataset reader)"}
     if start is not None:
         headers["Range"] = f"bytes={start}-{stop-1}"
     for attempt in range(4):

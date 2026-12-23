@@ -1,6 +1,6 @@
 # Would the same person enjoy another job of this kind?
 
-[Research brief](../README.md) · [Study index](README.md) · [Plan before estimates](https://github.com/GigantHead/Playtest-Observatory/blob/dc0d4066549d1e099ac4fafbf3fd2fca731f3e5d/research/study/content-plan.md) · [Code](content.py) · [Second calculation](verify_content.py) · [Full results](content_results.json)
+[Research brief](../README.md) · [Study index](README.md) · [Plan before estimates](https://github.com/GigantHead/The-Gauntlet/blob/dc0d4066549d1e099ac4fafbf3fd2fca731f3e5d/research/study/content-plan.md) · [Code](content.py) · [Second calculation](verify_content.py) · [Full results](content_results.json)
 
 **Study H · Does content help?** Someone enjoyed cleaning two vehicles more, on average, than cleaning two locations in the same game. Will a different vehicle receive a higher enjoyment rating than a different location? We tested the same question for people who had rated locations more highly.
 

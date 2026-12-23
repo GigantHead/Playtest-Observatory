@@ -2,7 +2,7 @@
 
 Watch a team of bots play, rewind a failure and compare a design change for the players you want to reach. The local dashboard starts with nine pilots. Each row has a different goal. Each column shares a course and level of control skill.
 
-[Download player cards](https://github.com/GigantHead/Playtest-Observatory/releases/tag/player-cards-v1) · [Meet all 24 players](research/personas/README.md) · [Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
+[Download player cards](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) · [Meet all 24 players](research/personas/README.md) · [Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
 
 ![Nine live flights with a shared timeline, activity log and measurements](docs/media/monitor.png)
 
@@ -12,13 +12,13 @@ Watch a team of bots play, rewind a failure and compare a design change for the 
 
 Kip and Ruckus both jump at a wall. Kip sees a possible shortcut. Ruckus wants to know how high a teapot can fly.
 
-Explore [24 illustrated player cards, community evidence and audience studies](research/personas/README.md). For an offline copy, [download the single-file guide](https://github.com/GigantHead/Playtest-Observatory/releases/download/player-cards-v1/The-Gauntlet.html) and open it locally. From a checkout, open [research/personas/index.html](research/personas/index.html) in your browser. The offline companion prepares paired test plans for a game designer. The dashboard cannot import those research assignments. Its pilots, recording formats and simulation rules are unchanged.
+Explore [24 illustrated player cards, community evidence and audience studies](research/personas/README.md). For an offline copy, [download the single-file guide](https://github.com/GigantHead/The-Gauntlet/releases/download/player-cards-v1/The-Gauntlet.html) and open it locally. From a checkout, open [research/personas/index.html](research/personas/index.html) in your browser. The offline companion prepares paired test plans for a game designer. The dashboard cannot import those research assignments. Its pilots, recording formats and simulation rules are unchanged.
 
-This project was previously called Playtest Observatory. The repository address, local folders and recording formats stay compatible. Earlier screenshots and releases show the previous name.
+This project was previously called Playtest Observatory. Its public home is now [GigantHead/The-Gauntlet](https://github.com/GigantHead/The-Gauntlet). Existing recording formats and local data folders still work. Earlier screenshots and releases show the previous name.
 
 ## Run it
 
-Install a current [Node.js LTS](https://nodejs.org/) release, version 20 or later. Download and extract the [source ZIP](https://github.com/GigantHead/Playtest-Observatory/archive/refs/heads/main.zip) or clone the repository. On Windows, double-click **Launch.cmd**. On any supported system, run this in the project directory.
+Install a current [Node.js LTS](https://nodejs.org/) release, version 20 or later. Download and extract the [source ZIP](https://github.com/GigantHead/The-Gauntlet/archive/refs/heads/main.zip) or clone the repository. On Windows, double-click **Launch.cmd**. On any supported system, run this in the project directory.
 
 ```sh
 node server.mjs --open
