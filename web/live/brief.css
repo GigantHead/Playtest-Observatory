@@ -1,0 +1,303 @@
+/* A compact offline export also uses these styles. */
+.bf-page {
+  color-scheme: dark;
+  --bg: #10151b;
+  --layer: #171e25;
+  --raised: #202932;
+  --line: #303b45;
+  --dim: #b1bfc8;
+  --ink: #ebe4d8;
+  --light: #fff8ea;
+  --gold: #f6b76b;
+  --aqua: #84d9c3;
+  --coral: #ff978b;
+  --space: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+  margin: 0 auto;
+  max-width: 68rem;
+  padding: clamp(16px, 4vw, 48px);
+}
+.bf-page h1 {
+  line-height: 1.1;
+  margin: 6px 0 22px;
+  overflow-wrap: anywhere;
+}
+.bf-page * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.bf-page :focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 3px;
+}
+.bf-page summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.bf {
+  font-size: 15px;
+  line-height: 1.52;
+  overflow-wrap: anywhere;
+}
+.bf h2,
+.bf h3,
+.bf p {
+  margin: 0;
+  max-width: none;
+}
+.bf [hidden] {
+  display: none !important;
+}
+.bf h2 {
+  font: 700 clamp(20px, 2vw, 24px)/1.2 var(--space);
+  color: var(--light);
+  letter-spacing: -0.03em;
+}
+.bf h3 {
+  font: 700 18px/1.24 var(--space);
+  color: var(--light);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+.bf-kicker {
+  color: var(--gold);
+  font: 700 11px/1.5 var(--space);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bf-intro,
+.bf-top,
+.bf-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bf-intro > div {
+  flex: 1 1 23rem;
+}
+.bf .bf-score {
+  font: 700 clamp(19px, 2.2vw, 26px)/1.28 var(--space);
+  letter-spacing: -0.025em;
+  color: var(--light);
+  margin: 4px 0;
+}
+.bf .bf-note {
+  margin: 4px 0 22px;
+  font-size: 14px;
+  color: var(--dim);
+  max-width: 94ch;
+}
+.bf .bf-warning {
+  color: var(--coral);
+  margin: 8px 0;
+}
+.bf button,
+.bf select {
+  appearance: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 14px/1.25 var(--space);
+  padding: 10px 14px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--light);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.bf button.bf-copy {
+  color: #161c23;
+  background: var(--gold);
+  border: none;
+}
+.bf button:hover,
+.bf select:hover {
+  filter: brightness(1.14);
+}
+.bf-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16.5rem, 100%), 1fr));
+  gap: 12px;
+  margin: 12px 0 14px;
+}
+.bf-themes article,
+.bf-people {
+  border-radius: 14px;
+  background: var(--layer);
+  border: 1px solid var(--line);
+  padding: clamp(16px, 1.7vw, 24px);
+}
+.bf-themes article:first-child {
+  border-color: #936d48;
+  background: linear-gradient(145deg, #2c2825, var(--layer));
+}
+.bf-themes article:not(:first-child) .bf-kicker {
+  color: var(--dim);
+}
+.bf-themes h3 {
+  margin: 7px 0;
+}
+.bf-people {
+  margin: 0 0 14px;
+}
+.bf-top {
+  padding-bottom: 12px;
+}
+.bf-profile {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 18px;
+  padding: 18px 0 6px;
+}
+.bf-profile img,
+.bf-monogram {
+  width: 76px;
+  height: 88px;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 10px;
+  background: var(--raised);
+}
+.bf-monogram {
+  display: grid;
+  place-items: center;
+  font: 700 32px/1 var(--space);
+  color: var(--aqua);
+  width: 54px;
+  height: 54px;
+}
+.bf-profile h3 {
+  color: var(--aqua);
+}
+.bf-profile p {
+  max-width: 84ch;
+}
+.bf button.bf-link {
+  padding: 4px 0 0;
+  background: transparent;
+  color: var(--aqua);
+  border: 0;
+  min-height: 34px;
+  gap: 5px;
+}
+.bf details {
+  padding: 12px 2px;
+  border-top: 1px solid var(--line);
+}
+.bf summary {
+  font: 700 15px/1.5 var(--space);
+  color: var(--light);
+  cursor: pointer;
+}
+.bf [data-prompt] summary {
+  color: var(--gold);
+}
+.bf details p {
+  margin: 9px 0 0;
+  max-width: 86ch;
+  color: var(--dim);
+  font-size: 14px;
+}
+.bf textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  resize: vertical;
+  margin: 12px 0;
+  padding: 16px;
+  color: var(--ink);
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+.bf-tools {
+  justify-content: flex-start;
+}
+.bf-feedback:not(:empty) {
+  display: block;
+  color: var(--aqua);
+  font-size: 14px;
+  padding-bottom: 12px;
+}
+.bf-deep > summary {
+  font-size: 16px;
+  color: var(--aqua);
+}
+.bf-deep[open] > summary {
+  margin-bottom: 18px;
+}
+@media (max-width: 560px) {
+  .bf-profile {
+    gap: 12px;
+    grid-template-columns: 1fr;
+    display: block;
+  }
+  .bf-profile img,
+  .bf-monogram {
+    float: left;
+    width: 48px;
+    height: 58px;
+    margin: 0 12px 5px 0;
+  }
+  .bf-profile::after {
+    display: block;
+    content: '';
+    clear: both;
+  }
+  .bf select {
+    width: 100%;
+  }
+  .bf .bf-note {
+    margin-top: 12px;
+  }
+}
+@media print {
+  .bf-page {
+    background: white;
+    color: #111;
+    --light: #111;
+    --gold: #643a0a;
+    --aqua: #13483c;
+    --dim: #303030;
+    --ink: #111;
+    --layer: #fff;
+    --raised: #fff;
+    --coral: #671414;
+  }
+  .bf-page .bf-themes article {
+    background: none;
+  }
+  .bf .bf-profile[hidden] {
+    display: block !important;
+  }
+  .bf button,
+  .bf select,
+  .bf details,
+  .bf-feedback {
+    display: none !important;
+  }
+  .bf-profile,
+  .bf article {
+    break-inside: avoid;
+  }
+  .bf-people {
+    border: none;
+    padding: 0;
+  }
+}

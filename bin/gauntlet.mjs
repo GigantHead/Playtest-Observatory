@@ -12,6 +12,7 @@ const help = `The Gauntlet ${version}   |   local browser playtesting
   gauntlet init <new-directory>
   gauntlet doctor [directory]
   gauntlet scan [directory] [--group N] [--record] [--out new-folder]
+                            [--review-planner local-id [--review-seed N]]
   gauntlet open [directory] [--no-open] [--port N] [--agents file] [--online]
                            [--study ID | --review scan-folder [--case N] | --example]
   gauntlet study [directory] [--record] [--out new-folder]
@@ -20,10 +21,11 @@ const help = `The Gauntlet ${version}   |   local browser playtesting
   gauntlet score --forecast file --responses file-or-folder [--source game-events|self-report]
                  [--profile slug] [--out new-folder]
 
-Use --json for machine output. The project defaults to the current directory.
+Use --verbose on scan or study for per-group updates. Use --json for machine output. The project defaults to the current directory.
 Scan and study always include Native and Scout. Add --planner ollama=model:tag
 or --agents profiles.json --planner local-id for extra local comparisons.
 Repeat --planner for more local models or --responses for more answer files.
+Scan with --review-planner to recheck flagged groups and a separate random sample.
 Only open --online enables optional remote models, with per-run confirmation.
 Scan exits 2 when a metric rule or pilot alert fails. Errors exit 1.
 
@@ -35,13 +37,13 @@ const flags = {
   init: [],
   doctor: [],
   play: ['no-open', 'port', 'study'],
-  scan: ['group', 'out', 'record', 'agents', 'planner'],
+  scan: ['verbose', 'group', 'out', 'record', 'agents', 'planner', 'review-planner', 'review-seed'],
   open: ['no-open', 'port', 'agents', 'online', 'study', 'review', 'case', 'example'],
-  study: ['agents', 'planner', 'record', 'out'],
+  study: ['verbose', 'agents', 'planner', 'record', 'out'],
   freeze: ['study', 'out'],
   score: ['forecast', 'responses', 'source', 'profile', 'out'],
 };
-const switches = ['record', 'no-open', 'online', 'example', 'json'];
+const switches = ['verbose', 'record', 'no-open', 'online', 'example', 'json'];
 const json = process.argv.includes('--json');
 const say = (...lines) => {
   if (!json) console.log(...lines);
@@ -177,21 +179,52 @@ async function display(project, v) {
     throw e;
   }
 }
+function progressLog(v) {
+  let last = 0;
+  return (line, done = false) => {
+    const now = Date.now();
+    if (v.verbose || done || now - last >= 60000) {
+      log(line);
+      last = now;
+    }
+  };
+}
 async function screen(project, v, signal) {
+  const update = progressLog(v);
+  const { scanBrief } = await import('../web/engine/brief.mjs');
+  const { briefFiles } = await import('../lib/brief-files.mjs');
   const { scan, junit, scanRows } = await import('../lib/scan.mjs');
   const result = await scan(project, {
     group: v.group === undefined ? null : Number(v.group),
     record: !!v.record,
     agents: agents(v),
     planners: planners(v),
+    reviewPlanner:
+      v['review-planner'] === undefined ? undefined : planners({ planner: [v['review-planner']] })[0],
+    reviewSeed:
+      v['review-seed'] === undefined
+        ? undefined
+        : /^\d+$/.test(v['review-seed'])
+          ? Number(v['review-seed'])
+          : NaN,
     signal,
     progress: (x) =>
-      log(
-        'Group ' + x.group + '/' + x.groups + ' · ' + x.controller + ' · ' + x.played + ' simulated players'
+      update(
+        (x.stage === 'scan' ? 'Group ' : x.stage === 'selected' ? 'Flagged group ' : 'Random group ') +
+          x.group +
+          '/' +
+          x.groups +
+          ' · ' +
+          x.controller +
+          ' · ' +
+          x.played +
+          ' simulated players'
       ),
   });
   const folder = resolve(v.out || join(project.base, 'scans', result.id));
+  const brief = scanBrief(result);
   await exportFiles(folder, {
+    ...(await briefFiles(brief, result.title)),
     'summary.json': compact(result),
     'players.csv': csv(scanRows(result)),
     'junit.xml': junit(result),
@@ -205,6 +238,19 @@ async function screen(project, v, signal) {
       ' simulated players per controller · ' +
       result.title
   );
+  if (!v.verbose) {
+    say(brief.summary);
+    if (result.ok) say(brief.themes[0].title + '. ' + brief.themes[0].body);
+    else
+      for (const arm of [...result.controllers, ...(result.sample?.parts || []).map((p) => p.reviewed)]) {
+        if (arm.alerts) say(arm.label + ' reported ' + arm.alerts + ' pilot alerts.');
+        for (const t of arm.checks.filter((x) => !x.ok))
+          say(arm.label + ' · ' + t.metric + ' passed for ' + t.pass + ' of ' + t.total + ' players.');
+      }
+    say('Read the brief at ' + join(folder, 'brief.html'));
+    say('Copy the AI prompt from ' + join(folder, 'improvement-prompt.txt'));
+    return;
+  }
   for (const [i, c] of result.controllers.entries()) {
     say(
       '  ' +
@@ -234,8 +280,26 @@ async function screen(project, v, signal) {
   }
   if (result.unsupported.length)
     say('Partial pilot support for card IDs ' + result.unsupported.join(', ') + '.');
-  say('Scan report, CSV and JUnit in ' + folder);
-  if (result.review.ranked.length > 1)
+  say('Read the brief at ' + join(folder, 'brief.html'));
+  say('AI prompt, scan report, CSV and JUnit in ' + folder);
+  if (result.sample)
+    for (const { reviewed, scout } of result.sample.parts) {
+      const known = scout.filter((r) => r.paired);
+      say(
+        reviewed.label +
+          ' · ' +
+          reviewed.rows.length +
+          ' players · ' +
+          known.filter((r) => r.left !== r.right).length +
+          ' different decisions across ' +
+          known.length +
+          ' pairs with two resolved outcomes · ' +
+          reviewed.alerts +
+          ' alerts · ' +
+          (reviewed.ok ? 'PASS' : 'CHECK FAILED')
+      );
+    }
+  else if (result.review.ranked.length > 1)
     say(
       'For a 20% budget rounded up to whole groups, review group(s) ' +
         result.review.selected.join(', ') +
@@ -368,6 +432,7 @@ async function main() {
   try {
     if (command === 'scan') return await screen(project, v, controller.signal);
     const { study } = await import('../tools/agent-study.mjs');
+    const update = progressLog(v);
     const result = await study(
       {
         ...project,
@@ -377,13 +442,17 @@ async function main() {
         signal: controller.signal,
       },
       (p) =>
-        log(
+        update(
           p.plan
             ? 'Study ' + p.plan.id
             : p.done + ' / ' + p.total + ' simulated sessions · group ' + p.group + ' · ' + p.key
         )
     );
-    return describe(await freeze(project, result.result.id, v.out));
+    const brief = join(result.folder, 'brief.html'),
+      prompt = join(result.folder, 'improvement-prompt.txt');
+    say('Read the brief at ' + brief);
+    say('Copy the AI prompt from ' + prompt);
+    return describe({ ...(await freeze(project, result.result.id, v.out)), brief, prompt });
   } finally {
     process.off('SIGINT', cancel);
     process.off('SIGTERM', cancel);

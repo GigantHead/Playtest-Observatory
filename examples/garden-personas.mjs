@@ -20,6 +20,13 @@ export const spec = {
       'Avoid narrow passages',
       'Plan the whole delivery',
     ],
+    highlights: {
+      win: 'delivery',
+      reward: 'pickup',
+      novelty: 'explore',
+      practice: 'route',
+      setback: 'obstacle',
+    },
     unsupported: [2, 3, 4, 6, 8, 9, 11, 13, 14, 15, 18, 19, 21, 23, 24],
   },
 };

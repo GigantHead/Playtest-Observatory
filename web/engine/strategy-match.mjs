@@ -1,4 +1,5 @@
 import { controlInputs } from './matched.mjs';
+import { moments } from './moments.mjs';
 import { outcomes } from './motivation.mjs';
 import { check } from './population.mjs';
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -78,6 +79,11 @@ export function conditions(r) {
       step: end,
       ms: endpoint.ms,
       metrics: endpoint.metrics,
+      moments: moments(h, l.id),
+      alerts: h.reduce(
+        (total, f) => total + (f.lanes[l.id].heldFrame ? 0 : f.lanes[l.id].alerts?.length || 0),
+        0
+      ),
       goals: l.switches,
       startSkill: h[0].lanes[l.id].mind.skill,
       skillGain: l.skillGain,

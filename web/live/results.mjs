@@ -25,6 +25,8 @@ import { twin, matchReports, canRepeat } from '../engine/matched.mjs';
 import { marker } from './room.mjs';
 import { api } from '../ui.mjs';
 import { agentResults } from './strategy-panel.mjs';
+import { liveBrief } from '../engine/brief.mjs';
+import { briefMarkup, wireBrief } from './brief-view.mjs';
 import { retryCheck } from './retry-check.mjs';
 const choiceNames = {
   unreached: 'No ending',
@@ -81,6 +83,7 @@ export function resultPage(s) {
     r = a.rows;
   const switches = r.reduce((n, l) => n + l.switches, 0);
   const stage = report(s).status;
+  const brief = liveBrief(m, h, a, stage);
   const more = c.offset + c.count < c.pool;
   const t = historyTime(h);
   const compatible = canRepeat(m, s.meta);
@@ -91,12 +94,14 @@ export function resultPage(s) {
         act('opposite', 'Run ' + (c.adapt ? 'fixed' : 'adaptive') + ' match', 'retry', 'primary');
   $('#desk').className = 'sheet';
   $('#desk').innerHTML =
-    `<div class="sheet-head"><div><span class="kicker">${esc(m.title)} / ${esc(c.name)} · ${esc(m.mode)}</span><h1>Who played again?</h1>
- <p class="muted">${esc(stage)} · ${seconds(t)} observed · ${r.length} bots · seed ${c.seed} · simulation</p></div>
- <div class="row wrap">${act('ledger', 'Decision log', 'log', 'quiet')}${act('csv', 'CSV', 'download', 'quiet')}${act('export', 'JSON', 'download', 'quiet')}${options}</div></div>
+    `<div class="sheet-head"><div><span class="kicker">${esc(m.title)} / ${esc(c.name)} · ${esc(m.mode)}</span><h1>Playtest brief</h1></div>
+ <div class="row wrap">${options}</div></div>
  <div class="stack">
  ${['running', 'paused', 'closing', 'loading'].includes(stage) ? note('The test is still active. This view is a snapshot. Open Results again to refresh it.') : ''}
  ${!s.meta.archive && !compatible ? note(m.replayOf ? 'This is an input reproduction. Open the original run for a matched test.' : 'This recording uses a different controller, model or screen limit. You can inspect it and compare existing matches. Reopen the original setup to run another match.') : ''}
+ ${briefMarkup(brief, { cards: s.cards, jump: true, remix: !s.meta.archive && s.meta.personas.unsupported.length < s.cards.length })}
+ <details class="panel bf-deep" id="resultEvidence"><summary>Inspect evidence, recordings and exports</summary><div class="stack">
+ <div class="row wrap"><p class="muted">${esc(stage)} · ${seconds(t)} observed · ${r.length} bots · seed ${c.seed} · simulation</p><div class="row wrap">${act('ledger', 'Decision log', 'log', 'quiet')}${act('csv', 'CSV', 'download', 'quiet')}${act('export', 'JSON', 'download', 'quiet')}</div></div>
  <div class="statline">
  ${summaryTile(a.confirmed + ' / ' + a.eligible, 'Started again', 'At first resolved ending')}
  ${summaryTile(a.stopped, 'Chose to stop', 'At the first ending')}
@@ -142,7 +147,8 @@ export function resultPage(s) {
    .join('')}</tbody></table></div>
  <p class="small">Final minus starting priority in model points. Peak friction is an absolute model value. All scales run from 0 to 100.</p></section>
  <details class="panel"><summary>Run identity and method</summary><div class="hashes">
- <p>${esc(m.personas.scope)}</p>Run · ${esc(m.id)}<br>Game · ${esc(m.gameHash)}<br>Pilot · ${esc(m.policyHash)}<br>Model · ${esc(m.personas.modelHash)}<br>Browser · ${esc(m.browser)}</div></details></div>`;
+ <p>${esc(m.personas.scope)}</p>Run · ${esc(m.id)}<br>Game · ${esc(m.gameHash)}<br>Pilot · ${esc(m.policyHash)}<br>Model · ${esc(m.personas.modelHash)}<br>Browser · ${esc(m.browser)}</div></details></div></details></div>`;
+  wireBrief($('#desk .bf'));
   const votes = r.map((l) => ({
     name: l.name,
     number: l.id + 1,

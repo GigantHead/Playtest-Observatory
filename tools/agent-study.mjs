@@ -6,6 +6,8 @@ import { join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { studyBrief } from '../web/engine/brief.mjs';
+import { briefFiles } from '../lib/brief-files.mjs';
 import { openGame } from '../lib/bridge.mjs';
 import { createCatalog } from '../lib/agent-catalog.mjs';
 import { validateMix, check } from '../web/engine/population.mjs';
@@ -83,7 +85,8 @@ export async function study(opts, progress = () => {}) {
     definition:
       'First ending or last active observation at cutoff. Compare retries only with a resolved first choice on both sides.',
   };
-  const groups = [];
+  const groups = [],
+    visits = {};
   const cancel = () => bridge.control({ action: 'stop' }).catch(() => {});
   signal?.addEventListener('abort', cancel, { once: true });
   try {
@@ -149,6 +152,18 @@ export async function study(opts, progress = () => {}) {
             );
           }
           const key = i + '-' + visit;
+          {
+            visits[key] ??= [];
+            visits[key].push(
+              ...outcome.rows.map(({ persona, step, first, moments, alerts }) => ({
+                persona,
+                step,
+                first,
+                moments,
+                alerts,
+              }))
+            );
+          }
           reports.set(key, { ...r, history: r.history.slice() });
           group.visits.push({
             key,
@@ -182,6 +197,15 @@ export async function study(opts, progress = () => {}) {
       groups.push(file);
     }
     const result = { ...plan, groups, completed: new Date().toISOString() };
+    const brief = studyBrief({
+      planners: descriptors,
+      visits,
+      highlights: m.personas.highlights,
+      unsupported: m.personas.unsupported,
+    });
+    const files = await briefFiles(brief, m.title);
+    for (const [name, body] of Object.entries(files))
+      await writeFile(join(folder, name), body, { flag: 'wx', mode: 0o600 });
     await save(join(folder, 'summary.json'), result);
     return { folder, result };
   } finally {

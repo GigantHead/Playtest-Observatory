@@ -21,6 +21,7 @@ export const spec = {
       'Prefer open junctions',
       'Plan the entire route',
     ],
+    highlights: { reward: 'pickup', novelty: 'fork', practice: 'route', setback: 'obstacle' },
     unsupported: [2, 3, 4, 6, 8, 9, 11, 13, 14, 15, 18, 19, 21, 23, 24],
   },
 };

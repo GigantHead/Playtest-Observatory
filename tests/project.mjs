@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { writeFile, readFile, mkdir, copyFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { once } from 'node:events';
@@ -24,6 +25,35 @@ async function run(expected, ...args) {
   }
   assert.equal(output.code ?? 0, expected, (output.stdout || '') + (output.stderr || ''));
   return JSON.parse(output.stdout);
+}
+async function checkBrief(browser, html, txt) {
+  const p = await browser.newPage({ viewport: { width: 360, height: 780 } });
+  const issues = [];
+  p.on('pageerror', (e) => issues.push(e.message));
+  p.on('request', (r) => {
+    if (!r.url().startsWith('file:')) issues.push(r.url());
+  });
+  p.on('console', (msg) => {
+    if (msg.type() === 'error') issues.push(msg.text());
+  });
+  await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await p.goto(pathToFileURL(html).href);
+  assert.equal(await p.locator('.bf-profile:visible').count(), 1);
+  const text = await readFile(txt, 'utf8');
+  assert.match(text, /Speedrunner/);
+  assert.match(text, /Evidence from The Gauntlet/);
+  assert.equal(await p.inputValue('.bf textarea'), text);
+  await p.locator('[data-copy]').first().click();
+  assert(
+    await p
+      .locator('textarea')
+      .evaluate((el) => el.selectionStart === 0 && el.selectionEnd === el.value.length)
+  );
+  const [saved] = await Promise.all([p.waitForEvent('download'), p.click('[data-save]')]);
+  assert.equal(await readFile(await saved.path(), 'utf8'), text);
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.deepEqual(issues, []);
+  await p.close();
 }
 async function page(b, args, visit) {
   const p = await b.newPage({ viewport: { width: 1250, height: 900 }, reducedMotion: 'reduce' });
@@ -149,6 +179,7 @@ await sandbox(async (dir, b) => {
   console.log('CLI init and first browser probe passed.');
   const { result, folder } = await run(0, 'scan', app, '--group', '1', '--record');
   assert(result.record && result.profiles === 3 && result.controllers.every((x) => x.rows.length === 3));
+  await checkBrief(b, join(folder, 'brief.html'), join(folder, 'improvement-prompt.txt'));
   assert.equal((await json(join(folder, 'summary.json'))).id, result.id);
   assert.match(await readFile(join(folder, 'junit.xml'), 'utf8'), /failures="0"/);
   assert.equal((await readFile(join(folder, 'players.csv'), 'utf8')).trim().split('\n').length, 7);
@@ -170,9 +201,58 @@ await sandbox(async (dir, b) => {
     failure.result.controllers.every((c) => c.checks[0].pass === 0 && c.rows.every((r) => r.group === 2))
   );
   assert.match(await readFile(join(failure.folder, 'junit.xml'), 'utf8'), /failures="3"/);
+  {
+    const flagged = await run(
+      2,
+      'scan',
+      app,
+      '--agents',
+      agents,
+      '--review-planner',
+      'mine',
+      '--review-seed',
+      '441'
+    );
+    const sample = flagged.result.sample;
+    assert.equal(sample.seed, 441);
+    assert.equal(new Set([...sample.selected, ...sample.random]).size, 2);
+    assert.deepEqual(sample.selected, flagged.result.review.selected);
+    assert.deepEqual(
+      sample.parts.map((x) => x.kind),
+      ['selected', 'random']
+    );
+    const baseline = failure.result.comparisons[1].rows;
+    for (const { kind, reviewed, native, scout } of sample.parts) {
+      assert(
+        !reviewed.ok &&
+          reviewed.rows.length === 3 &&
+          reviewed.rows.every((r) => sample[kind].includes(r.group))
+      );
+      assert.equal(native.length, 3);
+      assert.equal(scout.length, 3);
+      assert.deepEqual(
+        scout.map((x) => x.right),
+        reviewed.rows.map((x) => x.first)
+      );
+      assert.deepEqual(
+        scout.map((x) => x.left),
+        flagged.result.controllers[1].rows.filter((x) => sample[kind].includes(x.group)).map((x) => x.first)
+      );
+      if (sample[kind][0] === 2) assert.deepEqual(native, baseline);
+    }
+    assert.match(await readFile(join(flagged.folder, 'junit.xml'), 'utf8'), /failures="4"/);
+    assert.equal(
+      (await readFile(join(flagged.folder, 'players.csv'), 'utf8')).trim().split('\n').length,
+      19
+    );
+    await run(1, 'scan', app, '--agents', agents, '--group', '2', '--review-planner', 'mine');
+    await run(1, 'scan', app, '--review-seed', '42');
+    await run(1, 'scan', app, '--agents', agents, '--planner', 'mine', '--review-planner', 'mine');
+  }
   await save(f, cfg);
   console.log('Matched recordings, dual replay, custom weights and failing quality checks passed.');
   const study = await run(0, 'study', app, '--agents', agents, '--planner', 'mine');
+  await checkBrief(b, study.brief, study.prompt);
   assert.deepEqual(study.ready, ['speedrunner']);
   const invite = await json(join(study.folder, 'invite.json'));
   assert.equal(
@@ -183,6 +263,7 @@ await sandbox(async (dir, b) => {
     await p.locator('#v-source').waitFor();
     assert.equal(await p.inputValue('#v-index'), study.study);
     await p.click('[data-cmd="study-open"]');
+    await p.locator('#studyEvidence:not([open]) > summary').click();
     await p.getByText(/Which groups deserve/).waitFor();
   });
   const answers = join(dir, 'answers');

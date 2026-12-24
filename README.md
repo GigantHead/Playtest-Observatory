@@ -2,11 +2,15 @@
 
 Run playtests on your own PC. Choose an audience, watch different agents play the same game, and rewind the first input where they diverge. Test objective gameplay rules in a build and check your predictions later against voluntary player choices.
 
-**[Developer quickstart](docs/developers.md)** · **[Validate against players](docs/validation.md)** · [Download v0.7.0](https://github.com/GigantHead/The-Gauntlet/releases/tag/v0.7.0)
+**[Developer quickstart](docs/developers.md)** · **[Read a playtest brief](docs/brief.md)** · **[Validate against players](docs/validation.md)** · [Download v0.8.0](https://github.com/GigantHead/The-Gauntlet/releases/tag/v0.8.0)
 
 [Agents and memory](docs/agents.md) · [Run live personas](docs/personas.md) · [Download player cards](https://github.com/GigantHead/The-Gauntlet/releases/tag/player-cards-v1) · [Meet all 24 players](research/personas/README.md) · [Start a test](docs/guide.md) · [Connect a browser game](docs/adapter.md) · [Use Grok Bot or a reviewer](docs/reviewers.md) · [Read the research](research/README.md) · [Contribute](CONTRIBUTING.md)
 
 ![Nine live flights with a shared timeline, activity log and measurements](docs/media/monitor.png)
+
+## Read a report first
+
+[Download a Garden Courier playtest brief](https://github.com/GigantHead/The-Gauntlet/releases/download/v0.8.0/Gauntlet-Brief.html). Open it offline, switch between four starting interests and copy one improvement prompt covering the whole group. The examples come from a simulated scan. The opening decision counts describe bot behavior. Check enjoyment and later return with actual players.
 
 ## See a failed build before installing
 
@@ -26,7 +30,7 @@ npm run gauntlet -- scan courier
 npm run gauntlet -- open courier
 ```
 
-The starter creates a Garden Courier project with 16 simulated players. Native and Scout each play every board. Both run on the CPU without a subscription, model download or API key. A scan writes local JSON, CSV and JUnit XML. Open the studio and choose **Start live test** to watch a group. See the [installable package and game integration guide](docs/developers.md) to use the CLI or player SDK in your own project.
+The starter creates a Garden Courier project with 16 simulated players. Native and Scout each play every board. Both run on the CPU without a subscription, model download or API key. Open the scan’s **brief.html** to see what to test first, read a short paragraph per persona and copy a complete AI prompt. The same folder holds local JSON, CSV and JUnit XML. Open the studio and choose **Start live test** to watch a group. See the [installable package and game integration guide](docs/developers.md) to use the CLI or player SDK in your own project.
 
 The runner supports instrumented standalone HTML games with a trusted JavaScript pilot. A pilot decides how goals translate into game inputs. It also defines what the agents can observe. Review that code before running it.
 

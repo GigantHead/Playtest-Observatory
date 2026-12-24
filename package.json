@@ -1,6 +1,6 @@
 {
   "name": "the-gauntlet",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Run local browser playtests, compare adaptive agents and check their forecasts against player choices.",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
   },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/methods.test.mjs tests/pairs.test.mjs tests/personas.test.mjs tests/agents.test.mjs tests/validation.test.mjs tests/project.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/server.test.mjs tests/methods.test.mjs tests/pairs.test.mjs tests/personas.test.mjs tests/agents.test.mjs tests/validation.test.mjs tests/project.test.mjs tests/brief.test.mjs",
     "personas": "node server.mjs --game examples/garden.html --pilot examples/garden-personas.mjs --open",
     "test:agents": "node tests/agents.mjs",
     "fit:policy": "node tools/fit-policy.mjs",

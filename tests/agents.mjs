@@ -94,6 +94,7 @@ await sandbox(async (folder, b) => {
       assert(first.planning.accepted > 0 && first.planning.accepted <= 4);
       assert.equal(first.manifest.strategy.model, fixture);
       await go('results');
+      await p.click('#resultEvidence > summary');
       await visible('#planLog');
       await p.locator('#planLog summary').click();
       await p.locator('#planLog [data-cmd^="plan-view:"]').first().click();
@@ -115,11 +116,13 @@ await sandbox(async (folder, b) => {
       assert.equal(second.planning.memory, 'read');
       assert.equal(calls, first.planning.accepted + second.planning.accepted);
       await go('results');
+      await p.click('#resultEvidence > summary');
       await go('plan-native');
       await complete();
       const baseline = await get('live/report');
       assert.equal(baseline.manifest.strategy.id, 'native');
       await go('results');
+      await p.click('#resultEvidence > summary');
       await go('plan-list');
       await visible('#otherStrategy');
       assert.equal(await p.locator('#otherStrategy option').count(), 1);
@@ -191,6 +194,9 @@ await sandbox(async (folder, b) => {
       await p.fill('#visitBoard', '721');
       await go('study-start');
       await p.waitForSelector('#visitProgress:not([hidden])');
+      await p.waitForSelector('#studyEvidence:not([open]) > summary', { timeout: 130000 });
+      assert.match(await p.textContent('#studyBody .bf .bf-kicker'), /Fresh Scout/);
+      await p.click('#studyEvidence > summary');
       await p.waitForSelector('#visitAnalysis table', { timeout: 130000 });
       assert.equal(await p.locator('#visitAnalysis tbody tr').count(), 2);
       assert.equal(await p.locator('#visitContrast option').count(), 6);

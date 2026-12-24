@@ -17,6 +17,8 @@ import {
   sign,
 } from './kit.mjs';
 import { tiers, validateMix } from '../engine/population.mjs';
+import { studyBrief } from '../engine/brief.mjs';
+import { briefMarkup, wireBrief } from './brief-view.mjs';
 import { reviewBudget } from '../engine/review-budget.mjs';
 import { byVisit, contrast, visitMetrics } from '../engine/visit-comparison.mjs';
 
@@ -169,7 +171,8 @@ async function loadStudy(s, id) {
     const selected =
       Number.isInteger(s.visitPair) && study.comparisons[s.visitPair] ? s.visitPair : Math.max(0, initial);
     const ids = study.comparisons.map(({ a, b }, i) => [i, nameOf(study, a) + '  /  ' + nameOf(study, b)]);
-    holder.innerHTML = `<section class="panel stack">
+    holder.innerHTML = `${briefMarkup(studyBrief(study), { cards: s.cards, remix: s.meta.personas.unsupported.length < s.cards.length })}
+    <details id="studyEvidence" class="panel bf-deep" ${Number.isInteger(s.visitPair) ? 'open' : ''}><summary>Inspect comparisons, filters and exports</summary><div class="stack"><section class="panel stack">
    <div class="row wrap"><div><span class="kicker">${study.profiles * study.planners.length * 3} simulated sessions</span><h2>What carried over?</h2></div><div class="row wrap">${tag(study.record ? 'Replay available' : 'Measurements only', 'aqua')}${act('val-study', 'Validate against players', 'review', 'quiet')}</div></div>
    <div class="study-options">
    ${pick(
@@ -191,7 +194,8 @@ async function loadStudy(s, id) {
    <section class="panel stack" id="visitDetails">
    <div class="row wrap"><h2>Compare the same players</h2>${act('study-csv', 'Comparison CSV', 'download', 'quiet')}</div>
    ${pick('visitContrast', 'A / B', ids, selected)}
-   <div class="stack" id="visitAnalysis"></div></section>`;
+   <div class="stack" id="visitAnalysis"></div></section></div></details>`;
+    wireBrief(holder.querySelector('.bf'));
     for (const k of ['visitMetric', 'visitContrast', 'visitTier', 'visitPersona'])
       $('#' + k).onchange = () => {
         s.visitPage = 0;

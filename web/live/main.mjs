@@ -375,6 +375,10 @@ async function dispatch(command) {
     close();
     return control('stop');
   }
+  if (cmd === 'brief-mix' && !s.meta.archive) {
+    go('mixer');
+    return mixAction(s, 'supported');
+  }
   if (['mixer', 'room', 'results', 'feedback', 'calibrate'].includes(cmd)) {
     return go(cmd === 'calibrate' ? 'feedback' : cmd);
   }
@@ -516,6 +520,7 @@ try {
       /^[a-f0-9-]{36}$/.test(other) &&
       $('#strategyResults')
     ) {
+      $('#resultEvidence').open = true;
       await dispatch('plan-list');
       const selector = $('#otherStrategy');
       if (selector && Array.from(selector.options).some((el) => el.value === other)) {

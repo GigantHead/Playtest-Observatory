@@ -229,6 +229,8 @@ await sandbox(async (folder, b) => {
     await p.locator('[data-cmd="val-collection"]').waitFor({ state: 'detached' });
     assert.deepEqual(uploads, []);
     await hit(p, 'study-open');
+    await visible('#studyEvidence');
+    if (await p.locator('#studyEvidence:not([open])').count()) await p.click('#studyEvidence > summary');
     await hit(p, 'val-study');
     await visible('#v-source');
     assert.equal(await p.inputValue('#v-index'), result.id);
@@ -255,6 +257,8 @@ await sandbox(async (folder, b) => {
     assert.equal((await json(await get('collection'))).players.length, 1);
     assert.deepEqual(uploads, []);
     await hit(p, 'study-open');
+    await visible('#studyEvidence');
+    if (await p.locator('#studyEvidence:not([open])').count()) await p.click('#studyEvidence > summary');
     await hit(p, 'study-group:2');
     await visible('[data-cmd="study-live:0"]');
     const request = p.waitForResponse(

@@ -61,6 +61,11 @@ await sandbox(async (folder, b) => {
       await p.setViewportSize({ width, height });
       await fit();
     }
+    await visible('#partialGoals');
+    await go('supported');
+    assert(await p.locator('#partialGoals').isHidden());
+    assert.equal(await p.inputValue('#w-2'), '0');
+    assert.equal(await p.inputValue('#w-0'), '10');
     await go('clear');
     assert(await p.locator('#startMix').isDisabled());
     await go('details:2');
@@ -131,6 +136,11 @@ await sandbox(async (folder, b) => {
     await ready('Review');
     await go('latest');
     await go('results');
+    await visible('.bf [data-copy]');
+    assert(await p.locator('#resultEvidence:not([open])').count());
+    assert.match(await p.innerText('.bf'), /Common themes/);
+    assert.match(await p.inputValue('.bf textarea'), /Keep the bot decision rule fixed/);
+    await p.click('#resultEvidence > summary');
     assert.match(await download(p, () => go('csv'), output('steps.csv')), /simulated/);
     const json = JSON.parse(await download(p, () => go('export'), output('export.json')));
     assert.equal(json.source, 'simulation');
@@ -238,6 +248,7 @@ await sandbox(async (folder, b) => {
     const cmp = matchReports(report, ctl);
     assert.equal(cmp.rows.length, 3);
     await go('results');
+    await p.click('#resultEvidence > summary');
     await go('find-match');
     await visible('[data-cmd="compare-csv"]');
     await go('recordings');
@@ -410,6 +421,7 @@ await sandbox(async (folder, b) => {
   const inspection = await openGame(opts);
   await withPage(root, b, { bridge: inspection }, async ({ p, server, visible }) => {
     await p.goto(server.origin + '/live.html?recording=' + result.reproduction + '&view=results');
+    await p.click('#resultEvidence > summary');
     await visible('table');
     assert.match(await p.locator('#desk').textContent(), /input reproduction/);
     assert.equal(await p.locator('[data-cmd="opposite"]').count(), 0);
@@ -420,6 +432,7 @@ await sandbox(async (folder, b) => {
     await visible('.capture');
     assert.equal(await p.locator('#phase').innerText(), 'Recording');
     await click(p, 'results');
+    await p.click('#resultEvidence > summary');
     await visible('table');
     assert.equal(await p.locator('[data-cmd="start"]').count(), 0);
   });

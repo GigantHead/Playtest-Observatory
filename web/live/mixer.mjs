@@ -70,7 +70,7 @@ export function mixer(s) {
   <label>Audience name<input id="audienceName" maxlength="56" value="${esc(m.name)}" placeholder="Short group name"></label>
  </div>
  <section class="stack tight"><div class="row"><div><h2>Player weights</h2><p class="muted">Choose a portrait to edit its three play styles. A weight of zero leaves it out.</p></div></div>
- <div class="row wrap"><div class="row wraps"><button class="soft" data-cmd="all">Equal weights</button><button class="soft" data-cmd="clear">Clear</button></div><span class="hint" id="coverage"></span></div></section>
+ <div class="row wrap"><div class="row wrap"><button class="soft" data-cmd="all">Equal weights</button>${meta.personas.unsupported.length && meta.personas.unsupported.length < cards.length ? '<button class="soft" data-cmd="supported" title="Keep supported weights or select all supported personas when none remain">Supported only</button>' : ''}<button class="soft" data-cmd="clear">Clear</button></div><span class="hint" id="coverage"></span></div><p class="small amber" hidden id="partialGoals"></p></section>
  <div class="members">${cards.map((c, i) => visual(c, i, m)).join('')}</div>
  ${note('These weights describe a scenario you choose. The percentages are relative shares of the target group. A live group can differ, especially when there are few screens.')}
  </section>
@@ -223,6 +223,15 @@ export function updateMix(s) {
     $('#member-' + i).classList.toggle('on', m.weights[i] > 0);
   });
   text('#coverage', m.weights.filter((w) => w > 0).length + ' of 24 included');
+  const partial = meta.personas.unsupported.filter((i) => m.weights[i - 1] > 0).length;
+  $('#partialGoals').hidden = !partial;
+  text(
+    '#partialGoals',
+    partial +
+      ' selected ' +
+      (partial === 1 ? 'persona has' : 'personas have') +
+      ' goals this pilot cannot fully test. Their runs stay in the log and are excluded from the brief.'
+  );
   const sw = sum(m.skills);
   write(
     '#skillbar',
@@ -335,6 +344,15 @@ export function mixAction(s, cmd, arg) {
       'gauntlet-audience.json',
       JSON.stringify({ schema: 'the-gauntlet/audience/1', config: validateMix(m) }, null, 2)
     );
+  if (cmd === 'supported') {
+    const skip = s.meta.personas.unsupported;
+    const keep = (w, i) => (skip.includes(i + 1) ? 0 : w);
+    const weights = m.weights.map(keep);
+    m.weights = sum(weights) > 0 ? weights : weights.map((_, i) => keep(10, i));
+    m.offset = 0;
+    m.name = 'Supported goals';
+    mixer(s);
+  }
   if (cmd === 'clear' || cmd === 'all') {
     m.weights.fill(cmd === 'all' ? 10 : 0);
     m.name = 'Custom audience';

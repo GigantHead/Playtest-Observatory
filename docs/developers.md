@@ -20,10 +20,10 @@ npm run gauntlet -- open courier
 
 In the studio, start a live test to watch the first group. Click a portrait to inspect the agent’s current goal. Select **Agents → Scout** for the built-in CPU learner. Choose **Validate agents → Try a worked example** to see the analysis with invented data. Press Ctrl+C in the terminal to stop the studio.
 
-For use in an existing project, download [the installable package](https://github.com/GigantHead/The-Gauntlet/releases/download/v0.7.0/the-gauntlet-0.7.0.tgz) into that project. Install the local file after checking it against the release checksums.
+For use in an existing project, download [the installable package](https://github.com/GigantHead/The-Gauntlet/releases/download/v0.8.0/the-gauntlet-0.8.0.tgz) into that project. Install the local file after checking it against the release checksums.
 
 ```sh
-npm install --save-dev --ignore-scripts ./the-gauntlet-0.7.0.tgz
+npm install --save-dev --ignore-scripts ./the-gauntlet-0.8.0.tgz
 npx gauntlet init courier
 npx gauntlet doctor courier
 npx gauntlet scan courier
@@ -37,9 +37,9 @@ The package is distributed as a GitHub release asset. Use the local install abov
 | --- | --- | --- |
 | `init courier` | Creates a new directory with one demo, one pilot, a build rule and an editable audience. Refuses an existing directory. | `gauntlet.json`, `garden.html`, `routes.mjs`, `audience.json`, README and ignore file |
 | `doctor courier` | Loads the trusted pilot and probes the game for up to five ticks with one player. Checks actual hooks, numeric metrics and pilot coverage. | Terminal diagnostics, no images or memory |
-| `scan courier` | Pairs Native and Scout on identical fresh players and boards. | Private JSON, CSV, JUnit XML and a shortlist under `.gauntlet/scans` |
+| `scan courier` | Pairs Native and Scout on identical fresh players and boards. | Offline brief, AI prompt, private JSON, CSV, JUnit XML and a shortlist under `.gauntlet/scans` |
 | `open courier` | Runs the local studio. Saves live recordings and memory in the project. | Loopback URL, `.gauntlet/runs` and `.gauntlet/library` |
-| `study courier` | Practices once, then compares a fresh start and a returning start on a second board per controller. | Validated groups, isolated memory and a forecast kit under `.gauntlet/forecasts` |
+| `study courier` | Practices once, then compares a fresh start and a returning start on a second board per controller. | Brief and prompt alongside the validated groups in `.gauntlet/runs/agent-studies`. Separate forecast kit under `.gauntlet/forecasts` |
 | `freeze courier --study ID` | Rechecks the group records and recomputes the forecast for a compatible completed study. | A new kit. Choose `--out new-folder` if the default already exists. |
 | `play courier --study ID` | Opens the optional Garden Courier sample for keyboard play. Checks the demo build and serves only bundled assets on loopback. | Voluntary local response download |
 | `score --forecast FILE --responses FOLDER` | Checks local player files against the frozen forecast without executing the pilot or launching a model. | Private aggregates in JSON and CSV |
@@ -47,6 +47,10 @@ The package is distributed as a GitHub release asset. Use the local install abov
 Use `--json` for machine output. Run `npx gauntlet --help` for command options. The directory defaults to the current directory except for `init`, which requires a new folder. Project paths in `gauntlet.json` are relative to its containing folder. Command-line paths such as `--agents`, `--out` and `--responses` are relative to the current terminal directory. Use a fresh output directory for every run.
 
 **What to expect in the starter.** Four activities get four simulated players each, split into groups of eight. The default scan runs 32 sessions. The study runs 96. The rule requires a delivery from at least 75% of each controller’s players. A controller can pursue a different goal without pressing a different key. Check the input comparison as well as the decision log. The simple puzzle can produce identical retry rates across activities. That is a useful warning about the limits of that experiment.
+
+## Start with the brief
+
+Read `brief.html` and select a persona. In **Results** you can jump directly to an example. **Inspect evidence** opens the underlying tables and exports. **Study** also prints the private brief path separately from the forecast kit. See [briefs, game vocabulary and selective review](brief.md) for the local-only `--review-planner` option. Add `--verbose` on a scan or study for progress after every group.
 
 ## Review the first different input
 
@@ -85,7 +89,7 @@ Read the [adapter contract](adapter.md) for input fields, screenshots, determini
 
 ## Reproduce a real gameplay failure
 
-The [Signal Pier exercise](../examples/signal-pier/README.md) puts a one-character defect in a local copy of an instrumented game. From a checkout containing that example, run `node examples/signal-pier/exercise.mjs` after installing dependencies. Or [download the separate exercise](https://github.com/GigantHead/The-Gauntlet/releases/tag/signal-pier-v1) to use it with the v0.7.0 package.
+The [Signal Pier exercise](../examples/signal-pier/README.md) puts a one-character defect in a local copy of an instrumented game. From a checkout containing that example, run `node examples/signal-pier/exercise.mjs` after installing dependencies. Or [download the separate exercise](https://github.com/GigantHead/The-Gauntlet/releases/tag/signal-pier-v1) to use it with the v0.8.0 package.
 
 The first scan should fail. The second checks the fix on the same boards. The exercise verifies matching inputs through each first signal, checks which players got stuck and produces a portable replay. The replay includes images of the game. Treat it as private evidence for your own builds.
 
