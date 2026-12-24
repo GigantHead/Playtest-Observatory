@@ -1,0 +1,731 @@
+<!doctype html>
+<!-- Signal Pier. Copyright 2026 The Gauntlet contributors. Apache License 2.0.
+     Source and license: https://github.com/GigantHead/The-Gauntlet/tree/signal-pier-v1 -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Signal Pier · The Gauntlet</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #0b121c;
+        --plate: #131e2a;
+        --line: #304252;
+        --sand: #ffbf5a;
+        --sun: #ffa829;
+        --teal: #6ef0cf;
+        --mist: #b7c8d9;
+        --white: #f4f9ff;
+        --red: #ff998c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(158deg, #112031 0, #0b121c 750px);
+        color: var(--white);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main,
+      header {
+        width: min(94%, 1240px);
+        margin: auto;
+      }
+      header,
+      .flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 21px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 17px;
+        letter-spacing: 0.01em;
+        font-weight: 850;
+      }
+      .badge,
+      .overline,
+      small {
+        font:
+          750 12px/1.4 ui-monospace,
+          Consolas,
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--sand);
+      }
+      .badge {
+        padding: 5px 9px;
+        border-radius: 5px;
+        background: #163832;
+        color: var(--teal);
+      }
+      svg {
+        width: 32px;
+        height: 32px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 3.7vw, 48px);
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: 23px;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+      }
+      p {
+        color: var(--mist);
+        max-width: 88ch;
+      }
+      b {
+        color: var(--white);
+      }
+      .intro {
+        padding: 25px 0 18px;
+      }
+      .intro p {
+        margin: 9px 0 0;
+      }
+      button,
+      select {
+        font: inherit;
+        font-weight: 660;
+        color: var(--white);
+        border: 1px solid #425569;
+        background: #182636;
+        border-radius: 8px;
+        cursor: pointer;
+        max-width: 100%;
+        min-height: 42px;
+        padding: 8px 13px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover,
+      select:hover {
+        border-color: var(--sand);
+      }
+      :focus-visible {
+        outline: 3px solid #ffd382;
+        outline-offset: 3px;
+      }
+      button[aria-pressed='true'],
+      .hot {
+        background: var(--sun);
+        border-color: var(--sun);
+        color: #161a22;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 4px;
+      }
+      .tools {
+        font-size: 14px;
+        background: var(--plate);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+      .tools .flex {
+        gap: 7px;
+      }
+      .tools > div {
+        max-width: 100%;
+      }
+      .versus {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+        background: var(--plate);
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+      figcaption {
+        padding: 12px 16px;
+        font-size: 15px;
+        font-weight: 750;
+      }
+      figcaption span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      code {
+        font:
+          600 0.93em/1.4 ui-monospace,
+          Consolas,
+          monospace;
+        background: #1d2f40;
+        padding: 3px 7px;
+        border-radius: 5px;
+        color: #e6f3ff;
+      }
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: var(--ink);
+      }
+      .bad {
+        color: var(--red);
+      }
+      .good {
+        color: var(--teal);
+      }
+      .timeline {
+        display: grid;
+        grid-template-columns: auto auto 1fr auto auto;
+        align-items: center;
+        gap: 10px;
+        margin: 13px 0;
+      }
+      input {
+        accent-color: var(--teal);
+        min-width: 0;
+        width: 100%;
+        cursor: pointer;
+      }
+      #pos {
+        font-size: 14px;
+        font-weight: 700;
+        min-width: 89px;
+        text-align: center;
+        color: var(--mist);
+      }
+      #detail {
+        border-left: 3px solid var(--sun);
+        padding: 13px 16px;
+        background: #152332;
+        border-radius: 0 8px 8px 0;
+        line-height: 1.55;
+        min-height: 54px;
+      }
+      #detail small {
+        margin-right: 15px;
+      }
+      #routes {
+        margin-top: 13px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 5px 15px;
+        align-items: center;
+        font-size: 14px;
+      }
+      #routes button {
+        grid-column: 2;
+        grid-row: 1/3;
+        font-size: 14px;
+      }
+      #routes b {
+        font:
+          700 14px/1.5 ui-monospace,
+          Consolas,
+          monospace;
+        display: inline-block;
+        min-width: 61px;
+        color: var(--teal);
+      }
+      #routes span {
+        display: inline-block;
+        color: var(--mist);
+        padding: 1px 4px;
+      }
+      #routes .cue {
+        background: #433323;
+        border-radius: 4px;
+        color: var(--sand);
+      }
+      @media (max-width: 740px) {
+        #routes {
+          grid-template-columns: 1fr;
+        }
+        #routes button {
+          grid-column: 1;
+          grid-row: 3;
+        }
+        #routes span {
+          padding: 1px 3px;
+        }
+      }
+      section {
+        margin-top: 32px;
+      }
+      .audit {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin: 17px 0;
+      }
+      .case {
+        border: 1px solid var(--line);
+        background: var(--plate);
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .case .count {
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        gap: 7px;
+        margin: 15px 0;
+      }
+      .grid button {
+        font:
+          650 16px/1.45 ui-monospace,
+          Consolas,
+          monospace;
+        min-width: 0;
+        padding: 7px 1px;
+      }
+      .grid small {
+        display: block;
+        color: inherit;
+        font-size: 11px;
+      }
+      .grid .six {
+        background: #422733;
+        color: #ffada4;
+        border-color: #784152;
+      }
+      .grid .seven {
+        background: #153838;
+        color: #88f7da;
+        border-color: #28655e;
+      }
+      .grid button[aria-current='true'] {
+        outline: 2px solid #ffca75;
+        outline-offset: 2px;
+      }
+      .case p,
+      footer,
+      details p {
+        font-size: 14px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 22px 0 0;
+      }
+      summary {
+        font-size: 18px;
+        font-weight: 750;
+        cursor: pointer;
+      }
+      details p {
+        margin-top: 12px;
+      }
+      footer {
+        padding: 26px 0 42px;
+        color: var(--mist);
+      }
+      @media (max-width: 850px) {
+        .tools {
+          align-items: flex-start;
+          gap: 10px;
+        }
+        .tools .label {
+          display: none;
+        }
+        .audit {
+          grid-template-columns: 1fr;
+        }
+        .versus {
+          gap: 10px;
+        }
+        figcaption.flex {
+          font-size: 14px;
+          gap: 5px;
+        }
+        figcaption {
+          padding: 10px;
+        }
+        header {
+          gap: 8px;
+          padding: 15px 0;
+        }
+      }
+      @media (max-width: 655px) {
+        .versus {
+          grid-template-columns: 1fr;
+        }
+        main,
+        header {
+          width: 93%;
+        }
+        header .overline {
+          display: none;
+        }
+        .timeline {
+          grid-template-columns: 1fr 1fr 1.7fr 1fr;
+          gap: 7px;
+        }
+        .timeline input {
+          grid-row: 1;
+          grid-column: 1/-1;
+        }
+        .timeline button {
+          padding: 6px 4px;
+          font-size: 14px;
+        }
+        #pos {
+          grid-column: 3;
+          grid-row: 2;
+          min-width: 0;
+        }
+        #prev {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        #next {
+          grid-column: 4;
+          grid-row: 2;
+        }
+        .grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .case {
+          padding: 13px;
+        }
+        .tools {
+          padding: 11px;
+        }
+        body {
+          font-size: 15px;
+        }
+        .tools .flex {
+          gap: 6px;
+        }
+        select,
+        button {
+          font-size: 14px;
+          padding: 7px 10px;
+        }
+        .intro {
+          padding-top: 19px;
+        }
+        section {
+          margin-top: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 36 36" fill="#ffb134">
+          <path d="M0 6H35L29 13H18L12 23H19L22 19H17L20 15H34L24 30H0L10 13H5Z" /></svg
+        >The Gauntlet
+      </div>
+      <div class="overline">Developer exercise &nbsp; / &nbsp; 01 &nbsp; • &nbsp; Signal Pier</div>
+      <div class="badge">Offline replay</div>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Why did the beacon stay dark?</h1>
+        <p id="lead">
+          Signal Pier requires at least six cells to light the beacon. Compare two versions of the same
+          rule.
+        </p>
+      </div>
+      <noscript
+        >Enable JavaScript to open this offline recording. No internet connection is required.</noscript
+      >
+      <div class="flex tools">
+        <div class="flex" role="group" aria-label="Pick a charge level">
+          <button id="six">Six cells</button><button id="seven">Seven cells</button>
+        </div>
+        <div class="flex" role="group" aria-label="Controller">
+          <button id="native">Native</button><button id="scout">Scout</button>
+        </div>
+        <div class="flex">
+          <label for="select" class="label">Player</label
+          ><select id="select" aria-label="Recorded player"></select>
+        </div>
+      </div>
+      <div class="versus" id="screens">
+        <figure>
+          <figcaption class="flex">
+            <span>Before <code>charge &gt; 6</code></span
+            ><strong id="leftResult"></strong>
+          </figcaption>
+          <img alt="Recorded screen of the original defect" id="old" />
+        </figure>
+        <figure>
+          <figcaption class="flex">
+            <span>After <code>charge &gt;= 6</code></span
+            ><strong id="rightResult"></strong>
+          </figcaption>
+          <img alt="Recorded screen of the corrected build" id="new" />
+        </figure>
+      </div>
+      <div class="timeline">
+        <button id="play" class="hot">Replay</button
+        ><button id="prev" aria-label="Previous input">←</button>
+        <input type="range" aria-label="Synchronized recording step" id="step" min="0" value="0" />
+        <output id="pos" for="step"></output>
+        <button id="next" aria-label="Next input">→</button>
+      </div>
+      <div id="detail" aria-live="polite"></div>
+      <div id="routes" aria-label="Input sequences for this player"></div>
+      <section>
+        <h2>Which players caught the bug?</h2>
+        <p style="margin-top: 6px">
+          Choose any tile to see the recorded inputs. Each number is a simulated player. The second line is
+          their charge at the first signal.
+        </p>
+        <div id="matrix" class="audit"></div>
+        <p id="limits"></p>
+        <p style="margin-top: 10px" id="disagreements"></p>
+      </section>
+      <section>
+        <details open>
+          <summary>Reproduce the finding</summary>
+          <p>
+            Download the
+            <a href="https://github.com/GigantHead/The-Gauntlet/releases/tag/signal-pier-v1"
+              >Signal Pier exercise</a
+            >
+            and follow its README. Open <code>pier.html</code>, press Left six times and press Enter. For
+            the second case, press Left seven times before Enter. A single successful route can hide the
+            boundary failure.
+          </p>
+          <p>
+            <code>node exercise.mjs</code> creates two local copies. Each uses the same 16 simulated
+            identities and boards with two CPU controllers. The first scan should return <b>2</b> for failed
+            gameplay checks. The corrected scan should return <b>0</b>. The exercise checks the input
+            history through the first Enter for every pair and rebuilds this viewer from the saved screens.
+            In a build pipeline use the
+            <a href="https://github.com/GigantHead/The-Gauntlet/blob/v0.7.0/docs/developers.md"
+              >scan command</a
+            >
+            directly to preserve its exit code.
+          </p>
+          <p>
+            Both controllers share the same movement pilot. They read the board state. Their strategies can
+            lead to different charge totals. The recordings show a rule failure in a small game. They do not
+            measure player enjoyment or retention.
+          </p>
+        </details>
+      </section>
+      <footer class="flex">
+        <span id="version"></span><span>Gigant Head &nbsp; / &nbsp; Apache 2.0</span>
+      </footer>
+    </main>
+    <script>
+      'use strict';
+      const { version, browser, cases, pictures } = __PIER_SCENES__;
+      const $ = (name) => document.getElementById(name);
+      const names = { native: 'Native', scout: 'Scout' };
+      const totals = cases.filter((c) => c.cells === 6).length;
+      $('lead').textContent =
+        'The rule promised at least six cells. A missing equals sign blocked ' +
+        totals +
+        ' of ' +
+        cases.length +
+        ' simulated runs. Compare the same input on both builds.';
+      $('limits').textContent =
+        'All ' +
+        (cases.length - totals) +
+        ' runs that reached seven cells passed both versions. The fix restored all ' +
+        totals +
+        ' six-cell runs. These are 16 simulated players under two controllers, observed on both builds.';
+      $('version').textContent = 'The Gauntlet ' + version + ' · Chromium ' + browser;
+      let active = null,
+        timer = null;
+      const title = (n) => 'P' + String(n).padStart(2, '0');
+      const label = (p) => title(p.number) + ' · ' + p.profile + ' · ' + p.skill;
+      const options = (controller) => cases.filter((x) => x.controller === controller);
+      const buttons = [];
+      const diverge = (number) => {
+        const [a, b] = cases.filter((c) => c.number === number);
+        return a.frames.findIndex((f, i) => b.frames[i]?.key !== f.key);
+      };
+      const splits = options('native').filter(
+        (x) => x.cells !== options('scout').find((y) => y.number === x.number).cells
+      );
+      $('disagreements').textContent = splits.length
+        ? 'Switch Native and Scout on ' +
+          splits.map((p) => title(p.number)).join(' or ') +
+          '. The two controllers reached different charge levels on the same board. One exposed the bug and the other missed it.'
+        : 'Both controllers reached the same charge level for each player in this sample.';
+      const describe = (id, text, tone) => {
+        const x = $(id);
+        x.textContent = text;
+        x.className = tone;
+      };
+      for (const id of ['native', 'scout']) {
+        const list = options(id);
+        const n = list.filter((p) => p.cells === 6).length;
+        const panel = document.createElement('div');
+        panel.className = 'case';
+        panel.innerHTML =
+          '<div class="flex"><strong class="count">' +
+          names[id] +
+          '</strong><small>' +
+          n +
+          ' blocked / 16</small></div><div class="grid"></div><p><span class="bad">' +
+          n +
+          ' blocked at six</span> &nbsp;·&nbsp; <span class="good">' +
+          (16 - n) +
+          ' passed at seven</span></p>';
+        $('matrix').append(panel);
+        for (const p of list) {
+          const b = document.createElement('button');
+          const text = names[id] + ' ' + label(p) + ' · ' + p.cells + ' cells';
+          b.className = p.cells === 6 ? 'six' : 'seven';
+          b.innerHTML = title(p.number) + '<small>' + p.cells + ' / 6</small>';
+          b.title = text;
+          b.setAttribute('aria-label', text);
+          b.onclick = () => {
+            selectCase(p);
+            $('screens').scrollIntoView({ block: 'center' });
+            $('play').focus({ preventScroll: true });
+          };
+          buttons.push([p, b]);
+          panel.querySelector('.grid').append(b);
+        }
+        $(id).onclick = () => {
+          const tick = Number($('step').value),
+            atEnd = tick === active.frames.length - 1;
+          selectCase(options(id).find((p) => p.number === active.number));
+          if (!atEnd) move(Math.min(tick, active.frames.length - 1));
+        };
+      }
+      const namesOf = { Start: 'Start', ArrowLeft: 'Left', ArrowRight: 'Right', Enter: 'Enter' };
+      function show(tick) {
+        const last = active.frames.length - 1;
+        const f = active.frames[tick];
+        $('step').value = tick;
+        $('pos').value = tick + ' / ' + last;
+        $('prev').disabled = tick === 0;
+        $('next').disabled = tick === last;
+        $('old').src = 'data:image/jpeg;base64,' + pictures[f.b];
+        $('new').src = 'data:image/jpeg;base64,' + pictures[f.f];
+        const done = tick === last,
+          failed = active.cells === 6;
+        const log = f.cells + ' / 6 cells';
+        describe(
+          'leftResult',
+          done ? (failed ? 'Blocked' : 'Lit') : log,
+          done ? (failed ? 'bad' : 'good') : ''
+        );
+        describe('rightResult', done ? 'Lit' : log, done ? 'good' : '');
+        const details = done
+          ? failed
+            ? 'Six met the displayed target. The first build rejected Enter. The fix accepted it.'
+            : 'Seven exceeds six. This player passed both builds and missed the defect.'
+          : tick === 0
+            ? 'Same player, same starting board. Step forward to inspect the first signal.'
+            : 'Both builds show ' + log + '. The controls and visible game state still agree.';
+        const badge = document.createElement('small');
+        badge.textContent = 'Board ' + active.seed + ' · ' + namesOf[f.key];
+        $('detail').replaceChildren(badge, details);
+        $('step').setAttribute('aria-valuetext', 'Step ' + tick + ' of ' + last + ' · ' + namesOf[f.key]);
+        if (done) stop();
+      }
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        $('play').textContent = Number($('step').value) >= Number($('step').max) ? 'Replay' : 'Play';
+      }
+      function selectCase(p) {
+        stop();
+        active = p;
+        const list = options(p.controller);
+        $('select').replaceChildren(
+          ...list.map((c) => new Option(label(c) + ' · ' + c.cells + '/6', String(c.number)))
+        );
+        $('select').value = String(p.number);
+        for (const [key, value] of [
+          ['six', p.cells === 6],
+          ['seven', p.cells === 7],
+          ['native', p.controller === 'native'],
+          ['scout', p.controller === 'scout'],
+        ])
+          $(key).setAttribute('aria-pressed', String(value));
+        for (const [c, el] of buttons) el.setAttribute('aria-current', String(c === p));
+        const first = diverge(p.number);
+        const box = $('routes');
+        box.replaceChildren();
+        for (const c of cases.filter((x) => x.number === p.number)) {
+          const row = document.createElement('div');
+          const name = document.createElement('b');
+          name.textContent = names[c.controller];
+          row.append(name);
+          for (let i = 1; i < c.frames.length; i++) {
+            const code = document.createElement('span');
+            code.textContent = namesOf[c.frames[i].key];
+            if (i === first) code.className = 'cue';
+            row.append(code, document.createTextNode(' '));
+          }
+          box.append(row);
+        }
+        if (first > 0) {
+          const button = document.createElement('button');
+          button.textContent = 'Jump to first difference · ' + first;
+          button.onclick = () => move(first);
+          box.append(button);
+        }
+        $('step').max = p.frames.length - 1;
+        show(p.frames.length - 1);
+      }
+      $('six').onclick = () => selectCase(options(active.controller).find((c) => c.cells === 6));
+      $('seven').onclick = () => selectCase(options(active.controller).find((c) => c.cells === 7));
+      $('select').onchange = (e) =>
+        selectCase(options(active.controller).find((c) => c.number === Number(e.target.value)));
+      const move = (tick) => {
+        show(tick);
+        stop();
+      };
+      $('prev').onclick = () => move(Math.max(0, Number($('step').value) - 1));
+      $('next').onclick = () => move(Math.min(Number($('step').value) + 1, active.frames.length - 1));
+      $('step').oninput = (e) => move(Number(e.target.value));
+      $('play').onclick = () => {
+        if (timer !== null) return stop();
+        if (Number($('step').value) === active.frames.length - 1) show(0);
+        $('play').textContent = 'Pause';
+        timer = setInterval(() => show(Number($('step').value) + 1), 720);
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+      });
+      selectCase(
+        cases.find((c) => c.cells === 6 && splits.some((p) => p.number === c.number)) ||
+          cases.find((c) => c.cells === 6)
+      );
+    </script>
+  </body>
+</html>

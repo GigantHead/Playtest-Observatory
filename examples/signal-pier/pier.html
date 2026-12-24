@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Signal Pier · The Gauntlet field exercise</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+      background: #09131f;
+      color: #fff;
+    }
+    canvas {
+      display: block;
+      width: min(100vw, 1240px, 177.7778dvh);
+      height: auto;
+      touch-action: manipulation;
+    }
+    canvas:focus-visible {
+      outline: 2px solid #7df7d4;
+      outline-offset: -2px;
+    }
+    #result {
+      position: absolute;
+      clip-path: inset(100%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    body.test canvas {
+      outline: 0;
+    }
+  </style>
+  <canvas
+    width="800"
+    height="450"
+    tabindex="0"
+    aria-label="Signal Pier. Use left to take one cell. Right to ride the current. Enter to light the beacon with six or more cells. R to replay after a win."
+  ></canvas>
+  <div id="result" aria-live="polite"></div>
+  <script>
+    'use strict';
+    // Only the test build exposes the game clock, observations and events.
+    const query = new URLSearchParams(location.search);
+    const test = query.get('test') === '1';
+    const seed = (Number(query.get('seed')) || 101) >>> 0;
+    const events = [];
+    const emit = (type) => {
+      if (test) events.push({ type, turn: s.turn, charge: s.charge });
+    };
+    const canvas = document.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const limit = 6;
+    let s;
+    function start() {
+      s = {
+        turn: 0,
+        charge: 0,
+        phase: 'collect',
+        limit,
+        message: 'Collect at least six cells to power the beacon.',
+      };
+      emit('start');
+    }
+    const bright = () => (s.turn + seed) % 3 !== 0;
+    const view = () => ({ ...s, bright: bright() });
+
+    function input(key) {
+      if (s.phase === 'lit') {
+        if (key === 'KeyR') start();
+        return;
+      }
+      if (key === 'Enter') {
+        // Exercise. Change >= to > here to simulate a boundary regression.
+        if (s.charge >= limit) {
+          s.phase = 'lit';
+          s.message = 'Signal received. The ferry can find its way home.';
+          emit('lit');
+        } else {
+          s.message = 'The beacon did not light.';
+          emit('blocked');
+        }
+        return;
+      }
+      if (key !== 'ArrowLeft' && key !== 'ArrowRight') return;
+      const coast = key === 'ArrowLeft';
+      const gain = coast ? 1 : bright() ? 2 : 0;
+      s.turn += 1;
+      s.charge = Math.min(7, s.charge + gain);
+      s.message =
+        s.charge >= limit
+          ? 'Ready. Light the beacon.'
+          : coast
+            ? 'A steady cell from the pier.'
+            : gain
+              ? 'Strong current. Two cells recovered.'
+              : 'Slack water. No cells this turn.';
+      emit(gain ? 'charged' : 'miss');
+    }
+
+    if (test) {
+      document.body.className = 'test';
+      window.__PLAYTEST_EVENTS__ = events;
+      window.render_game_to_text = () => JSON.stringify(view());
+      window.advanceTime = () => draw(); // Turn-based. Inputs advance the rules.
+    }
+    function act(key) {
+      input(key);
+      draw();
+    }
+    window.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Enter', 'KeyR'].includes(e.code)) return;
+      e.preventDefault();
+      if (!e.repeat) act(e.code);
+    });
+    canvas.addEventListener('click', (e) => {
+      const box = canvas.getBoundingClientRect();
+      const x = ((e.clientX - box.left) * 800) / box.width;
+      const y = ((e.clientY - box.top) * 450) / box.height;
+      if (y < 351 || y > 426) return;
+      if (s.phase === 'lit') act('KeyR');
+      else if (x >= 30 && x <= 262) act('ArrowLeft');
+      else if (x >= 284 && x <= 516) act('ArrowRight');
+      else if (x >= 538 && x <= 770) act('Enter');
+    });
+
+    function rect(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    }
+    function dot(x, y, r, color) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    function shape(points, color) {
+      ctx.beginPath();
+      ctx.moveTo(...points[0]);
+      points.slice(1).forEach((p) => ctx.lineTo(...p));
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    function text(x, y, str, size, color = '#fff', weight = 700, align = 'left') {
+      ctx.fillStyle = color;
+      ctx.font = weight + ' ' + size + 'px system-ui,sans-serif';
+      ctx.textAlign = align;
+      ctx.fillText(str, x, y);
+    }
+    function draw() {
+      const lit = s.phase === 'lit';
+      const current = bright(),
+        ready = s.charge >= limit;
+      const night = '#0a1828',
+        mint = '#6cf0ce',
+        sun = '#ffc461',
+        muted = '#b4cddd';
+      const sky = ctx.createLinearGradient(0, 0, 0, 220);
+      sky.addColorStop(0, '#10243c');
+      sky.addColorStop(0.64, '#365e83');
+      sky.addColorStop(1, '#ee916e');
+      rect(0, 0, 800, 450, night);
+      rect(0, 0, 800, 221, sky);
+      for (let i = 0; i < 68; i++) {
+        const x = (i * 167 + 151) % 790,
+          y = (i * i * 41 + 23) % 154;
+        if (x > 335 || y > 125) rect(x, y, i % 5 ? 1 : 2, i % 5 ? 1 : 2, '#c0e3f6');
+      }
+      dot(470, 102, 42, '#fff0c7');
+      dot(470, 102, 49, '#ffda8812');
+      shape(
+        [
+          [0, 162],
+          [57, 158],
+          [114, 171],
+          [186, 152],
+          [256, 163],
+          [381, 183],
+          [422, 167],
+          [545, 189],
+          [620, 181],
+          [800, 173],
+          [800, 211],
+          [0, 211],
+        ],
+        '#334468'
+      );
+      shape(
+        [
+          [0, 183],
+          [84, 181],
+          [124, 169],
+          [176, 182],
+          [280, 198],
+          [415, 206],
+          [800, 176],
+          [800, 219],
+          [0, 219],
+        ],
+        '#1b344b'
+      );
+      rect(0, 204, 800, 43, '#143249');
+      for (let j = 0; j < 61; j++)
+        rect(
+          ((j * 173 + s.turn * 7) % 806) - 10,
+          205 + ((j * 17) % 40),
+          11 + ((j * 3) % 43),
+          1.5,
+          j % 4 ? '#28536c' : '#356681'
+        );
+      for (let i = 0; i < 9; i++)
+        rect(459 - i * 2 + ((i * 7) % 12), 206 + i * 4, 18 + i * 2, 2, '#ecc79899');
+      shape(
+        [
+          [488, 221],
+          [535, 211],
+          [580, 181],
+          [630, 187],
+          [683, 167],
+          [800, 174],
+          [800, 226],
+          [620, 226],
+        ],
+        night
+      );
+      shape(
+        [
+          [607, 79],
+          [646, 79],
+          [661, 190],
+          [595, 190],
+        ],
+        '#fff1d1'
+      );
+      shape(
+        [
+          [603, 115],
+          [651, 115],
+          [655, 146],
+          [600, 146],
+        ],
+        '#e86743'
+      );
+      shape(
+        [
+          [627, 80],
+          [646, 80],
+          [661, 190],
+          [635, 190],
+        ],
+        '#33426155'
+      );
+      rect(619, 160, 15, 30, night);
+      rect(621, 98, 9, 11, night);
+      if (lit) {
+        shape(
+          [
+            [632, 58],
+            [290, 11],
+            [260, 132],
+            [632, 73],
+          ],
+          '#fff19461'
+        );
+        dot(627, 64, 44, '#fff19439');
+        dot(627, 64, 29, '#fff19488');
+      }
+      rect(600, 75, 54, 9, night);
+      rect(606, 48, 42, 27, night);
+      rect(611, 51, 32, 22, lit ? '#fff5bd' : ready ? sun : '#3e6780');
+      rect(625, 51, 4, 22, night);
+      shape(
+        [
+          [598, 49],
+          [627, 30],
+          [656, 49],
+        ],
+        '#fd845e'
+      );
+      rect(625, 19, 4, 13, night);
+      const boat = 70 + Math.min(7, s.charge) * 43;
+      rect(boat + 16, 183, 20, 14, '#f7dabb');
+      rect(boat + 21, 171, 4, 13, night);
+      shape(
+        [
+          [boat, 196],
+          [boat + 55, 196],
+          [boat + 45, 208],
+          [boat + 9, 208],
+        ],
+        '#ec734d'
+      );
+      text(32, 36, 'FIELD EXERCISE    /    01', 14, mint, 800);
+      text(29, 95, 'Signal Pier', 55, '#ffffff', 800);
+      text(33, 130, 'TURN   ' + String(s.turn).padStart(2, '0'), 17, '#fff1d1');
+      text(32, 287, lit ? 'BEACON LIT' : 'CHARGE', 16, lit ? mint : muted);
+      for (let i = 0; i < 7; i++) {
+        const x = 166 + i * 72;
+        rect(x, 269, 63, 20, i < s.charge ? (i === 6 ? sun : mint) : '#28455b');
+        if (i === 6) rect(x - 6, 265, 2, 28, sun);
+      }
+      text(769, 289, s.charge + ' / ' + limit, 30, ready ? sun : '#fff', 750, 'right');
+      text(32, 329, s.message, 20, '#edf7ff', 500);
+      function button(x, key, desc, color, fill = '#152e43', w = 232) {
+        ctx.beginPath();
+        ctx.roundRect(x, 351, w, 75, 10);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        text(x + 16, 379, key, 14, color, 800);
+        text(x + 16, 407, desc, 19, fill === mint ? night : '#fff', 650);
+      }
+      if (lit) button(30, 'R   /   REPLAY', 'Try another route', night, mint, 740);
+      else {
+        button(30, '←   /   PIER', 'One cell', mint);
+        button(284, '→   /   CURRENT', current ? 'Two cells' : 'Slack · no cells', current ? sun : muted);
+        button(
+          538,
+          'ENTER   /   LIGHT',
+          ready ? 'Send signal' : 'Needs six cells',
+          ready ? night : muted,
+          ready ? mint : undefined
+        );
+      }
+      document.querySelector('#result').textContent =
+        s.message + ' ' + s.charge + ' cells. Current gives ' + (current ? 2 : 0) + '.';
+    }
+    start();
+    draw();
+  </script>
+</html>

@@ -83,6 +83,12 @@ Start with a copy of `courier`. A project runs arbitrary JavaScript from its pil
 
 Read the [adapter contract](adapter.md) for input fields, screenshots, deterministic replay and testing two game builds. This release requires instrumented standalone HTML games. A native engine needs its own integration.
 
+## Reproduce a real gameplay failure
+
+The [Signal Pier exercise](../examples/signal-pier/README.md) puts a one-character defect in a local copy of an instrumented game. From a checkout containing that example, run `node examples/signal-pier/exercise.mjs` after installing dependencies. Or [download the separate exercise](https://github.com/GigantHead/The-Gauntlet/releases/tag/signal-pier-v1) to use it with the v0.7.0 package.
+
+The first scan should fail. The second checks the fix on the same boards. The exercise verifies matching inputs through each first signal, checks which players got stuck and produces a portable replay. The replay includes images of the game. Treat it as private evidence for your own builds.
+
 ## A meaningful build check
 
 Each rule has a metric, at least one inclusive bound (`min` or `max`) and a required share greater than zero and at most one. Every controller must satisfy every rule. The metric must exist and be finite for every player, even if the required share is smaller. The measurement is taken at the first ending or the final observed active tick when no ending occurred. Pilot alerts across the entire scan fail the check. Use `"assertions": []` if only those alerts should gate a build.

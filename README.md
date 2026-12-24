@@ -8,6 +8,12 @@ Run playtests on your own PC. Choose an audience, watch different agents play th
 
 ![Nine live flights with a shared timeline, activity log and measurements](docs/media/monitor.png)
 
+## See a failed build before installing
+
+[Download the Signal Pier replay](https://github.com/GigantHead/The-Gauntlet/releases/download/signal-pier-v1/Signal-Pier.html) and open it in your browser. A beacon needs six cells. A single missing equals sign blocks 18 of 32 simulated runs. Compare both builds at the same input, then switch controllers on P03 to see why only one caught the bug. The replay works offline.
+
+[Run the exercise](examples/signal-pier/README.md) · [Download the small example project](https://github.com/GigantHead/The-Gauntlet/releases/download/signal-pier-v1/Signal-Pier.zip)
+
 ## Run a first comparison
 
 Use a current Node.js LTS (20 or later) and Chrome, Edge or Playwright Chromium. From the extracted source, run the following in a local folder.

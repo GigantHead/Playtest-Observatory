@@ -1,0 +1,6 @@
+.gauntlet/
+node_modules/
+*.tgz
+*.local.json
+.env*
+package-lock.json

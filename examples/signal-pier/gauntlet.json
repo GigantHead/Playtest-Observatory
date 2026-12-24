@@ -1,0 +1,20 @@
+{
+  "schema": "the-gauntlet/project/1",
+  "game": "pier.html",
+  "pilot": "pilot.mjs",
+  "audience": "audience.json",
+  "board": 6141,
+  "checks": 3,
+  "assertions": [
+    {
+      "metric": "beacon",
+      "min": 1,
+      "share": 1
+    },
+    {
+      "metric": "rejected",
+      "max": 0,
+      "share": 1
+    }
+  ]
+}
